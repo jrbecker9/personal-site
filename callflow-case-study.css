@@ -1,114 +1,63 @@
 /* ==========================================================
    Jesse Becker - Personal Site  |  callflow-case-study.css
-   The decision-tree widget on the call-flow case study.
-   Result tones stay semantic (approve / escalate / info) -
-   that is information, not decoration, so those three keep
-   distinct hues rather than collapsing into the site accent.
+   The decision-tree widget on the call-flow case study. It sits
+   on night in both themes, like the opening question on the
+   homepage. Result tones stay distinct (approve / escalate /
+   info) because the colour carries the recommendation.
 
    Depends on: css/tokens.css, css/base.css, css/components.css,
                case-study.css
    ========================================================== */
 
 .cf-demo {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: var(--sp-6);
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-sheet);
+  min-height: 34rem;
+  margin-top: 2.5rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  background: var(--night);
+  color: var(--on-night);
 }
 
-/* -- Top bar: progress + restart --------------------------- */
+/* -- Progress, restart, and the choices made ----------------- */
 
-.cf-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--sp-4);
-  margin-bottom: var(--sp-4);
-}
+.cf-topbar { display: flex; justify-content: space-between; gap: var(--sp-4); min-height: 2.75rem; }
+.cf-progress,
+.cf-breadcrumb { color: var(--night-soft); }
 
-.cf-progress {
-  font-size: .7rem;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
+.cf-breadcrumb { display: flex; flex-wrap: wrap; gap: 0 .5rem; min-height: 1.45em; margin-bottom: 1.75rem; }
 
 .cf-restart,
 .cf-back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-4);
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--r-md);
-  background: var(--surface);
-  color: var(--ink-soft);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  transition: border-color var(--dur-fast) var(--ease-out),
-              color var(--dur-fast) var(--ease-out),
-              transform var(--dur-fast) var(--ease-spring);
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
 }
 
+.cf-topbar .cf-restart { margin-top: -.6rem; }
 .cf-restart:hover,
-.cf-back:hover {
-  border-color: var(--accent);
-  color: var(--accent-deep);
-  transform: translateY(-1px);
-}
-
+.cf-back:hover { color: var(--amber); }
 .cf-restart[hidden] { display: none; }
 
-/* -- Breadcrumb of choices made ---------------------------- */
+/* -- Question ------------------------------------------------ */
 
-.cf-breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-2);
-  min-height: 1.6rem;
-  margin-bottom: var(--sp-5);
-}
+.cf-stage { animation: cf-slide .42s cubic-bezier(.2, .9, .25, 1) both; }
 
-.cf-crumb {
-  padding: .25rem .6rem;
-  border: 1px solid var(--accent);
-  border-radius: var(--r-sm);
-  background: var(--accent-tint);
-  color: var(--accent-deep);
-  font-size: .72rem;
-  font-weight: 600;
-}
-
-.cf-crumb-sep { color: var(--ink-faint); font-size: .7rem; }
-.cf-breadcrumb-empty { font-size: var(--fs-xs); font-style: italic; color: var(--ink-faint); }
-
-/* -- Stage (question or result) ---------------------------- */
-
-.cf-stage { animation: cf-fade .3s var(--ease-out) both; }
-
-@keyframes cf-fade {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+@keyframes cf-slide {
+  from { transform: translateX(36px); }
+  to   { transform: none; }
 }
 
 .cf-question {
-  margin-bottom: var(--sp-2);
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 560;
-  letter-spacing: -.015em;
+  max-width: 20em;
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -.03em;
   outline: none;
 }
 
-.cf-help { margin-bottom: var(--sp-5); font-size: var(--fs-sm); color: var(--ink-faint); }
+.cf-help { margin-top: .75rem; color: var(--night-soft); }
 
-.cf-options { display: grid; gap: var(--sp-3); }
+.cf-options { margin-top: 1.75rem; border-bottom: 1px solid var(--night-hairline); }
 
 .cf-option {
   display: flex;
@@ -116,118 +65,42 @@
   justify-content: space-between;
   gap: var(--sp-4);
   width: 100%;
-  padding: var(--sp-3) var(--sp-4);
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--r-md);
-  background: var(--surface);
-  color: var(--ink);
+  min-height: 4rem;
+  padding: .75rem 0;
+  border-top: 1px solid var(--night-hairline);
+  font-size: clamp(1.25rem, 1.9vw, 1.6875rem);
+  line-height: 1.2;
   text-align: left;
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  transition: border-color var(--dur-fast) var(--ease-out),
-              background var(--dur-fast) var(--ease-out),
-              transform var(--dur-fast) var(--ease-spring),
-              box-shadow var(--dur-fast) var(--ease-out);
+  transition: color var(--dur-fast) var(--ease-out),
+              padding var(--dur-mid) var(--ease-out);
 }
 
-.cf-option:hover {
-  border-color: var(--accent);
-  background: var(--accent-tint);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sheet);
+.cf-option::after { content: "\203A"; content: "\203A" / ""; }
+.cf-option:hover { padding-left: .875rem; color: var(--amber); }
+
+.cf-controls { margin-top: 1.25rem; }
+
+/* -- Result -------------------------------------------------- */
+
+.cf-result { padding-left: 1.5rem; border-left: 3px solid var(--cf-tone); }
+.cf-result-tone { margin-bottom: .5rem; color: var(--cf-tone); }
+
+.cf-result h3 {
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  outline: none;
 }
 
-.cf-option::after {
-  content: "\2192";
-  flex-shrink: 0;
-  font-size: 1.05rem;
-  color: var(--accent);
-  transition: transform var(--dur-fast) var(--ease-out);
-}
+.cf-result p { max-width: 34em; margin-top: 1rem; }
 
-.cf-option:hover::after { transform: translateX(3px); }
+.cf-script { max-width: 34em; margin-top: 1.5rem; }
+.cf-script-label { display: block; color: var(--night-soft); }
 
-.cf-controls { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-5); }
-
-/* -- Result card ------------------------------------------- */
-
-.cf-result {
-  position: relative;
-  overflow: hidden;
-  padding: var(--sp-5);
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-lg);
-}
-
-.cf-result-tone {
-  margin-bottom: var(--sp-2);
-  font-size: .7rem;
-  font-weight: 800;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-
-.cf-result h3 { margin-bottom: var(--sp-2); font-size: 1.35rem; }
-.cf-result p { font-size: var(--fs-sm); line-height: 1.6; }
-
-.cf-script {
-  margin-top: var(--sp-4);
-  padding: var(--sp-3) var(--sp-4);
-  border-left: 3px solid var(--cf-accent, var(--accent));
-  border-radius: var(--r-sm);
-  background: var(--surface);
-  font-size: var(--fs-sm);
-  font-style: italic;
-  color: var(--ink-soft);
-}
-
-.cf-script-label {
-  display: block;
-  margin-bottom: .3rem;
-  font-size: .62rem;
-  font-weight: 800;
-  font-style: normal;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
-/* Tones. Kept distinct in both themes because the colour is
-   carrying the recommendation, not decorating it. */
-.cf-result--approve  { background: rgba(21, 128, 61, .09);  border-color: rgba(21, 128, 61, .32);  --cf-accent: #15803D; }
-.cf-result--approve  .cf-result-tone { color: #15803D; }
-.cf-result--escalate { background: rgba(190, 30, 30, .09);  border-color: rgba(190, 30, 30, .32);  --cf-accent: #BE1E1E; }
-.cf-result--escalate .cf-result-tone { color: #BE1E1E; }
-.cf-result--info     { background: rgba(29, 78, 160, .09);  border-color: rgba(29, 78, 160, .30);  --cf-accent: #1D4EA0; }
-.cf-result--info     .cf-result-tone { color: #1D4EA0; }
-
-[data-theme="dark"] .cf-result--approve  { background: rgba(74, 222, 128, .10); border-color: rgba(74, 222, 128, .30); --cf-accent: #4ADE80; }
-[data-theme="dark"] .cf-result--approve  .cf-result-tone { color: #6EE7A0; }
-[data-theme="dark"] .cf-result--escalate { background: rgba(248, 113, 113, .11); border-color: rgba(248, 113, 113, .32); --cf-accent: #F87171; }
-[data-theme="dark"] .cf-result--escalate .cf-result-tone { color: #FCA5A5; }
-[data-theme="dark"] .cf-result--info     { background: rgba(125, 173, 252, .10); border-color: rgba(125, 173, 252, .30); --cf-accent: #7DADFC; }
-[data-theme="dark"] .cf-result--info     .cf-result-tone { color: #A9C6FD; }
-
-/* -- No-JS fallback ---------------------------------------- */
-
-.cf-noscript {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: var(--sp-5);
-  border: 1px dashed var(--hairline-strong);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  font-size: var(--fs-sm);
-  color: var(--ink-soft);
-  text-align: center;
-}
-
-@media (max-width: 600px) {
-  .cf-demo { padding: var(--sp-5); }
-  .cf-option { font-size: var(--fs-xs); }
-}
+.cf-result--approve  { --cf-tone: #6EE7A0; }
+.cf-result--escalate { --cf-tone: #FCA5A5; }
+.cf-result--info     { --cf-tone: #A9C6FD; }
 
 @media (prefers-reduced-motion: reduce) {
-  .cf-stage { animation: none; }
-  .cf-option:hover { transform: none; }
+  .cf-option:hover { padding-left: 0; }
 }

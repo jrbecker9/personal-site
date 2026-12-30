@@ -20,124 +20,95 @@
   <meta name="twitter:description" content="A complete departmental visual identity built in Adobe Illustrator - a full lockup and colour system, localized for two regions.">
   <meta name="twitter:image" content="https://jesserbecker.com/images/headshot.jpg">
   <meta name="twitter:image:alt" content="Departmental brand identity system case study by Jesse Becker">
-  <meta name="theme-color" content="#F7F2E9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0D1820">
 
   <!-- Apply the saved theme before first paint so there is no flash. -->
   <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();</script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=20261230-1">
-  <link rel="stylesheet" href="css/base.css?v=20261230-1">
-  <link rel="stylesheet" href="css/components.css?v=20261230-1">
-  <link rel="stylesheet" href="css/layout.css?v=20261230-1">
-  <link rel="stylesheet" href="css/pages.css?v=20261230-1">
-  <link rel="stylesheet" href="css/print.css?v=20261230-1" media="print">
-  <link rel="stylesheet" href="case-study.css?v=20261230-1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=20261230-3">
+  <link rel="stylesheet" href="css/base.css?v=20261230-3">
+  <link rel="stylesheet" href="css/components.css?v=20261230-3">
+  <link rel="stylesheet" href="css/layout.css?v=20261230-3">
+  <link rel="stylesheet" href="css/print.css?v=20261230-3" media="print">
+  <link rel="stylesheet" href="case-study.css?v=20261230-3">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a href="/" class="nav-logo">Jesse<em>&nbsp;Becker</em></a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="/portfolio#projects" class="nav-link active" aria-current="page">Portfolio</a></li>
-        <li><a href="/personal" class="nav-link">Personal</a></li>
-        <li><a href="/resume" class="nav-link">R&eacute;sum&eacute;</a></li>
-        <li class="nav-theme-item">
-          <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
-            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05z"/></svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4L3.5 4.9zm13.5 13.5l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM19.1 3.5l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1zM5.6 17l1.4 1.4-2.1 2.1-1.4-1.4L5.6 17zM1 11h3v2H1v-2zm19 0h3v2h-3v-2z"/></svg>
-          </button>
-        </li>
-      </ul>
-    </div>
-  </nav>
+  <header class="site-header">
+    <a href="/" class="site-logo">Jesse Becker</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/portfolio" aria-current="true">Portfolio</a>
+      <a href="/personal">Personal</a>
+      <a href="/resume">R&eacute;sum&eacute;</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4L3.5 4.9zm13.5 13.5l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM19.1 3.5l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1zM5.6 17l1.4 1.4-2.1 2.1-1.4-1.4L5.6 17zM1 11h3v2H1v-2zm19 0h3v2h-3v-2z"/></svg>
+    </button>
+  </header>
 
-  <!-- Page Banner -->
-  <header class="page-banner cs-page-banner">
+  <header class="banner">
     <div class="container">
-      <div class="page-banner-inner">
-        <nav class="cs-crumbs" aria-label="Breadcrumb">
-          <a href="/portfolio#projects">Portfolio</a>
-          <span class="cs-crumbs-sep" aria-hidden="true">/</span>
-          <span class="cs-crumbs-current" aria-current="page">Departmental Brand Identity System</span>
-        </nav>
-        <div class="cs-hero-kicker">Deep Dive <span aria-hidden="true"></span> Brand &amp; Visual Identity</div>
-        <h1>Departmental Brand Identity System</h1>
-        <p>Designed and delivered the complete visual identity for an internal operations department - one master mark extended into a full lockup and colour-treatment system, localized for two regions. Mocked up in Photoshop, finished as scalable vector artwork in Adobe Illustrator, then exported at every size teams need - down to a sub-200px compact lockup made for email signatures.</p>
-        <div class="cs-hero-tags" aria-label="Project focus areas">
-          <span class="tag">Brand Identity</span>
-          <span class="tag">Adobe Illustrator</span>
-          <span class="tag">Vector / SVG</span>
-        </div>
-        <p class="cs-anonymized-note">Anonymized portfolio sample. The delivered marks are proprietary, so the specimen below uses neutral placeholder shapes to show the structure of the system rather than the artwork itself.</p>
-      </div>
+      <p class="banner-path"><a href="/portfolio">Portfolio</a> &rsaquo; Brand &amp; Visual Identity</p>
+      <h1>Departmental Brand Identity System</h1>
+      <p class="banner-lead">Designed and delivered the complete visual identity for an internal operations department - one master mark extended into a full lockup and colour-treatment system, localized for two regions. Mocked up in Photoshop, finished as scalable vector artwork in Adobe Illustrator, then exported at every size teams need - down to a sub-200px compact lockup made for email signatures.</p>
+      <p class="banner-note">Anonymized portfolio sample. The delivered marks are proprietary, so the specimen below uses neutral placeholder shapes to show the structure of the system rather than the artwork itself.</p>
     </div>
   </header>
 
   <main id="main">
     <section class="section">
       <div class="container">
-
-        <!-- Overview cards -->
-        <div class="cs-meta-grid">
-          <div class="cs-meta-card sheet">
-            <div class="cs-meta-card-label">The Challenge</div>
-            <h3>A department with no visual identity</h3>
+        <h2 class="visually-hidden">Overview</h2>
+        <div class="rows rows--three">
+          <div class="row">
+            <p class="row-label">The Challenge</p>
+            <h3 class="name">A department with no visual identity</h3>
             <p>The department showed up differently in every deck, document, and regional team - no agreed mark, no colour standards, no rules for how it should appear on a slide versus a sign. It read as an afterthought rather than a group.</p>
           </div>
-          <div class="cs-meta-card sheet">
-            <div class="cs-meta-card-label">The Approach</div>
-            <h3>One mark, a system around it</h3>
+          <div class="row">
+            <p class="row-label">The Approach</p>
+            <h3 class="name">One mark, a system around it</h3>
             <p>Mocked up directions in Photoshop, then designed a single geometric mark and built a complete system around it: horizontal, stacked, compact, and mark-only lockups, each in a full set of colour treatments - drawn as vectors in Illustrator so nothing breaks from favicon to signage.</p>
           </div>
-          <div class="cs-meta-card sheet">
-            <div class="cs-meta-card-label">The Outcome</div>
-            <h3>Consistent everywhere it appears</h3>
+          <div class="row">
+            <p class="row-label">The Outcome</p>
+            <h3 class="name">Consistent everywhere it appears</h3>
             <p>One coherent identity the department can apply anywhere - light or dark backgrounds, print or screen, US or Ireland - all pulled from a single source of truth instead of whatever file someone had on hand.</p>
           </div>
         </div>
-
-        <!-- Stat row -->
-        <div class="cs-stat-row">
-          <div class="cs-stat">
-            <div class="cs-stat-value" data-cs-count="4">4</div>
-            <div class="cs-stat-label">Lockup formats</div>
+        <div class="figures">
+          <div>
+            <p class="figure">4</p>
+            <p>Lockup formats</p>
           </div>
-          <div class="cs-stat">
-            <div class="cs-stat-value" data-cs-count="5">5</div>
-            <div class="cs-stat-label">Colour treatments</div>
+          <div>
+            <p class="figure">5</p>
+            <p>Colour treatments</p>
           </div>
-          <div class="cs-stat">
-            <div class="cs-stat-value" data-cs-count="2">2</div>
-            <div class="cs-stat-label">Regional editions (US &amp; IE)</div>
+          <div>
+            <p class="figure">2</p>
+            <p>Regional editions (US &amp; IE)</p>
           </div>
-          <div class="cs-stat">
-            <div class="cs-stat-value">Vector</div>
-            <div class="cs-stat-label">Print &amp; digital ready</div>
+          <div>
+            <p class="figure">Vector</p>
+            <p>Print &amp; digital ready</p>
           </div>
         </div>
 
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section class="section section--tint">
       <div class="container">
 
-        <div class="section-header">
-          <p class="section-label">The System</p>
-          <h2 class="section-title">One mark, a full system around it</h2>
-          <p class="section-subtitle">A brand system is more than a logo - it is every lockup and colour treatment the mark needs to survive real use. Below is the structure of what was delivered, shown as a neutral specimen sheet.</p>
-        </div>
+        <h2 class="big">One mark, a full system around it</h2>
+        <p class="lead">A brand system is more than a logo - it is every lockup and colour treatment the mark needs to survive real use. Below is the structure of what was delivered, shown as a neutral specimen sheet.</p>
 
         <figure class="bi-specimen">
           <div class="bi-sheet" role="img" aria-label="Specimen sheet: a matrix of four lockup formats - horizontal, stacked, compact, and mark-only - each shown in three colour treatments: primary full-colour, reversed on a dark ground, and single-colour monotone.">
@@ -222,106 +193,59 @@
     <section class="section">
       <div class="container">
 
-        <div class="section-header">
-          <p class="section-label">Process</p>
-          <h2 class="section-title">How It Was Built</h2>
-        </div>
+        <h2 class="big">How It Was Built</h2>
 
-        <div class="skills-grid" style="margin-bottom:3rem;">
-          <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon">01</div>
-              <h3>Concept &amp; Mockups</h3>
-            </div>
-            <p style="font-size:.875rem;">Started from what the department actually does and who sees its work, sketched several mark directions, then mocked them up in Photoshop before committing - looking for something simple enough to read at a favicon and distinct enough to own.</p>
+        <div class="rows rows--spaced">
+          <div class="row">
+            <h3 class="name">Concept &amp; Mockups</h3>
+            <p>Started from what the department actually does and who sees its work, sketched several mark directions, then mocked them up in Photoshop before committing - looking for something simple enough to read at a favicon and distinct enough to own.</p>
           </div>
-          <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon">02</div>
-              <h3>Mark Design</h3>
-            </div>
-            <p style="font-size:.875rem;">Refined the chosen direction into a single geometric mark in Adobe Illustrator, built on a consistent grid with clean curves so it holds its shape at any size and reproduces cleanly in one colour.</p>
+          <div class="row">
+            <h3 class="name">Mark Design</h3>
+            <p>Refined the chosen direction into a single geometric mark in Adobe Illustrator, built on a consistent grid with clean curves so it holds its shape at any size and reproduces cleanly in one colour.</p>
           </div>
-          <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon">03</div>
-              <h3>Lockups &amp; System</h3>
-            </div>
-            <p style="font-size:.875rem;">Extended the mark into horizontal, stacked, compact, and mark-only lockups, each with defined spacing and clear-space rules - so there is a correct version for a wide banner, a square avatar, or a tight footer.</p>
+          <div class="row">
+            <h3 class="name">Lockups &amp; System</h3>
+            <p>Extended the mark into horizontal, stacked, compact, and mark-only lockups, each with defined spacing and clear-space rules - so there is a correct version for a wide banner, a square avatar, or a tight footer.</p>
           </div>
-          <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon">04</div>
-              <h3>Treatments &amp; Delivery</h3>
-            </div>
-            <p style="font-size:.875rem;">Produced a full colour set - primary, reversed, single-colour, white knockout, and black - localized US and Ireland editions, and delivered scalable vector masters plus PNG exports at every size teams need, including a dedicated sub-200px compact lockup for email signatures.</p>
+          <div class="row">
+            <h3 class="name">Treatments &amp; Delivery</h3>
+            <p>Produced a full colour set - primary, reversed, single-colour, white knockout, and black - localized US and Ireland editions, and delivered scalable vector masters plus PNG exports at every size teams need, including a dedicated sub-200px compact lockup for email signatures.</p>
           </div>
         </div>
-
-        <!-- Tech / tools -->
-        <div class="section-header cs-tech-head">
-          <p class="section-label">Tools</p>
-          <h2 class="section-title">Tools &amp; Craft</h2>
-        </div>
-        <div class="tech-grid">
-          <div class="tech-pill"><div class="tech-pill-dot"></div>Adobe Photoshop</div>
-          <div class="tech-pill"><div class="tech-pill-dot"></div>Adobe Illustrator</div>
-          <div class="tech-pill"><div class="tech-pill-dot"></div>Vector / SVG</div>
-          <div class="tech-pill"><div class="tech-pill-dot"></div>Multi-size PNG Export</div>
-          <div class="tech-pill"><div class="tech-pill-dot"></div>Logo Lockup System</div>
-          <div class="tech-pill"><div class="tech-pill-dot"></div>Colour &amp; Reverse Variants</div>
-          <div class="tech-pill"><div class="tech-pill-dot"></div>Grid &amp; Clear-Space Rules</div>
-          <div class="tech-pill"><div class="tech-pill-dot"></div>Regional Localization</div>
-          <div class="tech-pill"><div class="tech-pill-dot"></div>Print &amp; Digital Delivery</div>
+        <div class="pair tools">
+          <h2 class="name">Tools &amp; Craft</h2>
+          <p class="commas large"><span>Adobe Photoshop</span> <span>Adobe Illustrator</span> <span>Vector / SVG</span> <span>Multi-size PNG Export</span> <span>Logo Lockup System</span> <span>Colour &amp; Reverse Variants</span> <span>Grid &amp; Clear-Space Rules</span> <span>Regional Localization</span> <span>Print &amp; Digital Delivery</span></p>
         </div>
 
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta-section">
+    <section class="section section--tint next">
       <div class="container">
-        <div class="cta-sheet sheet stack">
-        <h2>More of the <em>creative work.</em></h2>
+        <h2 class="big">More of the creative work.</h2>
         <p>The branded multimedia assets are this project's closest relative - the same eye for a consistent visual language, applied to video and e-learning instead of a mark.</p>
-        <div class="hero-actions">
-          <a href="/portfolio#projects" class="btn btn-primary">Back to Portfolio</a>
-          <a href="/resume" class="btn btn-ghost">View R&eacute;sum&eacute;</a>
+        <div class="next-links">
+          <a href="/portfolio" class="link">Back to Portfolio</a>
+          <a href="/resume" class="link">View R&eacute;sum&eacute;</a>
         </div>
-      </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <p class="footer-brand">Jesse<em>&nbsp;Becker</em></p>
-        <p class="footer-tag">Global L&amp;D Manager &middot; Learning Systems &middot; Knowledge Management &amp; Tools</p>
-        <div class="footer-contact" aria-label="Contact Jesse Becker">
-          <a href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
-          <span aria-hidden="true">&middot;</span>
-          <a href="tel:+19786212223">978-621-2223 <small>Text or call</small></a>
-        </div>
-        <div class="footer-social">
-          <a href="https://www.linkedin.com/in/jesse-becker-830997100/" target="_blank" rel="noopener noreferrer" aria-label="Jesse Becker on LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-            LinkedIn
-          </a>
-        </div>
+    <div class="container">
+      <h2>Let&rsquo;s connect.</h2>
+      <div class="footer-contact">
+        <a class="link" href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
+        <a class="link" href="tel:+19786212223">978-621-2223</a>
+        <a class="link" href="https://www.linkedin.com/in/jesse-becker-830997100/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="/" class="footer-link">Home</a>
-        <a href="/portfolio#projects" class="footer-link">Portfolio</a>
-        <a href="/resume" class="footer-link">R&eacute;sum&eacute;</a>
-        <a href="/personal" class="footer-link">Personal</a>
-      </nav>
-      <p class="footer-base">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
+      <p class="footer-copyright">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
     </div>
   </footer>
-  <script src="site.js?v=20261230-1"></script>
-  <script src="case-study.js?v=20261230-1"></script>
+  <script src="site.js?v=20261230-3"></script>
+  <script src="case-study.js?v=20261230-3"></script>
 </body>
 </html>

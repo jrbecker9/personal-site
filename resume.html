@@ -22,260 +22,230 @@
   <meta name="twitter:description" content="Global L&amp;D Manager specializing in instructional design, front-end enablement, learning systems, and knowledge management.">
   <meta name="twitter:image" content="https://jesserbecker.com/images/headshot.jpg">
   <meta name="twitter:image:alt" content="Jesse Becker, Global Learning and Development Manager">
-  <meta name="theme-color" content="#F7F2E9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0D1820">
 
   <!-- Apply the saved theme before first paint so there is no flash. -->
   <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/tokens.css?v=20261230-1">
-  <link rel="stylesheet" href="css/base.css?v=20261230-1">
-  <link rel="stylesheet" href="css/components.css?v=20261230-1">
-  <link rel="stylesheet" href="css/layout.css?v=20261230-1">
-  <link rel="stylesheet" href="css/pages.css?v=20261230-1">
-  <link rel="stylesheet" href="css/print.css?v=20261230-1" media="print">
+  <link rel="stylesheet" href="css/tokens.css?v=20261230-3">
+  <link rel="stylesheet" href="css/base.css?v=20261230-3">
+  <link rel="stylesheet" href="css/components.css?v=20261230-3">
+  <link rel="stylesheet" href="css/layout.css?v=20261230-3">
+  <link rel="stylesheet" href="css/pages.css?v=20261230-3">
+  <link rel="stylesheet" href="css/print.css?v=20261230-3" media="print">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
-<body>
+<body class="resume">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a href="/" class="nav-logo">Jesse<em>&nbsp;Becker</em></a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="/portfolio#projects" class="nav-link">Portfolio</a></li>
-        <li><a href="/personal" class="nav-link">Personal</a></li>
-        <li><a href="/resume" class="nav-link active" aria-current="page">R&eacute;sum&eacute;</a></li>
-        <li class="nav-theme-item">
-          <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
-            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05z"/></svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4L3.5 4.9zm13.5 13.5l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM19.1 3.5l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1zM5.6 17l1.4 1.4-2.1 2.1-1.4-1.4L5.6 17zM1 11h3v2H1v-2zm19 0h3v2h-3v-2z"/></svg>
-          </button>
-        </li>
-      </ul>
-    </div>
-  </nav>
+  <header class="site-header">
+    <a href="/" class="site-logo">Jesse Becker</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/portfolio">Portfolio</a>
+      <a href="/personal">Personal</a>
+      <a href="/resume" aria-current="page">R&eacute;sum&eacute;</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4L3.5 4.9zm13.5 13.5l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM19.1 3.5l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1zM5.6 17l1.4 1.4-2.1 2.1-1.4-1.4L5.6 17zM1 11h3v2H1v-2zm19 0h3v2h-3v-2z"/></svg>
+    </button>
+  </header>
 
-  <header class="page-banner">
+  <header class="banner">
     <div class="container">
-      <div class="page-banner-inner">
-        <span class="page-banner-icon">Curriculum vitae</span>
-        <h1>The <em>r&eacute;sum&eacute;</em></h1>
-        <p>At the same company since 2020, from frontline trainer to running the function.</p>
-      </div>
+      <h1>The r&eacute;sum&eacute;</h1>
+      <p class="banner-lead">At the same company since 2020, from frontline trainer to running the function.</p>
     </div>
   </header>
 
   <main id="main">
-    <section class="section">
-      <div class="container">
-        <div class="resume-actions sheet">
-          <div class="resume-actions-left">
-            <h2>Jesse Becker</h2>
-            <p>Global L&amp;D Manager &middot; Instructional Design &middot; Front-End Enablement &middot; Learning Systems &middot; Knowledge Management</p>
-            <div class="resume-contact">
-              <a href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="tel:+19786212223">978-621-2223 <small>Text or call</small></a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="https://www.linkedin.com/in/jesse-becker-830997100/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <span aria-hidden="true">&middot;</span>
-              <span>Ashland, KY &middot; Remote</span>
-            </div>
+    <section class="section resume-top">
+      <div class="container pair">
+        <div class="resume-who">
+          <h2 class="big">Jesse Becker</h2>
+          <p class="resume-role">Global L&amp;D Manager &middot; Instructional Design &middot; Front-End Enablement &middot; Learning Systems &middot; Knowledge Management</p>
+          <div class="resume-contact">
+            <a class="link" href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
+            <a class="link" href="tel:+19786212223">978-621-2223 <small>Text or call</small></a>
+            <a class="link" href="https://www.linkedin.com/in/jesse-becker-830997100/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span>Ashland, KY &middot; Remote</span>
           </div>
-          <a href="jesse-becker-resume.pdf" download class="btn btn-primary">Download PDF</a>
+          <a href="jesse-becker-resume.pdf" download class="btn">Download PDF</a>
         </div>
-
-        <div class="resume-layout">
-          <div class="resume-main">
-            <div class="resume-summary sheet">
-              <h3>Professional Summary</h3>
-              <p>
-                L&amp;D leader who grew from a frontline Trainer into Global L&amp;D Manager, promoted in
-                December 2025, and who has stayed hands-on in instructional design and front-end
-                enablement, working the full ADDIE cycle from needs analysis through curriculum
-                development to evaluation. At 14West / The Contact Center I administer LearnUpon and
-                KnowledgeOwl, and I led the integration of KnowledgeOwl content into Talkdesk's AI
-                Copilot. I also design and build the browser-based decision trees and the custom CSS
-                component library now running in production, while still designing and delivering
-                blended learning programs &mdash; live, virtual, and self-paced &mdash; across the
-                United States, Ireland, and the Philippines.
-              </p>
-            </div>
-
-            <div class="resume-section-heading">
-              <h2>Experience</h2>
-              <span class="resume-section-line" aria-hidden="true"></span>
-            </div>
-            <div class="experience-list">
-              <article class="experience-card sheet">
-                <div class="experience-card-header">
-                  <div>
-                    <h3 class="experience-role">Global L&amp;D Manager</h3>
-                    <div class="experience-company">14West / The Contact Center (TCC)</div>
-                  </div>
-                  <div class="experience-meta">
-                    <span class="experience-date">December 2025 &ndash; Present</span>
-                    <span class="experience-location">Remote</span>
-                  </div>
-                </div>
-                <p class="experience-summary">Promoted to lead the training function and a team of trainers, while continuing to own learning systems, knowledge management, and the tools behind them.</p>
-                <div class="experience-highlights">
-                  <div class="experience-highlight">Manage a team of trainers: scheduling, development, performance reviews, and a train-the-trainer program built on onboarding plans, scorecards, and mentoring.</div>
-                  <div class="experience-highlight">Own stakeholder management across clients, operations leadership, QA, and senior leadership, partnering on training strategy and operational readiness.</div>
-                  <div class="experience-highlight">Own global L&amp;D strategy across learning systems, knowledge management, and trainer development for a distributed organization.</div>
-                </div>
-                <div class="tags"><span class="tag tag-accent">Program Leadership</span><span class="tag">Team Management</span><span class="tag">L&amp;D Strategy</span></div>
-              </article>
-
-              <article class="experience-card sheet">
-                <div class="experience-card-header">
-                  <div>
-                    <h3 class="experience-role">Trainer &rarr; Learning &amp; Development</h3>
-                    <div class="experience-company">14West / The Contact Center (TCC)</div>
-                  </div>
-                  <div class="experience-meta">
-                    <span class="experience-date">October 2020 &ndash; December 2025</span>
-                    <span class="experience-location">Baltimore, MD / Remote</span>
-                  </div>
-                </div>
-                <p class="experience-summary">Hired as a Trainer and progressively expanded the role into learning systems, knowledge management, and front-end / technical enablement for multiple publishing clients.</p>
-                <div class="experience-highlights">
-                  <div class="experience-highlight">Administer LearnUpon, KnowledgeOwl, and Talkdesk Copilot, including user management, course builds and SCORM packages, certification paths, and reporting.</div>
-                  <div class="experience-highlight">Designed and deployed a modular CSS component library for KnowledgeOwl, improving the scannability and consistency of frontline operational guidance.</div>
-                  <div class="experience-highlight">Led the integration of KnowledgeOwl content into Talkdesk Copilot, building tagging, intent, and metadata structures to improve AI-assisted search results.</div>
-                  <div class="experience-highlight">Built SharePoint onboarding hubs, Power Automate workflows, and browser-based decision trees to improve coordination and self-service access.</div>
-                  <div class="experience-highlight">Deliver blended onboarding, upskilling, and soft-skills programs &mdash; classroom ILT and virtual instructor-led training (vILT) &mdash; for agents and managers across operations in the United States, Ireland, and the Philippines.</div>
-                  <div class="experience-highlight">Maintain learner satisfaction above 4.5+/5 across all programs and 90%+ first-time pass rates on new-hire certifications, evaluated at Kirkpatrick Levels 1&ndash;2 through standardized post-training surveys and certification assessments.</div>
-                  <div class="experience-highlight">Support 8+ client programs and have led onboarding for three clients, including a six-week Philippines call-center (BPO) launch in October 2022.</div>
-                  <div class="experience-highlight">Partnered with IT to move training and knowledge request intake from Airtable into Jira forms for knowledge-base updates, ILT requests, and e-learning work.</div>
-                  <div class="experience-highlight">Created and transitioned company-wide recertification programs, including SOP development, documentation management, and change enablement.</div>
-                </div>
-                <div class="tags"><span class="tag tag-accent">LearnUpon LMS</span><span class="tag">Talkdesk Copilot</span><span class="tag">KnowledgeOwl KMS</span><span class="tag">Front-End Enablement</span><span class="tag">Jira Workflows</span></div>
-              </article>
-
-              <article class="experience-card sheet">
-                <div class="experience-card-header">
-                  <div>
-                    <h3 class="experience-role">Front End Assistant Manager</h3>
-                    <div class="experience-company">Caraluzzi's Market</div>
-                  </div>
-                  <div class="experience-meta">
-                    <span class="experience-date">August 2018 &ndash; July 2020</span>
-                    <span class="experience-location">Newtown, CT</span>
-                  </div>
-                </div>
-                <p class="experience-summary">Supervised a 40-person front-end team and managed new-hire onboarding, service training, scheduling, cash handling, and operational compliance.</p>
-              </article>
-
-              <article class="experience-card sheet">
-                <div class="experience-card-header">
-                  <div>
-                    <h3 class="experience-role">Earlier Career</h3>
-                    <div class="experience-company">Customer Service, Training, and Community Experience</div>
-                  </div>
-                </div>
-                <div class="experience-highlights">
-                  <div class="experience-highlight">Associate Trainer and Catering Coordinator, Panera Bread &middot; 2015 &ndash; 2017</div>
-                  <div class="experience-highlight">Seasonal Guest Services Agent, Hampton Inn by Hilton &middot; 2017</div>
-                  <div class="experience-highlight">Summer Fellow, Hillary for America &middot; 2016</div>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <aside class="resume-sidebar">
-            <div class="sidebar-card sheet">
-              <h3>Core Skills</h3>
-              <div class="sidebar-skill-group"><div class="sidebar-skill-label">Instructional Design</div><div class="sidebar-tags"><span class="sidebar-tag">ADDIE</span><span class="sidebar-tag">Needs Analysis</span><span class="sidebar-tag">Curriculum Development</span><span class="sidebar-tag">Blended Learning</span><span class="sidebar-tag">vILT</span><span class="sidebar-tag">Microlearning</span><span class="sidebar-tag">Storyboarding</span></div></div>
-              <div class="sidebar-skill-group"><div class="sidebar-skill-label">Learning &amp; Development</div><div class="sidebar-tags"><span class="sidebar-tag">Training Enablement</span><span class="sidebar-tag">Learning Operations</span><span class="sidebar-tag">Talent Development</span><span class="sidebar-tag">Facilitation</span><span class="sidebar-tag">Coaching</span><span class="sidebar-tag">Onboarding</span><span class="sidebar-tag">Upskilling</span></div></div>
-              <div class="sidebar-skill-group"><div class="sidebar-skill-label">Technical</div><div class="sidebar-tags"><span class="sidebar-tag">Front-End Development</span><span class="sidebar-tag">HTML</span><span class="sidebar-tag">CSS</span><span class="sidebar-tag">JavaScript</span><span class="sidebar-tag">SharePoint</span><span class="sidebar-tag">Power Automate</span><span class="sidebar-tag">Microsoft Forms</span><span class="sidebar-tag">GitHub</span><span class="sidebar-tag">Jira</span></div></div>
-              <div class="sidebar-skill-group"><div class="sidebar-skill-label">Knowledge Management Systems (KMS)</div><div class="sidebar-tags"><span class="sidebar-tag">KnowledgeOwl</span><span class="sidebar-tag">Talkdesk Copilot</span><span class="sidebar-tag">Content Governance</span><span class="sidebar-tag">Information Design</span><span class="sidebar-tag">Intent Mapping</span><span class="sidebar-tag">Metadata</span></div></div>
-              <div class="sidebar-skill-group"><div class="sidebar-skill-label">Learning Management Systems (LMS)</div><div class="sidebar-tags"><span class="sidebar-tag">LearnUpon</span><span class="sidebar-tag">LMS Administration</span><span class="sidebar-tag">Course Builds</span><span class="sidebar-tag">SCORM</span><span class="sidebar-tag">Certification Paths</span><span class="sidebar-tag">Learning Analytics &amp; Reporting</span></div></div>
-              <div class="sidebar-skill-group"><div class="sidebar-skill-label">Operations &amp; Workflow Design</div><div class="sidebar-tags"><span class="sidebar-tag">Trainer Management</span><span class="sidebar-tag">Train-the-Trainer</span><span class="sidebar-tag">Stakeholder Management</span><span class="sidebar-tag">Jira Workflows</span><span class="sidebar-tag">Request Intake</span><span class="sidebar-tag">Airtable Migration</span><span class="sidebar-tag">Process Improvement</span><span class="sidebar-tag">Change Management</span><span class="sidebar-tag">Recertification</span></div></div>
-              <div class="sidebar-skill-group"><div class="sidebar-skill-label">Creative</div><div class="sidebar-tags"><span class="sidebar-tag">Premiere Pro</span><span class="sidebar-tag">After Effects</span><span class="sidebar-tag">Photoshop</span><span class="sidebar-tag">Audition</span><span class="sidebar-tag">Adobe Captivate</span></div></div>
-            </div>
-
-            <div class="sidebar-card sheet">
-              <h3>Education</h3>
-              <div class="edu-entry"><div class="edu-degree">Bachelor of Arts &mdash; Social Science</div><div class="edu-school">Towson University</div></div>
-            </div>
-
-            <div class="sidebar-card sheet">
-              <h3>Recognition</h3>
-              <div class="cert-entry"><div class="cert-icon" aria-hidden="true">A</div><div><div class="cert-name">Best Learning and Development Strategy</div><div class="cert-org">HR Leadership &amp; Management Awards shortlist &middot; Ireland, 2021</div></div></div>
-              <div class="cert-entry"><div class="cert-icon" aria-hidden="true">B</div><div><div class="cert-name">Best Training &amp; People Development</div><div class="cert-org">Waterford Chamber Business Awards shortlist &middot; 2021</div></div></div>
-              <div class="cert-entry"><div class="cert-icon" aria-hidden="true">C</div><div><div class="cert-name">International Remote Rollout</div><div class="cert-org">Led record-performing new-hire groups</div></div></div>
-            </div>
-
-            <div class="sidebar-card sheet resume-sidebar-cta">
-              <h3>See the work in action</h3>
-              <p>Explore project-based examples across platforms, workflows, and training operations.</p>
-              <a href="/portfolio#projects" class="btn btn-primary btn-sm">View Portfolio</a>
-            </div>
-          </aside>
+        <div class="resume-summary">
+          <h3 class="name">Professional Summary</h3>
+          <p>
+              L&amp;D leader who grew from a frontline Trainer into Global L&amp;D Manager, promoted in
+              December 2025, and who has stayed hands-on in instructional design and front-end
+              enablement, working the full ADDIE cycle from needs analysis through curriculum
+              development to evaluation. At 14West / The Contact Center I administer LearnUpon and
+              KnowledgeOwl, and I led the integration of KnowledgeOwl content into Talkdesk's AI
+              Copilot. I also design and build the browser-based decision trees and the custom CSS
+              component library now running in production, while still designing and delivering
+              blended learning programs &mdash; live, virtual, and self-paced &mdash; across the
+              United States, Ireland, and the Philippines.
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="cta-section">
+    <section class="section section--tint resume-jobs">
       <div class="container">
-        <div class="cta-sheet sheet stack">
-          <h2>Explore the <em>portfolio.</em></h2>
-          <p>The same work, with the context around it.</p>
-          <div class="hero-actions">
-            <a href="/portfolio#projects" class="btn btn-primary">View Portfolio <span class="arrow" aria-hidden="true">&rarr;</span></a>
-            <a href="jesse-becker-resume.pdf" download class="btn btn-ghost">Download PDF</a>
+        <h2 class="big">Experience</h2>
+        <div class="rows rows--spaced rows--three">
+          <article class="row job">
+            <p class="row-label job-when"><span>December 2025 &ndash; Present</span> <span>Remote</span></p>
+            <div class="job-who">
+              <h3 class="name">Global L&amp;D Manager</h3>
+              <p class="soft">14West / The Contact Center (TCC)</p>
+            </div>
+            <div class="job-what">
+              <p>Promoted to lead the training function and a team of trainers, while continuing to own learning systems, knowledge management, and the tools behind them.</p>
+              <ul class="points">
+                <li>Manage a team of trainers: scheduling, development, performance reviews, and a train-the-trainer program built on onboarding plans, scorecards, and mentoring.</li>
+                <li>Own stakeholder management across clients, operations leadership, QA, and senior leadership, partnering on training strategy and operational readiness.</li>
+                <li>Own global L&amp;D strategy across learning systems, knowledge management, and trainer development for a distributed organization.</li>
+              </ul>
+              <p class="commas soft job-tools"><span>Program Leadership</span> <span>Team Management</span> <span>L&amp;D Strategy</span></p>
+            </div>
+          </article>
+          <article class="row job">
+            <p class="row-label job-when"><span>October 2020 &ndash; December 2025</span> <span>Baltimore, MD / Remote</span></p>
+            <div class="job-who">
+              <h3 class="name">Trainer &rarr; Learning &amp; Development</h3>
+              <p class="soft">14West / The Contact Center (TCC)</p>
+            </div>
+            <div class="job-what">
+              <p>Hired as a Trainer and progressively expanded the role into learning systems, knowledge management, and front-end / technical enablement for multiple publishing clients.</p>
+              <ul class="points">
+                <li>Administer LearnUpon, KnowledgeOwl, and Talkdesk Copilot, including user management, course builds and SCORM packages, certification paths, and reporting.</li>
+                <li>Designed and deployed a modular CSS component library for KnowledgeOwl, improving the scannability and consistency of frontline operational guidance.</li>
+                <li>Led the integration of KnowledgeOwl content into Talkdesk Copilot, building tagging, intent, and metadata structures to improve AI-assisted search results.</li>
+                <li>Built SharePoint onboarding hubs, Power Automate workflows, and browser-based decision trees to improve coordination and self-service access.</li>
+                <li>Deliver blended onboarding, upskilling, and soft-skills programs &mdash; classroom ILT and virtual instructor-led training (vILT) &mdash; for agents and managers across operations in the United States, Ireland, and the Philippines.</li>
+                <li>Maintain learner satisfaction above 4.5+/5 across all programs and 90%+ first-time pass rates on new-hire certifications, evaluated at Kirkpatrick Levels 1&ndash;2 through standardized post-training surveys and certification assessments.</li>
+                <li>Support 8+ client programs and have led onboarding for three clients, including a six-week Philippines call-center (BPO) launch in October 2022.</li>
+                <li>Partnered with IT to move training and knowledge request intake from Airtable into Jira forms for knowledge-base updates, ILT requests, and e-learning work.</li>
+                <li>Created and transitioned company-wide recertification programs, including SOP development, documentation management, and change enablement.</li>
+              </ul>
+              <p class="commas soft job-tools"><span>LearnUpon LMS</span> <span>Talkdesk Copilot</span> <span>KnowledgeOwl KMS</span> <span>Front-End Enablement</span> <span>Jira Workflows</span></p>
+            </div>
+          </article>
+          <article class="row job">
+            <p class="row-label job-when"><span>August 2018 &ndash; July 2020</span> <span>Newtown, CT</span></p>
+            <div class="job-who">
+              <h3 class="name">Front End Assistant Manager</h3>
+              <p class="soft">Caraluzzi's Market</p>
+            </div>
+            <div class="job-what">
+              <p>Supervised a 40-person front-end team and managed new-hire onboarding, service training, scheduling, cash handling, and operational compliance.</p>
+            </div>
+          </article>
+          <article class="row job">
+            <p class="row-label job-when"></p>
+            <div class="job-who">
+              <h3 class="name">Earlier Career</h3>
+              <p class="soft">Customer Service, Training, and Community Experience</p>
+            </div>
+            <div class="job-what">
+              <ul class="points">
+                <li>Associate Trainer and Catering Coordinator, Panera Bread &middot; 2015 &ndash; 2017</li>
+                <li>Seasonal Guest Services Agent, Hampton Inn by Hilton &middot; 2017</li>
+                <li>Summer Fellow, Hillary for America &middot; 2016</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section resume-skills">
+      <div class="container">
+        <h2 class="big">Core Skills</h2>
+        <div class="rows rows--spaced">
+          <div class="row">
+            <h3 class="name">Instructional Design</h3>
+            <p class="commas"><span>ADDIE</span> <span>Needs Analysis</span> <span>Curriculum Development</span> <span>Blended Learning</span> <span>vILT</span> <span>Microlearning</span> <span>Storyboarding</span></p>
           </div>
+          <div class="row">
+            <h3 class="name">Learning &amp; Development</h3>
+            <p class="commas"><span>Training Enablement</span> <span>Learning Operations</span> <span>Talent Development</span> <span>Facilitation</span> <span>Coaching</span> <span>Onboarding</span> <span>Upskilling</span></p>
+          </div>
+          <div class="row">
+            <h3 class="name">Technical</h3>
+            <p class="commas"><span>Front-End Development</span> <span>HTML</span> <span>CSS</span> <span>JavaScript</span> <span>SharePoint</span> <span>Power Automate</span> <span>Microsoft Forms</span> <span>GitHub</span> <span>Jira</span></p>
+          </div>
+          <div class="row">
+            <h3 class="name">Knowledge Management Systems (KMS)</h3>
+            <p class="commas"><span>KnowledgeOwl</span> <span>Talkdesk Copilot</span> <span>Content Governance</span> <span>Information Design</span> <span>Intent Mapping</span> <span>Metadata</span></p>
+          </div>
+          <div class="row">
+            <h3 class="name">Learning Management Systems (LMS)</h3>
+            <p class="commas"><span>LearnUpon</span> <span>LMS Administration</span> <span>Course Builds</span> <span>SCORM</span> <span>Certification Paths</span> <span>Learning Analytics &amp; Reporting</span></p>
+          </div>
+          <div class="row">
+            <h3 class="name">Operations &amp; Workflow Design</h3>
+            <p class="commas"><span>Trainer Management</span> <span>Train-the-Trainer</span> <span>Stakeholder Management</span> <span>Jira Workflows</span> <span>Request Intake</span> <span>Airtable Migration</span> <span>Process Improvement</span> <span>Change Management</span> <span>Recertification</span></p>
+          </div>
+          <div class="row">
+            <h3 class="name">Creative</h3>
+            <p class="commas"><span>Premiere Pro</span> <span>After Effects</span> <span>Photoshop</span> <span>Audition</span> <span>Adobe Captivate</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint resume-more">
+      <div class="container pair">
+        <div>
+          <h2 class="big">Education</h2>
+          <div class="credits">
+            <h3>Bachelor of Arts &mdash; Social Science</h3>
+            <p class="soft">Towson University</p>
+          </div>
+        </div>
+        <div>
+          <h2 class="big">Recognition</h2>
+          <div class="credits">
+            <h3>Best Learning and Development Strategy</h3>
+            <p class="soft">HR Leadership &amp; Management Awards shortlist &middot; Ireland, 2021</p>
+            <h3>Best Training &amp; People Development</h3>
+            <p class="soft">Waterford Chamber Business Awards shortlist &middot; 2021</p>
+            <h3>International Remote Rollout</h3>
+            <p class="soft">Led record-performing new-hire groups</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section next">
+      <div class="container">
+        <h2 class="big">Explore the portfolio.</h2>
+        <p>The same work, with the context around it.</p>
+        <div class="next-links">
+          <a href="/portfolio" class="link">View Portfolio</a>
+          <a href="jesse-becker-resume.pdf" download class="link">Download PDF</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <p class="footer-brand">Jesse<em>&nbsp;Becker</em></p>
-        <p class="footer-tag">Global L&amp;D Manager &middot; Learning Systems &middot; Knowledge Management &amp; Tools</p>
-        <div class="footer-contact" aria-label="Contact Jesse Becker">
-          <a href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
-          <span aria-hidden="true">&middot;</span>
-          <a href="tel:+19786212223">978-621-2223 <small>Text or call</small></a>
-        </div>
-        <div class="footer-social">
-          <a href="https://www.linkedin.com/in/jesse-becker-830997100/" target="_blank" rel="noopener noreferrer" aria-label="Jesse Becker on LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-            LinkedIn
-          </a>
-        </div>
+    <div class="container">
+      <h2>Let&rsquo;s connect.</h2>
+      <div class="footer-contact">
+        <a class="link" href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
+        <a class="link" href="tel:+19786212223">978-621-2223</a>
+        <a class="link" href="https://www.linkedin.com/in/jesse-becker-830997100/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="/" class="footer-link">Home</a>
-        <a href="/portfolio#projects" class="footer-link">Portfolio</a>
-        <a href="/resume" class="footer-link">R&eacute;sum&eacute;</a>
-        <a href="/personal" class="footer-link">Personal</a>
-      </nav>
-      <p class="footer-base">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
+      <p class="footer-copyright">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
     </div>
   </footer>
 
-  <script src="site.js?v=20261230-1"></script>
-  <script>
-    initReveal({
-      singles: ['.resume-actions', '.resume-summary'],
-      items: [
-        { sel: '.experience-card', step: 0.07 },
-        { sel: '.sidebar-card', step: 0.07 }
-      ]
-    });
-  </script>
+  <script src="site.js?v=20261230-3"></script>
 </body>
 </html>

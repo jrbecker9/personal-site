@@ -2,64 +2,51 @@
    Jesse Becker - Personal Site  |  tokens.css
    Design tokens only. No selectors beyond :root / [data-theme].
    Every other stylesheet reads from here - never hardcode a
-   colour, spacing step, radius, or easing curve downstream.
+   colour, spacing step, or easing curve downstream.
    ========================================================== */
 
 :root {
   color-scheme: light;
 
-  /* -- Paper & ink surfaces -------------------------------- */
-  --bg:             #F7F2E9;
-  --surface:        #FFFDF8;
-  --surface-sunken: #EFE8DA;
-
-  /* -- Text ------------------------------------------------ */
-  --ink:       #171310;
-  --ink-soft:  #57504A;
-  --ink-faint: #6C645B;   /* >=4.5:1 on every paper surface, incl. --surface-sunken; captions run to 12px */
-
-  /* -- Accent (vermilion) ---------------------------------- */
-  /* --accent for large/display text and non-text marks.
-     --accent-deep for accent text below ~1.2rem: 5.2:1 on
-     paper and >=4.5:1 on --accent-tint and --surface-sunken. */
-  --accent:      #E8490F;
-  --accent-deep: #B93708;
-  --accent-tint: #FBE3D6;
-  --tape:        rgba(232, 73, 15, .16);
-
-  /* Text sitting on an accent fill. White only reaches ~3.1:1 on
-     this vermilion, so filled marks take dark ink instead. The
-     dark theme's accent is lighter still, so this holds there. */
-  --on-accent: #1A120C;
+  /* -- Surfaces and text ----------------------------------- */
+  --bg:       #FFFFFF;
+  --tint:     #D6E2E9;   /* alternate sections */
+  --raised:   #FFFFFF;   /* a pressed or picked row on --tint */
+  --ink:      #0D1820;
+  --ink-soft: #4B5F6C;   /* >=5:1 on --bg and --tint */
 
   /* -- Lines ----------------------------------------------- */
-  --hairline:        #E2D8C6;
-  --hairline-strong: #C9BEAC;
+  --hairline:        color-mix(in srgb, var(--ink) 25%, transparent);
+  --hairline-strong: color-mix(in srgb, var(--ink) 35%, transparent);
 
-  /* -- Elevation ------------------------------------------- */
-  --shadow-sheet: 0 1px 2px rgba(23,19,16,.06), 0 6px 18px rgba(23,19,16,.07);
-  --shadow-lift:  0 2px 4px rgba(23,19,16,.07), 0 16px 40px rgba(23,19,16,.13);
-  --shadow-float: 0 8px 20px rgba(23,19,16,.18), 0 32px 64px rgba(23,19,16,.24);
+  /* -- Night and amber ------------------------------------- */
+  /* Taken from the portrait, so they hold in both themes: the
+     header and footer are always night. Amber is the one accent
+     and always sits on night, or carries --night text. */
+  --night:          #0D1820;
+  --on-night:       #FFFFFF;
+  --night-soft:     #A9BAC6;
+  --night-hairline: color-mix(in srgb, var(--on-night) 30%, transparent);
+  --amber:          #F4B24E;
 
-  /* -- Grain overlay --------------------------------------- */
-  --grain-opacity: .05;
-  --grain-invert:  0;
+  /* -- Work samples ---------------------------------------- */
+  /* Embedded samples are light pages in both themes */
+  --specimen-bg:   #FFFFFF;
+  --specimen-ink:  #333333;
+  --specimen-line: #C5D3DC;
 
-  /* -- Printed-object surfaces ----------------------------- */
-  /* The polaroid is a physical white-framed print, not a panel, so
-     it keeps its paper colour in both themes rather than turning
-     into a dark card. Its caption ink is paired to it. */
-  --polaroid-bg:  var(--surface);
-  --polaroid-ink: var(--ink-soft);
+  /* -- Type ------------------------------------------------ */
+  --font: 'Familjen Grotesk', 'Segoe UI', Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  /* -- Decorative ghost marks ------------------------------ */
-  /* Multiplier for the oversized watermark glyphs and phase
-     numerals. A fixed opacity that whispers on cream shouts on
-     near-black, because the jump from dark paper to vermilion is
-     a much larger step than from light paper. */
-  --ghost-damp: 1;
+  --fs-small: 1.0625rem;
+  --fs-body:  1.25rem;
+  --fs-lead:  clamp(1.25rem, 1.8vw, 1.5rem);
+  --fs-name:  clamp(1.75rem, 2.7vw, 2.375rem);
+  --fs-large: clamp(1.5rem, 2.5vw, 2.25rem);
+  --fs-big:   clamp(2.25rem, 5vw, 4.5rem);
 
-  /* -- Spacing scale --------------------------------------- */
+  /* -- Spacing --------------------------------------------- */
   --sp-1:  .25rem;
   --sp-2:  .5rem;
   --sp-3:  .75rem;
@@ -68,99 +55,25 @@
   --sp-6:  2rem;
   --sp-8:  3rem;
   --sp-10: 4rem;
-  --sp-12: 5rem;
 
-  /* -- Type scale ------------------------------------------ */
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-  --fs-xs:     .78rem;
-  --fs-sm:     .9rem;
-  --fs-base:   1rem;
-  --fs-md:     1.08rem;
-  --fs-h3:     1.35rem;
-  --fs-h2:     clamp(1.7rem, 3.4vw, 2.4rem);
-  --fs-h1:     clamp(2.9rem, 6.8vw, 4.8rem);
-  --fs-banner: clamp(2rem, 4.5vw, 3rem);
-
-  /* -- Radii ----------------------------------------------- */
-  /* Shape carries meaning here: rectangles for controls and
-     chips, --r-lg for paper sheets, pills only for the stamp. */
-  --r-sm:   5px;
-  --r-md:   8px;
-  --r-lg:   10px;
-  --r-full: 999px;
+  --gutter:      clamp(1.375rem, 4.4vw, 4rem);
+  --column-gap:  clamp(1.25rem, 3vw, 2.75rem);
+  --section:     clamp(5rem, 9.4vw, 8.5rem);
+  --container-w: 1440px;
 
   /* -- Motion ---------------------------------------------- */
-  --ease-out:    cubic-bezier(.2, .7, .2, 1);
-  --ease-spring: cubic-bezier(.34, 1.45, .5, 1);
-  --dur-fast:    .2s;
-  --dur-mid:     .3s;
-  --dur-slow:    .6s;
-
-  /* -- Layout ---------------------------------------------- */
-  --nav-h:       4.25rem;
-  --container-w: 1120px;
-
-  /* -- Homepage palette ------------------------------------- */
-  /* Read only by css/home.css, which maps these onto the shared
-     names above. Night and amber come from the portrait itself,
-     so they hold in both themes; the --home-* set flips. */
-  --night:      #0D1820;
-  --on-night:   #FFFFFF;
-  --night-soft: #A9BAC6;
-  --amber:      #F4B24E;
-
-  --home-bg:     #FFFFFF;
-  --home-tint:   #D6E2E9;
-  --home-ink:    #0D1820;
-  --home-soft:   #4B5F6C;
-  --home-raised: #FFFFFF;
-  --font-home:   'Familjen Grotesk', 'Segoe UI', Arial, sans-serif;
-
-  /* The embedded knowledge-base sample is a light page in both themes */
-  --specimen-bg:  #FFFFFF;
-  --specimen-ink: #333333;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: .2s;
+  --dur-mid:  .3s;
+  --dur-slow: .9s;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg:             #171310;
-  --surface:        #221D18;
-  --surface-sunken: #110E0B;
-
-  --ink:       #F3EDE3;
-  --ink-soft:  #BFB4A6;
-  --ink-faint: #9A9188;   /* 5.4:1 on the dark --surface */
-
-  /* On dark paper the lighter vermilion clears contrast on its
-     own, so --accent-deep brightens rather than darkens. */
-  --accent:      #FF5A1F;
-  --accent-deep: #FF7A47;
-  --accent-tint: #3A2318;
-  --tape:        rgba(255, 90, 31, .22);
-
-  --hairline:        #342D24;
-  --hairline-strong: #4C4133;
-
-  --shadow-sheet: 0 1px 2px rgba(0,0,0,.35), 0 6px 18px rgba(0,0,0,.35);
-  --shadow-lift:  0 2px 4px rgba(0,0,0,.4),  0 16px 40px rgba(0,0,0,.55);
-  --shadow-float: 0 8px 20px rgba(0,0,0,.5),  0 32px 64px rgba(0,0,0,.6);
-
-  --grain-opacity: .07;
-  --grain-invert:  1;
-
-  /* Warm paper stock rather than pure white, so the print reads as
-     an object in the dark hero instead of a lit panel. */
-  --polaroid-bg:  #ECE4D6;
-  --polaroid-ink: #6B6259;
-
-  --ghost-damp: .55;
-
-  --home-bg:     #13212B;
-  --home-tint:   #1B2E3B;
-  --home-ink:    #F1F5F7;
-  --home-soft:   #A9BAC6;
-  --home-raised: #35505F;
+  --bg:       #13212B;
+  --tint:     #1B2E3B;
+  --raised:   #35505F;
+  --ink:      #F1F5F7;
+  --ink-soft: #A9BAC6;
 }

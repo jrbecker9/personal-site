@@ -20,320 +20,319 @@
   <meta name="twitter:description" content="Selected work across learning operations, LMS administration, knowledge management, workflow design, and front-end performance-support tools.">
   <meta name="twitter:image" content="https://jesserbecker.com/images/headshot.jpg">
   <meta name="twitter:image:alt" content="Jesse Becker L&amp;D portfolio">
-  <meta name="theme-color" content="#F7F2E9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0D1820">
 
   <!-- Apply the saved theme before first paint so there is no flash. -->
   <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/tokens.css?v=20261230-1">
-  <link rel="stylesheet" href="css/base.css?v=20261230-1">
-  <link rel="stylesheet" href="css/components.css?v=20261230-1">
-  <link rel="stylesheet" href="css/layout.css?v=20261230-1">
-  <link rel="stylesheet" href="css/pages.css?v=20261230-1">
-  <link rel="stylesheet" href="css/print.css?v=20261230-1" media="print">
+  <link rel="stylesheet" href="css/tokens.css?v=20261230-3">
+  <link rel="stylesheet" href="css/base.css?v=20261230-3">
+  <link rel="stylesheet" href="css/components.css?v=20261230-3">
+  <link rel="stylesheet" href="css/layout.css?v=20261230-3">
+  <link rel="stylesheet" href="css/pages.css?v=20261230-3">
+  <link rel="stylesheet" href="css/print.css?v=20261230-3" media="print">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a href="/" class="nav-logo">Jesse<em>&nbsp;Becker</em></a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="#projects" class="nav-link active" aria-current="page">Portfolio</a></li>
-        <li><a href="/personal" class="nav-link">Personal</a></li>
-        <li><a href="/resume" class="nav-link">R&eacute;sum&eacute;</a></li>
-        <li class="nav-theme-item">
-          <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
-            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05z"/></svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4L3.5 4.9zm13.5 13.5l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM19.1 3.5l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1zM5.6 17l1.4 1.4-2.1 2.1-1.4-1.4L5.6 17zM1 11h3v2H1v-2zm19 0h3v2h-3v-2z"/></svg>
-          </button>
-        </li>
-      </ul>
-    </div>
-  </nav>
+  <header class="site-header">
+    <a href="/" class="site-logo">Jesse Becker</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/portfolio" aria-current="page">Portfolio</a>
+      <a href="/personal">Personal</a>
+      <a href="/resume">R&eacute;sum&eacute;</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4L3.5 4.9zm13.5 13.5l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM19.1 3.5l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1zM5.6 17l1.4 1.4-2.1 2.1-1.4-1.4L5.6 17zM1 11h3v2H1v-2zm19 0h3v2h-3v-2z"/></svg>
+    </button>
+  </header>
 
-  <header class="page-banner">
+  <header class="banner">
     <div class="container">
-      <div class="page-banner-inner">
-        <span class="page-banner-icon">Selected work</span>
-        <h1>The <em>portfolio</em></h1>
-        <p>An instructional design and L&amp;D portfolio &mdash; everything from a CSS component library to a six-week BPO launch in the Philippines. Several have a working demo you can try.</p>
-      </div>
+      <h1>The portfolio</h1>
+      <p class="banner-lead">An instructional design and L&amp;D portfolio &mdash; everything from a CSS component library to a six-week BPO launch in the Philippines. Several have a working demo you can try.</p>
     </div>
   </header>
 
   <main id="main">
     <section class="section" id="projects">
       <div class="container">
-        <div class="section-head">
-          <span class="section-num">&#8470; 01</span>
-          <h2 class="section-title">Case studies and projects</h2>
-          <span class="section-rule" aria-hidden="true"></span>
-        </div>
-        <p class="section-subtitle">Filter by focus area, or just scroll.</p>
+        <h2 class="visually-hidden">Case studies and projects</h2>
+        <p class="soft">Filter by focus area, or just scroll.</p>
 
-        <div class="filter-row" role="group" aria-label="Portfolio filters">
-          <button class="filter-tab active" data-filter="all" aria-pressed="true">All Projects</button>
-          <button class="filter-tab" data-filter="km" aria-pressed="false">Knowledge Management</button>
-          <button class="filter-tab" data-filter="ld" aria-pressed="false">Learning &amp; Development</button>
-          <button class="filter-tab" data-filter="lt" aria-pressed="false">Learning Systems</button>
-          <button class="filter-tab" data-filter="ops" aria-pressed="false">Operations</button>
-          <button class="filter-tab" data-filter="tech" aria-pressed="false">Technical</button>
-          <button class="filter-tab" data-filter="creative" aria-pressed="false">Creative</button>
+        <div class="filters" role="group" aria-label="Portfolio filters">
+          <button class="filter" data-filter="all" aria-pressed="true">All Projects</button>
+          <button class="filter" data-filter="km" aria-pressed="false">Knowledge Management</button>
+          <button class="filter" data-filter="ld" aria-pressed="false">Learning &amp; Development</button>
+          <button class="filter" data-filter="lt" aria-pressed="false">Learning Systems</button>
+          <button class="filter" data-filter="ops" aria-pressed="false">Operations</button>
+          <button class="filter" data-filter="tech" aria-pressed="false">Technical</button>
+          <button class="filter" data-filter="creative" aria-pressed="false">Creative</button>
         </div>
 
-        <p class="filter-count" id="filter-count" role="status" aria-live="polite">Showing all 10 projects.</p>
+        <p class="filter-count soft" id="filter-count" role="status" aria-live="polite">Showing all 10 projects.</p>
 
-        <div class="project-grid" id="project-grid">
-          <article class="project-card sheet" id="kb-design-system" data-category="km tech">
-            <div class="project-card-top">
-              <span class="badge badge-accent">Knowledge Management</span>
-              <span class="badge badge-deep-dive">Deep Dive</span>
+        <div class="rows" id="project-list">
+          <article class="project" id="kb-design-system" data-category="km tech">
+            <div>
+              <h3 class="name">Knowledge Base Design System</h3>
+              <p class="soft">Knowledge Management</p>
+              <a class="project-shot" href="/case-study-kb" aria-label="Knowledge Base Design System"><img class="project-img" src="images/home-kb.jpg" alt="" width="1420" height="846" loading="lazy" decoding="async"></a>
             </div>
-            <h3 class="project-title">Knowledge Base Design System</h3>
-            <p class="project-summary">Designed and deployed a modular CSS component library for a KnowledgeOwl knowledge management system (KMS), turning plain articles into scannable operational guides for frontline teams.</p>
-            <div class="tags"><span class="tag tag-accent">KnowledgeOwl KMS</span><span class="tag">CSS</span><span class="tag">HTML</span><span class="tag">Information Design</span></div>
-            <div class="project-meta">
-              <div><div class="meta-label">Challenge</div><div class="meta-value">Make policy and process details easier to locate during live customer interactions.</div></div>
-              <div><div class="meta-label">Approach</div><div class="meta-value">Built reusable components, author snippets, and a consistent visual hierarchy.</div></div>
-              <div class="meta-full"><div class="meta-label">Impact</div><div class="meta-value">Frontline guidance became faster to scan and easier to use during live customer interactions.</div></div>
-            </div>
-            <a href="/case-study-kb" class="card-link">Explore the case study <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          </article>
-
-          <article class="project-card sheet" id="elearning-sales" data-category="ld tech">
-            <div class="project-card-top">
-              <span class="badge badge-accent">Learning &amp; Development</span>
-              <span class="badge badge-deep-dive">Deep Dive</span>
-            </div>
-            <h3 class="project-title">Interactive E-Learning: Sales Fundamentals</h3>
-            <p class="project-summary">Designed and coded a self-paced micro-course on core sales techniques inside a custom, LMS-style player - with lessons, gamification, and a graded knowledge check, built entirely in HTML, CSS, and JavaScript.</p>
-            <div class="tags"><span class="tag tag-accent">Instructional Design</span><span class="tag">E-Learning</span><span class="tag">Microlearning</span><span class="tag">Gamification</span><span class="tag">HTML / CSS / JS</span></div>
-            <div class="project-meta">
-              <div><div class="meta-label">Challenge</div><div class="meta-value">Demonstrate e-learning design with a real, interactive course - not just a description.</div></div>
-              <div><div class="meta-label">Approach</div><div class="meta-value">Followed ADDIE from storyboard to build: five lessons around real best practices in a hand-built LMS-style player.</div></div>
-              <div class="meta-full"><div class="meta-label">Outcome</div><div class="meta-value">A working, gamified course with a knowledge check that doubles as a live demo of design and front-end skill.</div></div>
-            </div>
-            <a href="/case-study-elearning" class="card-link">Take the course <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          </article>
-
-          <article class="project-card sheet" id="copilot" data-category="km">
-            <div class="project-card-top"><span class="badge badge-accent">Knowledge Management</span></div>
-            <h3 class="project-title">Talkdesk Copilot Knowledge Integration</h3>
-            <p class="project-summary">Led the integration of KnowledgeOwl content into Talkdesk's AI-driven Copilot to help teams surface more relevant information during customer interactions.</p>
-            <div class="tags"><span class="tag tag-accent">KnowledgeOwl</span><span class="tag">Talkdesk Copilot</span><span class="tag">Metadata</span><span class="tag">Intent Mapping</span></div>
-            <div class="project-meta">
-              <div><div class="meta-label">Challenge</div><div class="meta-value">Make a growing knowledge base easier to search in the flow of work.</div></div>
-              <div><div class="meta-label">Approach</div><div class="meta-value">Built tagging, intent, and metadata structures to improve AI-assisted results.</div></div>
-              <div class="meta-full"><div class="meta-label">Outcome</div><div class="meta-value">Agents surface more relevant articles directly inside Talkdesk, with less manual searching during live customer interactions.</div></div>
+            <div>
+              <p>Designed and deployed a modular CSS component library for a KnowledgeOwl knowledge management system (KMS), turning plain articles into scannable operational guides for frontline teams.</p>
+              <dl class="facts">
+                <div><dt>Challenge</dt><dd>Make policy and process details easier to locate during live customer interactions.</dd></div>
+                <div><dt>Approach</dt><dd>Built reusable components, author snippets, and a consistent visual hierarchy.</dd></div>
+                <div><dt>Impact</dt><dd>Frontline guidance became faster to scan and easier to use during live customer interactions.</dd></div>
+              </dl>
+              <p class="commas soft project-tools"><span>KnowledgeOwl KMS</span> <span>CSS</span> <span>HTML</span> <span>Information Design</span></p>
+              <a href="/case-study-kb" class="link">Explore the case study</a>
             </div>
           </article>
 
-          <article class="project-card sheet" id="operations-systems" data-category="ops tech">
-            <div class="project-card-top"><span class="badge badge-accent">Operations Systems</span></div>
-            <h3 class="project-title">Operations Systems</h3>
-            <p class="project-summary">The behind-the-scenes systems that keep training and knowledge work running across a distributed organization - built and owned end to end while supporting 8+ clients and three trainers.</p>
-            <div class="tags"><span class="tag tag-accent">Trainer Enablement</span><span class="tag">SharePoint</span><span class="tag">Power Automate</span><span class="tag">Jira</span><span class="tag">Recertification</span></div>
-            <div class="project-meta">
-              <div class="meta-full"><div class="meta-label">Trainer enablement</div><div class="meta-value">A train-the-trainer program - onboarding plans, scorecards, and mentoring - that makes delivery more consistent and helps new training staff ramp faster.</div></div>
-              <div class="meta-full"><div class="meta-label">Coordination &amp; automation</div><div class="meta-value">SharePoint onboarding hubs and Power Automate workflows that replaced scattered email and manual follow-up with one hub and automated status tracking.</div></div>
-              <div class="meta-full"><div class="meta-label">Request intake</div><div class="meta-value">Migrated training and knowledge requests from informal Airtable into Jira forms, giving IT and L&amp;D one trackable intake with shared visibility.</div></div>
-              <div class="meta-full"><div class="meta-label">Recertification</div><div class="meta-value">Created and transitioned company-wide recertification programs, including SOP development and documentation ownership.</div></div>
+          <article class="project" id="elearning-sales" data-category="ld tech">
+            <div>
+              <h3 class="name">Interactive E-Learning: Sales Fundamentals</h3>
+              <p class="soft">Learning &amp; Development</p>
+              <a class="project-shot" href="/case-study-elearning" aria-label="Interactive E-Learning: Sales Fundamentals"><img class="project-img" src="images/home-course.jpg" alt="" width="1100" height="676" loading="lazy" decoding="async"></a>
+            </div>
+            <div>
+              <p>Designed and coded a self-paced micro-course on core sales techniques inside a custom, LMS-style player - with lessons, gamification, and a graded knowledge check, built entirely in HTML, CSS, and JavaScript.</p>
+              <dl class="facts">
+                <div><dt>Challenge</dt><dd>Demonstrate e-learning design with a real, interactive course - not just a description.</dd></div>
+                <div><dt>Approach</dt><dd>Followed ADDIE from storyboard to build: five lessons around real best practices in a hand-built LMS-style player.</dd></div>
+                <div><dt>Outcome</dt><dd>A working, gamified course with a knowledge check that doubles as a live demo of design and front-end skill.</dd></div>
+              </dl>
+              <p class="commas soft project-tools"><span>Instructional Design</span> <span>E-Learning</span> <span>Microlearning</span> <span>Gamification</span> <span>HTML / CSS / JS</span></p>
+              <a href="/case-study-elearning" class="link">Take the course</a>
             </div>
           </article>
 
-          <article class="project-card sheet" id="training-journey" data-category="ld">
-            <div class="project-card-top">
-              <span class="badge badge-accent">Learning &amp; Development</span>
-              <span class="badge badge-deep-dive">Deep Dive</span>
+          <article class="project" id="copilot" data-category="km">
+            <div>
+              <h3 class="name">Talkdesk Copilot Knowledge Integration</h3>
+              <p class="soft">Knowledge Management</p>
             </div>
-            <h3 class="project-title">From Trainer to Global L&amp;D Manager</h3>
-            <p class="project-summary">An interactive six-phase timeline tracing the growth from frontline operations into facilitation, learning systems, a Philippines BPO launch, technical enablement, and team leadership.</p>
-            <div class="tags"><span class="tag tag-accent">Training Operations</span><span class="tag">Global Onboarding</span><span class="tag">Philippines BPO Launch</span><span class="tag">Team Leadership</span></div>
-            <div class="project-meta">
-              <div><div class="meta-label">Span</div><div class="meta-value">October 2020 to present across six phases of growth.</div></div>
-              <div><div class="meta-label">Reach</div><div class="meta-value">8+ clients supported, three client onboardings led, and three global regions reached.</div></div>
-              <div class="meta-full"><div class="meta-label">Current Scope</div><div class="meta-value">Now owns global L&amp;D strategy, systems, trainer development, and delivery across a distributed organization.</div></div>
-            </div>
-            <a href="/case-study-training" class="card-link">Explore the case study <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          </article>
-
-          <article class="project-card sheet" id="call-flows" data-category="km tech">
-            <div class="project-card-top"><span class="badge badge-accent">Performance Support</span><span class="badge badge-deep-dive">Deep Dive</span></div>
-            <h3 class="project-title">Interactive Decision Trees &amp; Call Flows</h3>
-            <p class="project-summary">Built browser-based decision trees and call-flow tools that give frontline staff clearer, more usable guidance during training and live work - coded from scratch in HTML, CSS, and JavaScript.</p>
-            <div class="tags"><span class="tag tag-accent">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Self-Service Learning</span></div>
-            <div class="project-meta">
-              <div><div class="meta-label">Challenge</div><div class="meta-value">Turn complex call procedures into practical, easy-to-follow support.</div></div>
-              <div><div class="meta-label">Approach</div><div class="meta-value">Designed interactive tools around real agent workflows.</div></div>
-              <div class="meta-full"><div class="meta-label">Outcome</div><div class="meta-value">Agents reach the right step-by-step answer faster, with more consistent handling and fewer unnecessary escalations.</div></div>
-            </div>
-            <a href="/case-study-callflows" class="card-link">Try the interactive demo <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          </article>
-
-          <article class="project-card sheet" data-category="lt">
-            <div class="project-card-top"><span class="badge badge-accent">Learning Systems</span></div>
-            <h3 class="project-title">LearnUpon Learning Infrastructure</h3>
-            <p class="project-summary">Administer an enterprise learning management system (LMS), including user management, course builds and SCORM packages, certification paths, and performance reporting.</p>
-            <div class="tags"><span class="tag tag-accent">LearnUpon</span><span class="tag">LMS Administration</span><span class="tag">SCORM</span><span class="tag">Certification Paths</span><span class="tag">Learning Analytics</span></div>
-            <div class="project-meta">
-              <div><div class="meta-label">Need</div><div class="meta-value">Support repeatable training and certification across multiple client programs.</div></div>
-              <div><div class="meta-label">Result</div><div class="meta-value">A maintained learning environment for onboarding, upskilling, and performance reporting.</div></div>
+            <div>
+              <p>Led the integration of KnowledgeOwl content into Talkdesk's AI-driven Copilot to help teams surface more relevant information during customer interactions.</p>
+              <dl class="facts">
+                <div><dt>Challenge</dt><dd>Make a growing knowledge base easier to search in the flow of work.</dd></div>
+                <div><dt>Approach</dt><dd>Built tagging, intent, and metadata structures to improve AI-assisted results.</dd></div>
+                <div><dt>Outcome</dt><dd>Agents surface more relevant articles directly inside Talkdesk, with less manual searching during live customer interactions.</dd></div>
+              </dl>
+              <p class="commas soft project-tools"><span>KnowledgeOwl</span> <span>Talkdesk Copilot</span> <span>Metadata</span> <span>Intent Mapping</span></p>
             </div>
           </article>
 
-          <article class="project-card sheet" data-category="ld">
-            <div class="project-card-top"><span class="badge badge-accent">Learning &amp; Development</span></div>
-            <h3 class="project-title">Global Onboarding &amp; Upskilling Programs</h3>
-            <p class="project-summary">Deliver blended new-hire, upskilling, and soft-skills programs for agents and managers across operations in the United States, Ireland, and the Philippines.</p>
-            <div class="tags"><span class="tag tag-accent">Facilitation</span><span class="tag">Blended Learning</span><span class="tag">vILT</span><span class="tag">Coaching</span><span class="tag">Customer Experience</span></div>
-            <div class="project-meta">
-              <div><div class="meta-label">Reach</div><div class="meta-value">Classroom, virtual instructor-led (vILT), and self-paced learning across three global regions.</div></div>
-              <div><div class="meta-label">Outcome</div><div class="meta-value">Maintained 4.5+/5 learner satisfaction across all programs (standardized post-training surveys) and 90%+ first-time pass rates on new-hire certifications - Kirkpatrick Levels 1&ndash;2.</div></div>
+          <article class="project" id="operations-systems" data-category="ops tech">
+            <div>
+              <h3 class="name">Operations Systems</h3>
+              <p class="soft">Operations Systems</p>
+            </div>
+            <div>
+              <p>The behind-the-scenes systems that keep training and knowledge work running across a distributed organization - built and owned end to end while supporting 8+ clients and three trainers.</p>
+              <dl class="facts">
+                <div><dt>Trainer enablement</dt><dd>A train-the-trainer program - onboarding plans, scorecards, and mentoring - that makes delivery more consistent and helps new training staff ramp faster.</dd></div>
+                <div><dt>Coordination &amp; automation</dt><dd>SharePoint onboarding hubs and Power Automate workflows that replaced scattered email and manual follow-up with one hub and automated status tracking.</dd></div>
+                <div><dt>Request intake</dt><dd>Migrated training and knowledge requests from informal Airtable into Jira forms, giving IT and L&amp;D one trackable intake with shared visibility.</dd></div>
+                <div><dt>Recertification</dt><dd>Created and transitioned company-wide recertification programs, including SOP development and documentation ownership.</dd></div>
+              </dl>
+              <p class="commas soft project-tools"><span>Trainer Enablement</span> <span>SharePoint</span> <span>Power Automate</span> <span>Jira</span> <span>Recertification</span></p>
             </div>
           </article>
 
-          <article class="project-card sheet" id="brand-identity" data-category="creative">
-            <div class="project-card-top">
-              <span class="badge badge-accent">Creative Production</span>
-              <span class="badge badge-deep-dive">Deep Dive</span>
+          <article class="project" id="training-journey" data-category="ld">
+            <div>
+              <h3 class="name">From Trainer to Global L&amp;D Manager</h3>
+              <p class="soft">Learning &amp; Development</p>
+              <a class="project-shot" href="/case-study-training" aria-label="From Trainer to Global L&amp;D Manager"><img class="project-img" src="images/philippines-bpo.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async"></a>
             </div>
-            <h3 class="project-title">Departmental Brand Identity System</h3>
-            <p class="project-summary">Designed and delivered a department's complete visual identity - mocked up in Photoshop, drawn as vectors in Adobe Illustrator, and exported at every size teams need, down to a sub-200px email-signature lockup. One master mark, a full lockup and colour system, localized for US and Ireland teams.</p>
-            <div class="tags"><span class="tag tag-accent">Adobe Illustrator</span><span class="tag">Photoshop</span><span class="tag">Brand Identity</span><span class="tag">Vector / SVG</span><span class="tag">Logo System</span></div>
-            <div class="project-meta">
-              <div><div class="meta-label">Challenge</div><div class="meta-value">A department with no consistent mark or visual standards across teams and regions.</div></div>
-              <div><div class="meta-label">Approach</div><div class="meta-value">One master mark, extended into horizontal, stacked, compact, and mark-only lockups with full colour and reverse variants.</div></div>
-              <div class="meta-full"><div class="meta-label">Outcome</div><div class="meta-value">A single, coherent identity that holds up in print or on screen, on light or dark, for US and IE teams.</div></div>
+            <div>
+              <p>An interactive six-phase timeline tracing the growth from frontline operations into facilitation, learning systems, a Philippines BPO launch, technical enablement, and team leadership.</p>
+              <dl class="facts">
+                <div><dt>Span</dt><dd>October 2020 to present across six phases of growth.</dd></div>
+                <div><dt>Reach</dt><dd>8+ clients supported, three client onboardings led, and three global regions reached.</dd></div>
+                <div><dt>Current Scope</dt><dd>Now owns global L&amp;D strategy, systems, trainer development, and delivery across a distributed organization.</dd></div>
+              </dl>
+              <p class="commas soft project-tools"><span>Training Operations</span> <span>Global Onboarding</span> <span>Philippines BPO Launch</span> <span>Team Leadership</span></p>
+              <a href="/case-study-training" class="link">Explore the case study</a>
             </div>
-            <a href="/case-study-brand-identity" class="card-link">Explore the case study <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </article>
 
-          <article class="project-card sheet" data-category="creative">
-            <div class="project-card-top"><span class="badge badge-accent">Creative Production</span></div>
-            <h3 class="project-title">Branded Multimedia Learning Assets</h3>
-            <p class="project-summary">Produced branded video and e-learning assets used in company-wide onboarding and client training sessions.</p>
-            <div class="tags"><span class="tag tag-accent">Premiere Pro</span><span class="tag">After Effects</span><span class="tag">Photoshop</span><span class="tag">Audition</span></div>
-            <div class="project-meta">
-              <div><div class="meta-label">Need</div><div class="meta-value">Create a consistent, professional visual language for L&amp;D content.</div></div>
-              <div><div class="meta-label">Result</div><div class="meta-value">Reusable production standards, including branded video intros and outros.</div></div>
+          <article class="project" id="call-flows" data-category="km tech">
+            <div>
+              <h3 class="name">Interactive Decision Trees &amp; Call Flows</h3>
+              <p class="soft">Performance Support</p>
+              <a class="project-shot" href="/case-study-callflows" aria-label="Interactive Decision Trees &amp; Call Flows"><img class="project-img" src="images/home-callflow.jpg" alt="" width="1100" height="676" loading="lazy" decoding="async"></a>
+            </div>
+            <div>
+              <p>Built browser-based decision trees and call-flow tools that give frontline staff clearer, more usable guidance during training and live work - coded from scratch in HTML, CSS, and JavaScript.</p>
+              <dl class="facts">
+                <div><dt>Challenge</dt><dd>Turn complex call procedures into practical, easy-to-follow support.</dd></div>
+                <div><dt>Approach</dt><dd>Designed interactive tools around real agent workflows.</dd></div>
+                <div><dt>Outcome</dt><dd>Agents reach the right step-by-step answer faster, with more consistent handling and fewer unnecessary escalations.</dd></div>
+              </dl>
+              <p class="commas soft project-tools"><span>HTML</span> <span>CSS</span> <span>JavaScript</span> <span>Self-Service Learning</span></p>
+              <a href="/case-study-callflows" class="link">Try the interactive demo</a>
+            </div>
+          </article>
+
+          <article class="project" data-category="lt">
+            <div>
+              <h3 class="name">LearnUpon Learning Infrastructure</h3>
+              <p class="soft">Learning Systems</p>
+            </div>
+            <div>
+              <p>Administer an enterprise learning management system (LMS), including user management, course builds and SCORM packages, certification paths, and performance reporting.</p>
+              <dl class="facts">
+                <div><dt>Need</dt><dd>Support repeatable training and certification across multiple client programs.</dd></div>
+                <div><dt>Result</dt><dd>A maintained learning environment for onboarding, upskilling, and performance reporting.</dd></div>
+              </dl>
+              <p class="commas soft project-tools"><span>LearnUpon</span> <span>LMS Administration</span> <span>SCORM</span> <span>Certification Paths</span> <span>Learning Analytics</span></p>
+            </div>
+          </article>
+
+          <article class="project" data-category="ld">
+            <div>
+              <h3 class="name">Global Onboarding &amp; Upskilling Programs</h3>
+              <p class="soft">Learning &amp; Development</p>
+            </div>
+            <div>
+              <p>Deliver blended new-hire, upskilling, and soft-skills programs for agents and managers across operations in the United States, Ireland, and the Philippines.</p>
+              <dl class="facts">
+                <div><dt>Reach</dt><dd>Classroom, virtual instructor-led (vILT), and self-paced learning across three global regions.</dd></div>
+                <div><dt>Outcome</dt><dd>Maintained 4.5+/5 learner satisfaction across all programs (standardized post-training surveys) and 90%+ first-time pass rates on new-hire certifications - Kirkpatrick Levels 1&ndash;2.</dd></div>
+              </dl>
+              <p class="commas soft project-tools"><span>Facilitation</span> <span>Blended Learning</span> <span>vILT</span> <span>Coaching</span> <span>Customer Experience</span></p>
+            </div>
+          </article>
+
+          <article class="project" id="brand-identity" data-category="creative">
+            <div>
+              <h3 class="name">Departmental Brand Identity System</h3>
+              <p class="soft">Creative Production</p>
+              <a class="project-shot" href="/case-study-brand-identity" aria-label="Departmental Brand Identity System"><svg class="project-img" viewBox="0 0 300 184" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h150v184H0z"/><path fill="#33424c" d="M150 0h150v184H150z"/><g fill="none" stroke-width="4"><circle cx="75" cy="76" r="17" stroke="#1F6F8B"/><circle cx="225" cy="76" r="17" stroke="#8CC3D6"/></g><g fill="#33424c"><circle fill="#1F6F8B" cx="75" cy="76" r="5.5"/><rect x="27" y="106" width="96" height="8" rx="4"/><rect x="45" y="121" width="60" height="6" rx="3"/></g><g fill="#fff"><circle fill="#8CC3D6" cx="225" cy="76" r="5.5"/><rect x="177" y="106" width="96" height="8" rx="4"/><rect x="195" y="121" width="60" height="6" rx="3"/></g></svg></a>
+            </div>
+            <div>
+              <p>Designed and delivered a department's complete visual identity - mocked up in Photoshop, drawn as vectors in Adobe Illustrator, and exported at every size teams need, down to a sub-200px email-signature lockup. One master mark, a full lockup and colour system, localized for US and Ireland teams.</p>
+              <dl class="facts">
+                <div><dt>Challenge</dt><dd>A department with no consistent mark or visual standards across teams and regions.</dd></div>
+                <div><dt>Approach</dt><dd>One master mark, extended into horizontal, stacked, compact, and mark-only lockups with full colour and reverse variants.</dd></div>
+                <div><dt>Outcome</dt><dd>A single, coherent identity that holds up in print or on screen, on light or dark, for US and IE teams.</dd></div>
+              </dl>
+              <p class="commas soft project-tools"><span>Adobe Illustrator</span> <span>Photoshop</span> <span>Brand Identity</span> <span>Vector / SVG</span> <span>Logo System</span></p>
+              <a href="/case-study-brand-identity" class="link">Explore the case study</a>
+            </div>
+          </article>
+
+          <article class="project" data-category="creative">
+            <div>
+              <h3 class="name">Branded Multimedia Learning Assets</h3>
+              <p class="soft">Creative Production</p>
+            </div>
+            <div>
+              <p>Produced branded video and e-learning assets used in company-wide onboarding and client training sessions.</p>
+              <dl class="facts">
+                <div><dt>Need</dt><dd>Create a consistent, professional visual language for L&amp;D content.</dd></div>
+                <div><dt>Result</dt><dd>Reusable production standards, including branded video intros and outros.</dd></div>
+              </dl>
+              <p class="commas soft project-tools"><span>Premiere Pro</span> <span>After Effects</span> <span>Photoshop</span> <span>Audition</span></p>
             </div>
           </article>
         </div>
 
-        <p class="section-note">Several examples are anonymized &mdash; client names, URLs, pricing, and policy details have been fictionalized to protect proprietary information.</p>
+        <p class="note project-note">Several examples are anonymized &mdash; client names, URLs, pricing, and policy details have been fictionalized to protect proprietary information.</p>
       </div>
     </section>
 
-    <section class="cta-section">
+    <section class="section section--tint next">
       <div class="container">
-        <div class="cta-sheet sheet stack">
-          <h2>The work behind the <em>r&eacute;sum&eacute;.</em></h2>
-          <p>See the full career timeline, tools, education, and recognition.</p>
-          <div class="hero-actions">
-            <a href="/resume" class="btn btn-primary">View R&eacute;sum&eacute; <span class="arrow" aria-hidden="true">&rarr;</span></a>
-            <a href="jesse-becker-resume.pdf" download class="btn btn-ghost">Download PDF</a>
-          </div>
+        <h2 class="big">The work behind the r&eacute;sum&eacute;.</h2>
+        <p>See the full career timeline, tools, education, and recognition.</p>
+        <div class="next-links">
+          <a href="/resume" class="link">View R&eacute;sum&eacute;</a>
+          <a href="jesse-becker-resume.pdf" download class="link">Download PDF</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <p class="footer-brand">Jesse<em>&nbsp;Becker</em></p>
-        <p class="footer-tag">Global L&amp;D Manager &middot; Learning Systems &middot; Knowledge Management &amp; Tools</p>
-        <div class="footer-contact" aria-label="Contact Jesse Becker">
-          <a href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
-          <span aria-hidden="true">&middot;</span>
-          <a href="tel:+19786212223">978-621-2223 <small>Text or call</small></a>
-        </div>
-        <div class="footer-social">
-          <a href="https://www.linkedin.com/in/jesse-becker-830997100/" target="_blank" rel="noopener noreferrer" aria-label="Jesse Becker on LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-            LinkedIn
-          </a>
-        </div>
+    <div class="container">
+      <h2>Let&rsquo;s connect.</h2>
+      <div class="footer-contact">
+        <a class="link" href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
+        <a class="link" href="tel:+19786212223">978-621-2223</a>
+        <a class="link" href="https://www.linkedin.com/in/jesse-becker-830997100/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="/" class="footer-link">Home</a>
-        <a href="#projects" class="footer-link">Portfolio</a>
-        <a href="/resume" class="footer-link">R&eacute;sum&eacute;</a>
-        <a href="/personal" class="footer-link">Personal</a>
-      </nav>
-      <p class="footer-base">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
+      <p class="footer-copyright">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
     </div>
   </footer>
 
-  <script src="site.js?v=20261230-1"></script>
+  <script src="site.js?v=20261230-3"></script>
   <script>
     (function () {
-      var tabs = document.querySelectorAll('.filter-tab');
-      var cards = document.querySelectorAll('.project-card');
+      var group = document.querySelector('.filters');
+      var filters = Array.prototype.slice.call(group.querySelectorAll('.filter'));
+      var projects = Array.prototype.slice.call(document.querySelectorAll('.project'));
       var count = document.getElementById('filter-count');
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-      function announce(shown, label) {
-        if (!count) return;
-        var noun = shown === 1 ? 'project' : 'projects';
-        count.textContent = label === 'all'
-          ? 'Showing all ' + shown + ' ' + noun + '.'
-          : 'Showing ' + shown + ' ' + noun + ' in this focus area.';
+      // One amber marker slides between the filters
+      var marker = document.createElement('span');
+      marker.className = 'filter-marker';
+      marker.setAttribute('aria-hidden', 'true');
+      group.prepend(marker);
+
+      function mark() {
+        var on = group.querySelector('[aria-pressed="true"]');
+        marker.style.width = on.offsetWidth + 'px';
+        marker.style.height = on.offsetHeight + 'px';
+        marker.style.transform = 'translate(' + on.offsetLeft + 'px,' + on.offsetTop + 'px)';
       }
 
-      tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          tabs.forEach(function (item) {
-            item.classList.remove('active');
-            item.setAttribute('aria-pressed', 'false');
-          });
-          tab.classList.add('active');
-          tab.setAttribute('aria-pressed', 'true');
+      if ('ResizeObserver' in window) new ResizeObserver(mark).observe(group);
+      if (document.fonts) document.fonts.ready.then(mark);
+      mark();
 
-          var filter = tab.dataset.filter;
-          var shown = 0;
+      function show(filter) {
+        var before = projects.map(function (p) { return p.hidden ? null : p.getBoundingClientRect().top; });
+        var shown = 0;
 
-          cards.forEach(function (card) {
-            var show = filter === 'all' || card.dataset.category.split(' ').indexOf(filter) !== -1;
-            card.dataset.visible = show ? '1' : '0';
-            if (show) {
-              shown++;
-              card.style.display = '';
-              card.style.opacity = '0';
-              card.style.transitionDelay = '0s';
-              card.classList.add('is-visible');
-              requestAnimationFrame(function () {
-                requestAnimationFrame(function () { card.style.opacity = ''; });
-              });
-            } else {
-              card.style.opacity = '0';
-              setTimeout(function () {
-                if (card.dataset.visible === '0') card.style.display = 'none';
-              }, 300);
-            }
-          });
+        projects.forEach(function (p) {
+          p.hidden = filter !== 'all' && p.dataset.category.split(' ').indexOf(filter) === -1;
+          if (!p.hidden) shown++;
+        });
 
-          announce(shown, filter);
+        count.textContent = 'Showing ' + (filter === 'all' ? 'all ' : '') + shown +
+          (shown === 1 ? ' project' : ' projects') + (filter === 'all' ? '.' : ' in this focus area.');
+
+        // Rows that stay glide to their new place; new ones fade in
+        if (still.matches || !group.animate) return;
+        projects.forEach(function (p, i) {
+          if (p.hidden) return;
+          var from = before[i] === null
+            ? { opacity: 0 }
+            : { transform: 'translateY(' + (before[i] - p.getBoundingClientRect().top) + 'px)' };
+          p.animate([from, {}], { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1)' });
+        });
+      }
+
+      filters.forEach(function (filter) {
+        filter.addEventListener('click', function () {
+          filters.forEach(function (f) { f.setAttribute('aria-pressed', String(f === filter)); });
+          mark();
+          show(filter.dataset.filter);
         });
       });
     })();
-
-    initReveal({
-      threshold: 0.05,
-      rootMargin: '0px 0px -20px 0px',
-      items: [{ sel: '.project-card', step: 0.1, mod: 3 }],
-      singles: ['.section-head', '.section-subtitle']
-    });
   </script>
 </body>
 </html>

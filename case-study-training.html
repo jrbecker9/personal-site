@@ -20,67 +20,44 @@
   <meta name="twitter:description" content="A six-phase progression from frontline call-center agent to learning systems owner, global onboarding lead, and training team manager.">
   <meta name="twitter:image" content="https://jesserbecker.com/images/headshot.jpg">
   <meta name="twitter:image:alt" content="Global learning and development career progression case study by Jesse Becker">
-  <meta name="theme-color" content="#F7F2E9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0D1820">
 
   <!-- Apply the saved theme before first paint so there is no flash. -->
   <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();</script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=20261230-1">
-  <link rel="stylesheet" href="css/base.css?v=20261230-1">
-  <link rel="stylesheet" href="css/components.css?v=20261230-1">
-  <link rel="stylesheet" href="css/layout.css?v=20261230-1">
-  <link rel="stylesheet" href="css/pages.css?v=20261230-1">
-  <link rel="stylesheet" href="css/print.css?v=20261230-1" media="print">
-  <link rel="stylesheet" href="case-study.css?v=20261230-1">
-  <link rel="stylesheet" href="training-case-study.css?v=20261230-1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=20261230-3">
+  <link rel="stylesheet" href="css/base.css?v=20261230-3">
+  <link rel="stylesheet" href="css/components.css?v=20261230-3">
+  <link rel="stylesheet" href="css/layout.css?v=20261230-3">
+  <link rel="stylesheet" href="css/print.css?v=20261230-3" media="print">
+  <link rel="stylesheet" href="case-study.css?v=20261230-3">
+  <link rel="stylesheet" href="training-case-study.css?v=20261230-3">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a href="/" class="nav-logo">Jesse<em>&nbsp;Becker</em></a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="/portfolio#projects" class="nav-link active" aria-current="page">Portfolio</a></li>
-        <li><a href="/personal" class="nav-link">Personal</a></li>
-        <li><a href="/resume" class="nav-link">R&eacute;sum&eacute;</a></li>
-        <li class="nav-theme-item">
-          <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
-            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05z"/></svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4L3.5 4.9zm13.5 13.5l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM19.1 3.5l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1zM5.6 17l1.4 1.4-2.1 2.1-1.4-1.4L5.6 17zM1 11h3v2H1v-2zm19 0h3v2h-3v-2z"/></svg>
-          </button>
-        </li>
-      </ul>
-    </div>
-  </nav>
+  <header class="site-header">
+    <a href="/" class="site-logo">Jesse Becker</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/portfolio" aria-current="true">Portfolio</a>
+      <a href="/personal">Personal</a>
+      <a href="/resume">R&eacute;sum&eacute;</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4L3.5 4.9zm13.5 13.5l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM19.1 3.5l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1zM5.6 17l1.4 1.4-2.1 2.1-1.4-1.4L5.6 17zM1 11h3v2H1v-2zm19 0h3v2h-3v-2z"/></svg>
+    </button>
+  </header>
 
-  <!-- Page Banner -->
-  <header class="page-banner cs-page-banner">
+  <header class="banner">
     <div class="container">
-      <div class="page-banner-inner">  
-        <nav class="cs-crumbs" aria-label="Breadcrumb">
-          <a href="/portfolio#projects">Portfolio</a>
-          <span class="cs-crumbs-sep" aria-hidden="true">/</span>
-          <span class="cs-crumbs-current" aria-current="page">From Trainer to Global L&amp;D Manager</span>
-        </nav>
-        <div class="cs-hero-kicker">Deep Dive <span aria-hidden="true"></span> Learning &amp; Development Leadership</div>
-        <h1>From Trainer to Global L&amp;D Manager</h1>
-        <p>A six-phase progression built on operational credibility - starting on the call floor and growing into learning systems owner, global onboarding lead, and training team manager.</p>
-        <div class="cs-hero-tags" aria-label="Project focus areas">
-          <span class="tag">Training Operations</span>
-          <span class="tag">L&amp;D Leadership</span>
-          <span class="tag">Learning Systems</span>
-        </div>
-      </div>
+      <p class="banner-path"><a href="/portfolio">Portfolio</a> &rsaquo; Learning &amp; Development Leadership</p>
+      <h1>From Trainer to Global L&amp;D Manager</h1>
+      <p class="banner-lead">A six-phase progression built on operational credibility - starting on the call floor and growing into learning systems owner, global onboarding lead, and training team manager.</p>
     </div>
   </header>
 
@@ -89,42 +66,41 @@
     <!-- -- Overview ---------------------------------------- -->
     <section class="section">
       <div class="container">
+        <h2 class="visually-hidden">Overview</h2>
 
-        <div class="cs-meta-grid">
-          <div class="cs-meta-card sheet">
-            <div class="cs-meta-label">Starting Point</div>
-            <h3>A New-Hire Class, Not a Trainer Desk</h3>
+        <div class="rows rows--three">
+          <div class="row">
+            <p class="row-label">Starting Point</p>
+            <h3 class="name">A New-Hire Class, Not a Trainer Desk</h3>
             <p>Hired as a Trainer in October 2020 - but rather than stepping straight to the front of the room, I spent my first month in the same standard onboarding class as every new agent, taking live calls to learn the systems, workflows, and pressures from the inside.</p>
           </div>
-          <div class="cs-meta-card sheet">
-            <div class="cs-meta-label">The Through-Line</div>
-            <h3>Training as an Ecosystem, Not a Class</h3>
+          <div class="row">
+            <p class="row-label">The Through-Line</p>
+            <h3 class="name">Training as an Ecosystem, Not a Class</h3>
             <p>Expanded the training function beyond live delivery into the infrastructure around it - knowledge systems, LMS platforms, automation workflows, creative production, and technical tooling. The goal at every stage: make learning sustainable after the classroom ends.</p>
           </div>
-          <div class="cs-meta-card sheet">
-            <div class="cs-meta-label">Where It Led</div>
-            <h3>Global L&amp;D Manager &amp; Strategic Partner</h3>
+          <div class="row">
+            <p class="row-label">Where It Led</p>
+            <h3 class="name">Global L&amp;D Manager &amp; Strategic Partner</h3>
             <p>Promoted to manager in December 2025, now managing a training team directly - including scheduling, development, and performance reviews - while partnering with clients, operations leadership, QA, and senior leadership on training strategy and operational readiness.</p>
           </div>
         </div>
-
-        <!-- Animated stat counters -->
-        <div class="cs-stats-row">
-          <div class="cs-stat">
-            <div class="cs-stat-num" data-count="8" data-suffix="+">8+</div>
-            <div class="cs-stat-label">Clients supported</div>
+        <div class="figures">
+          <div>
+            <p class="figure">8+</p>
+            <p>Clients supported</p>
           </div>
-          <div class="cs-stat">
-            <div class="cs-stat-num" data-count="4.5" data-suffix="+/5" data-decimal="1">4.5+/5</div>
-            <div class="cs-stat-label">Learner satisfaction, all programs</div>
+          <div>
+            <p class="figure">4.5+/5</p>
+            <p>Learner satisfaction, all programs</p>
           </div>
-          <div class="cs-stat">
-            <div class="cs-stat-num" data-count="90" data-suffix="%+">90%+</div>
-            <div class="cs-stat-label">First-time new-hire certification</div>
+          <div>
+            <p class="figure">90%+</p>
+            <p>First-time new-hire certification</p>
           </div>
-          <div class="cs-stat">
-            <div class="cs-stat-num" data-count="3" data-suffix="">3</div>
-            <div class="cs-stat-label">Client onboardings led</div>
+          <div>
+            <p class="figure">3</p>
+            <p>Client onboardings led</p>
           </div>
         </div>
 
@@ -132,246 +108,132 @@
     </section>
 
     <!-- -- Timeline ----------------------------------------- -->
-    <section class="tl-section section-alt" id="timeline">
+    <section class="section section--tint" id="timeline">
       <div class="container">
 
-        <div class="section-header">
-          <p class="section-label">Career Progression</p>
-          <h2 class="section-title">Six Phases of Growth</h2>
-          <p class="section-subtitle">Each phase expanded the scope of what "training" meant - and what it required.</p>
-        </div>
+        <h2 class="big">Six Phases of Growth</h2>
+        <p class="lead">Each phase expanded the scope of what "training" meant - and what it required.</p>
 
-        <!-- Compact journey bar -->
-        <div class="journey-bar" aria-hidden="true">
-          <div class="jb-step">
-            <div class="jb-dot">01</div>
-            <div class="jb-label">Frontline</div>
-          </div>
-          <div class="jb-connector"></div>
-          <div class="jb-step">
-            <div class="jb-dot">02</div>
-            <div class="jb-label">Facilitator</div>
-          </div>
-          <div class="jb-connector"></div>
-          <div class="jb-step">
-            <div class="jb-dot">03</div>
-            <div class="jb-label">Systems</div>
-          </div>
-          <div class="jb-connector"></div>
-          <div class="jb-step">
-            <div class="jb-dot">04</div>
-            <div class="jb-label">Launch</div>
-          </div>
-          <div class="jb-connector"></div>
-          <div class="jb-step">
-            <div class="jb-dot">05</div>
-            <div class="jb-label">Technical</div>
-          </div>
-          <div class="jb-connector"></div>
-          <div class="jb-step">
-            <div class="jb-dot">06</div>
-            <div class="jb-label">Leadership</div>
-          </div>
-        </div>
 
-        <!-- Timeline -->
-        <div class="tl-wrap" id="tl-wrap">
-          <div class="tl-spine" id="tl-spine" aria-hidden="true"></div>
+        <div class="timeline">
+          <div class="timeline-line" aria-hidden="true"><span class="timeline-dot"></span></div>
 
           <!-- Phase 1 -->
-          <div class="tl-entry" data-phase="1">
-            <div class="tl-node-col">
-              <div class="tl-year">Oct<br>2020</div>
-              <div class="tl-node">01</div>
+          <article class="phase">
+            <p class="phase-when">Oct 2020</p>
+            <div class="phase-what">
+              <p class="soft">Phase 01 - Frontline Foundation</p>
+              <h3 class="name">Learning the Job from the Agent Seat</h3>
+              <p>Hired as a Trainer, but before facilitating a single session I completed the same standard new-hire onboarding class every agent did. I learned the CRM, call handling procedures, client programs, and the real pressure of early call-taking from the inside - the same experience I'd be responsible for delivering.</p>
+              <ul class="points">
+                <li>Earned 100% on initial call audits within the first two weeks on the phones</li>
+                <li>Brought into L&amp;D on the strength of prior onboarding and training experience</li>
+                <li>Gained firsthand understanding of the gap between training materials and live operational reality</li>
+              </ul>
+              <p class="commas soft phase-tools"><span>Call Center Operations</span> <span>CRM Systems</span> <span>Quality Assessment</span> <span>Customer Service</span></p>
             </div>
-            <div class="tl-card">
-              <div class="tl-phase-label">Phase 01 - Frontline Foundation</div>
-              <h3 class="tl-card-title">Learning the Job from the Agent Seat</h3>
-              <p class="tl-card-desc">
-                Hired as a Trainer, but before facilitating a single session I completed the same standard new-hire onboarding class every agent did. I learned the CRM, call handling procedures, client programs, and the real pressure of early call-taking from the inside - the same experience I'd be responsible for delivering.
-              </p>
-              <div class="tl-wins">
-                <div class="tl-win">Earned 100% on initial call audits within the first two weeks on the phones</div>
-                <div class="tl-win">Brought into L&amp;D on the strength of prior onboarding and training experience</div>
-                <div class="tl-win">Gained firsthand understanding of the gap between training materials and live operational reality</div>
-              </div>
-              <div class="tags">
-                <span class="tag">Call Center Operations</span>
-                <span class="tag">CRM Systems</span>
-                <span class="tag">Quality Assessment</span>
-                <span class="tag">Customer Service</span>
-              </div>
-              <div class="tl-phase-bg" aria-hidden="true">01</div>
-            </div>
-          </div>
+          </article>
 
           <!-- Phase 2 -->
-          <div class="tl-entry" data-phase="2">
-            <div class="tl-node-col">
-              <div class="tl-year">Late<br>2020-21</div>
-              <div class="tl-node">02</div>
+          <article class="phase">
+            <p class="phase-when">Late 2020-21</p>
+            <div class="phase-what">
+              <p class="soft">Phase 02 - Facilitation &amp; Delivery</p>
+              <h3 class="name">Building a Training Practice from Scratch</h3>
+              <p>After demonstrating strong frontline performance, I began shadowing the existing trainer and gradually took on facilitation responsibility. My delivery style developed around a core principle: training should focus on what employees need to <em>do</em> with information, not just what they need to hear.</p>
+              <ul class="points">
+                <li>Delivered instructor-led and virtual new-hire onboarding across locations in the United States, Ireland, and the Philippines</li>
+                <li>Facilitated systems training, compliance programs, retention/cancellation workflows, and customer skills development</li>
+                <li>Developed structured facilitation approach grounded in practical application, not information transfer</li>
+              </ul>
+              <p class="commas soft phase-tools"><span>Instructor-Led Training</span> <span>Virtual Facilitation</span> <span>New Hire Onboarding</span> <span>Compliance Training</span> <span>Soft Skills</span></p>
             </div>
-            <div class="tl-card">
-              <div class="tl-phase-label">Phase 02 - Facilitation &amp; Delivery</div>
-              <h3 class="tl-card-title">Building a Training Practice from Scratch</h3>
-              <p class="tl-card-desc">
-                After demonstrating strong frontline performance, I began shadowing the existing trainer and gradually took on facilitation responsibility. My delivery style developed around a core principle: training should focus on what employees need to <em>do</em> with information, not just what they need to hear.
-              </p>
-              <div class="tl-wins">
-                <div class="tl-win">Delivered instructor-led and virtual new-hire onboarding across locations in the United States, Ireland, and the Philippines</div>
-                <div class="tl-win">Facilitated systems training, compliance programs, retention/cancellation workflows, and customer skills development</div>
-                <div class="tl-win">Developed structured facilitation approach grounded in practical application, not information transfer</div>
-              </div>
-              <div class="tags">
-                <span class="tag">Instructor-Led Training</span>
-                <span class="tag">Virtual Facilitation</span>
-                <span class="tag">New Hire Onboarding</span>
-                <span class="tag">Compliance Training</span>
-                <span class="tag">Soft Skills</span>
-              </div>
-              <div class="tl-phase-bg" aria-hidden="true">02</div>
-            </div>
-          </div>
+          </article>
 
           <!-- Phase 3 -->
-          <div class="tl-entry" data-phase="3">
-            <div class="tl-node-col">
-              <div class="tl-year">2021-<br>2022</div>
-              <div class="tl-node">03</div>
+          <article class="phase">
+            <p class="phase-when">2021-2022</p>
+            <div class="phase-what">
+              <p class="soft">Phase 03 - Learning Systems &amp; Knowledge Infrastructure</p>
+              <h3 class="name">Owning the Platforms Behind the Training</h3>
+              <p>My role expanded into the systems that support performance after class ends. I became responsible for the platforms, content architecture, and information structures that agents and trainers relied on daily - shifting from classroom delivery to the infrastructure around it.</p>
+              <ul class="points">
+                <li>Administered LearnUpon LMS: course builds, user setup, certification paths, reporting, and content maintenance</li>
+                <li>Took ownership of KnowledgeOwl knowledge base: structure, article layout, taxonomy, searchability, and content governance</li>
+                <li>Reorganized knowledge architecture to reduce time-to-answer during live customer interactions</li>
+                <li>Built and maintained certification paths and performance tracking frameworks in LearnUpon</li>
+              </ul>
+              <p class="commas soft phase-tools"><span>LearnUpon</span> <span>KnowledgeOwl</span> <span>LMS Administration</span> <span>Information Architecture</span> <span>Content Governance</span></p>
             </div>
-            <div class="tl-card">
-              <div class="tl-phase-label">Phase 03 - Learning Systems &amp; Knowledge Infrastructure</div>
-              <h3 class="tl-card-title">Owning the Platforms Behind the Training</h3>
-              <p class="tl-card-desc">
-                My role expanded into the systems that support performance after class ends. I became responsible for the platforms, content architecture, and information structures that agents and trainers relied on daily - shifting from classroom delivery to the infrastructure around it.
-              </p>
-              <div class="tl-wins">
-                <div class="tl-win">Administered LearnUpon LMS: course builds, user setup, certification paths, reporting, and content maintenance</div>
-                <div class="tl-win">Took ownership of KnowledgeOwl knowledge base: structure, article layout, taxonomy, searchability, and content governance</div>
-                <div class="tl-win">Reorganized knowledge architecture to reduce time-to-answer during live customer interactions</div>
-                <div class="tl-win">Built and maintained certification paths and performance tracking frameworks in LearnUpon</div>
-              </div>
-              <div class="tags">
-                <span class="tag">LearnUpon</span>
-                <span class="tag">KnowledgeOwl</span>
-                <span class="tag">LMS Administration</span>
-                <span class="tag">Information Architecture</span>
-                <span class="tag">Content Governance</span>
-              </div>
-              <div class="tl-phase-bg" aria-hidden="true">03</div>
-            </div>
-          </div>
+          </article>
 
           <!-- Phase 4 -->
-          <div class="tl-entry" data-phase="4">
-            <div class="tl-node-col">
-              <div class="tl-year">Oct-Nov<br>2022</div>
-              <div class="tl-node">04</div>
-            </div>
-            <div class="tl-card">
-              <div class="tl-phase-label">Phase 04 - Philippines BPO Launch</div>
-              <h3 class="tl-card-title">Onboarding a Trainer and a New Operating Partner</h3>
-              <p class="tl-card-desc">
-                Spent six weeks in the Philippines supporting the October 2022 launch of a BPO partner. The work went beyond delivering a class: I onboarded a trainer and helped a new company adopt our processes, expectations, systems, and approach to customer support.
-              </p>
-              <div class="tl-photo">
+          <article class="phase">
+            <p class="phase-when">Oct-Nov 2022</p>
+            <div class="phase-what">
+              <p class="soft">Phase 04 - Philippines BPO Launch</p>
+              <h3 class="name">Onboarding a Trainer and a New Operating Partner</h3>
+              <p>Spent six weeks in the Philippines supporting the October 2022 launch of a BPO partner. The work went beyond delivering a class: I onboarded a trainer and helped a new company adopt our processes, expectations, systems, and approach to customer support.</p>
+              <figure class="phase-photo">
                 <img src="images/philippines-bpo.jpg" alt="Philippines BPO launch, October 2022" width="1600" height="1200" loading="lazy" decoding="async">
-                <p class="tl-photo-caption">Philippines - October 2022</p>
-              </div>
-              <div class="tl-wins">
-                <div class="tl-win">Led an in-person six-week onboarding journey for a new Philippines BPO partner</div>
-                <div class="tl-win">Onboarded a trainer into our facilitation approach, workflows, systems, and quality expectations</div>
-                <div class="tl-win">Helped translate established processes into a new organizational context</div>
-                <div class="tl-win">Built operational credibility through hands-on launch support and early coaching</div>
-              </div>
-              <div class="tags">
-                <span class="tag">BPO Launch</span>
-                <span class="tag">Train-the-Trainer</span>
-                <span class="tag">Philippines</span>
-                <span class="tag">Process Adoption</span>
-                <span class="tag">Change Enablement</span>
-              </div>
-              <div class="tl-phase-bg" aria-hidden="true">04</div>
+                <figcaption>Philippines - October 2022</figcaption>
+              </figure>
+              <ul class="points">
+                <li>Led an in-person six-week onboarding journey for a new Philippines BPO partner</li>
+                <li>Onboarded a trainer into our facilitation approach, workflows, systems, and quality expectations</li>
+                <li>Helped translate established processes into a new organizational context</li>
+                <li>Built operational credibility through hands-on launch support and early coaching</li>
+              </ul>
+              <p class="commas soft phase-tools"><span>BPO Launch</span> <span>Train-the-Trainer</span> <span>Philippines</span> <span>Process Adoption</span> <span>Change Enablement</span></p>
             </div>
-          </div>
+          </article>
 
           <!-- Phase 5 -->
-          <div class="tl-entry" data-phase="5">
-            <div class="tl-node-col">
-              <div class="tl-year">2023-<br>2025</div>
-              <div class="tl-node">05</div>
+          <article class="phase">
+            <p class="phase-when">2023-2025</p>
+            <div class="phase-what">
+              <p class="soft">Phase 05 - Technical Enablement &amp; Creative Production</p>
+              <h3 class="name">Building the Tools Training Teams Actually Need</h3>
+              <p>Took on increasing responsibility for the digital and creative infrastructure supporting L&amp;D. This phase was about converting complex operational procedures into usable, polished resources - and reducing the manual overhead that was consuming team capacity.</p>
+              <ul class="points">
+                <li>Built browser-based decision trees and interactive call flows using HTML, CSS, and JavaScript</li>
+                <li>Created Power Automate workflows for onboarding coordination, trainer scheduling, and progress visibility</li>
+                <li>Produced multimedia learning assets in Premiere Pro, After Effects, Photoshop, and Audition</li>
+                <li>Supported Talkdesk Copilot AI knowledge integration - tagging, metadata, intent mapping, and KB content structure</li>
+                <li>Designed and deployed SharePoint training hubs consolidating resources previously scattered across email and shared drives</li>
+              </ul>
+              <p class="commas soft phase-tools"><span>HTML / CSS / JS</span> <span>Power Automate</span> <span>Adobe Creative Suite</span> <span>Talkdesk Copilot</span> <span>SharePoint</span> <span>AI Integration</span></p>
             </div>
-            <div class="tl-card">
-              <div class="tl-phase-label">Phase 05 - Technical Enablement &amp; Creative Production</div>
-              <h3 class="tl-card-title">Building the Tools Training Teams Actually Need</h3>
-              <p class="tl-card-desc">
-                Took on increasing responsibility for the digital and creative infrastructure supporting L&amp;D. This phase was about converting complex operational procedures into usable, polished resources - and reducing the manual overhead that was consuming team capacity.
-              </p>
-              <div class="tl-wins">
-                <div class="tl-win">Built browser-based decision trees and interactive call flows using HTML, CSS, and JavaScript</div>
-                <div class="tl-win">Created Power Automate workflows for onboarding coordination, trainer scheduling, and progress visibility</div>
-                <div class="tl-win">Produced multimedia learning assets in Premiere Pro, After Effects, Photoshop, and Audition</div>
-                <div class="tl-win">Supported Talkdesk Copilot AI knowledge integration - tagging, metadata, intent mapping, and KB content structure</div>
-                <div class="tl-win">Designed and deployed SharePoint training hubs consolidating resources previously scattered across email and shared drives</div>
-              </div>
-              <div class="tags">
-                <span class="tag">HTML / CSS / JS</span>
-                <span class="tag">Power Automate</span>
-                <span class="tag">Adobe Creative Suite</span>
-                <span class="tag">Talkdesk Copilot</span>
-                <span class="tag">SharePoint</span>
-                <span class="tag">AI Integration</span>
-              </div>
-              <div class="tl-phase-bg" aria-hidden="true">05</div>
-            </div>
-          </div>
+          </article>
 
           <!-- Phase 6 -->
-          <div class="tl-entry" data-phase="6">
-            <div class="tl-node-col">
-              <div class="tl-year">Dec<br>2025+</div>
-              <div class="tl-node">06</div>
+          <article class="phase">
+            <p class="phase-when">Dec 2025+</p>
+            <div class="phase-what">
+              <p class="soft">Phase 06 - Team Leadership &amp; Strategic Partnership</p>
+              <h3 class="name">From Doing the Work to Owning the Function</h3>
+              <p>Expanded into direct management of a training team. The scope of the role shifted - from executing training to owning training as an organizational function, with direct accountability for team performance, client relationships, and strategic alignment.</p>
+              <ul class="points">
+                <li>First direct reports: manages trainer scheduling, development plans, performance reviews, and delivery consistency</li>
+                <li>Partners directly with clients on training readiness, launch preparation, and program alignment</li>
+                <li>Participates in strategic planning conversations with operations leadership and senior management</li>
+                <li>Manages training needs analysis, rollout planning, and performance feedback loops across the organization</li>
+                <li>Maintains 4.5+/5 learner satisfaction across all programs and 90%+ first-time pass rates on new-hire certifications</li>
+              </ul>
+              <p class="commas soft phase-tools"><span>Team Management</span> <span>Performance Reviews</span> <span>Client Partnership</span> <span>Strategic Planning</span> <span>Training Needs Analysis</span></p>
             </div>
-            <div class="tl-card">
-              <div class="tl-phase-label">Phase 06 - Team Leadership &amp; Strategic Partnership</div>
-              <h3 class="tl-card-title">From Doing the Work to Owning the Function</h3>
-              <p class="tl-card-desc">
-                Expanded into direct management of a training team. The scope of the role shifted - from executing training to owning training as an organizational function, with direct accountability for team performance, client relationships, and strategic alignment.
-              </p>
-              <div class="tl-wins">
-                <div class="tl-win">First direct reports: manages trainer scheduling, development plans, performance reviews, and delivery consistency</div>
-                <div class="tl-win">Partners directly with clients on training readiness, launch preparation, and program alignment</div>
-                <div class="tl-win">Participates in strategic planning conversations with operations leadership and senior management</div>
-                <div class="tl-win">Manages training needs analysis, rollout planning, and performance feedback loops across the organization</div>
-                <div class="tl-win">Maintains 4.5+/5 learner satisfaction across all programs and 90%+ first-time pass rates on new-hire certifications</div>
-              </div>
-              <div class="tags">
-                <span class="tag">Team Management</span>
-                <span class="tag">Performance Reviews</span>
-                <span class="tag">Client Partnership</span>
-                <span class="tag">Strategic Planning</span>
-                <span class="tag">Training Needs Analysis</span>
-              </div>
-              <div class="tl-phase-bg" aria-hidden="true">06</div>
-            </div>
-          </div>
+          </article>
 
-        </div><!-- /tl-wrap -->
-
-        <div class="tl-future">
-            <div class="tl-node-col">
-              <div class="tl-year">Today</div>
-              <div class="tl-future-node" aria-hidden="true">&rarr;</div>
+          <article class="phase">
+            <p class="phase-when">Today</p>
+            <div class="phase-what">
+              <p class="soft">What Comes Next</p>
+              <h3 class="name">Still Building</h3>
+              <p>The timeline is current, not complete. I am continuing to grow the systems, teams, and learning experiences behind strong operations - turning each new challenge into a clearer process, a stronger resource, or a better path for the people doing the work.</p>
+              <p class="soft">Continuous improvement in progress.</p>
             </div>
-            <div class="tl-future-card">
-              <div class="tl-phase-label">What Comes Next</div>
-              <h3 class="tl-card-title">Still Building</h3>
-              <p class="tl-card-desc">
-                The timeline is current, not complete. I am continuing to grow the systems, teams, and learning experiences behind strong operations - turning each new challenge into a clearer process, a stronger resource, or a better path for the people doing the work.
-              </p>
-              <div class="tl-future-status"><span aria-hidden="true"></span> Continuous improvement in progress</div>
-            </div>
-          </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -379,100 +241,38 @@
     <section class="section">
       <div class="container">
 
-        <div class="section-header">
-          <p class="section-label">Capabilities</p>
-          <h2 class="section-title">What This Journey Developed</h2>
-          <p class="section-subtitle">Each phase added a new capability - and none of the earlier ones went away.</p>
-        </div>
+        <h2 class="big">What This Journey Developed</h2>
+        <p class="lead">Each phase added a new capability - and none of the earlier ones went away.</p>
 
-        <div class="cap-grid">
-          <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon">ILT</div>
-              <h3>Facilitation &amp; Delivery</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">ILT / vILT</span>
-              <span class="skill-tag">New Hire Onboarding</span>
-              <span class="skill-tag">Systems Training</span>
-              <span class="skill-tag">Compliance</span>
-              <span class="skill-tag">Retention / Sales</span>
-              <span class="skill-tag">Soft Skills</span>
-            </div>
+        <div class="rows rows--spaced">
+          <div class="row">
+            <h3 class="name">Facilitation &amp; Delivery</h3>
+            <p class="commas"><span>ILT / vILT</span> <span>New Hire Onboarding</span> <span>Systems Training</span> <span>Compliance</span> <span>Retention / Sales</span> <span>Soft Skills</span></p>
           </div>
 
-          <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon">LMS</div>
-              <h3>Learning Systems</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">LearnUpon</span>
-              <span class="skill-tag">KnowledgeOwl</span>
-              <span class="skill-tag">LMS Administration</span>
-              <span class="skill-tag">Cert Path Design</span>
-              <span class="skill-tag">Reporting</span>
-              <span class="skill-tag">Content Governance</span>
-            </div>
+          <div class="row">
+            <h3 class="name">Learning Systems</h3>
+            <p class="commas"><span>LearnUpon</span> <span>KnowledgeOwl</span> <span>LMS Administration</span> <span>Cert Path Design</span> <span>Reporting</span> <span>Content Governance</span></p>
           </div>
 
-          <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon">DEV</div>
-              <h3>Technical Enablement</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">HTML / CSS / JS</span>
-              <span class="skill-tag">Power Automate</span>
-              <span class="skill-tag">SharePoint</span>
-              <span class="skill-tag">Microsoft Forms</span>
-              <span class="skill-tag">Talkdesk Copilot</span>
-              <span class="skill-tag">AI Integration</span>
-            </div>
+          <div class="row">
+            <h3 class="name">Technical Enablement</h3>
+            <p class="commas"><span>HTML / CSS / JS</span> <span>Power Automate</span> <span>SharePoint</span> <span>Microsoft Forms</span> <span>Talkdesk Copilot</span> <span>AI Integration</span></p>
           </div>
 
-          <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon">AV</div>
-              <h3>Creative Production</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">Premiere Pro</span>
-              <span class="skill-tag">After Effects</span>
-              <span class="skill-tag">Photoshop</span>
-              <span class="skill-tag">Audition</span>
-              <span class="skill-tag">Captivate</span>
-              <span class="skill-tag">Branded Assets</span>
-            </div>
+          <div class="row">
+            <h3 class="name">Creative Production</h3>
+            <p class="commas"><span>Premiere Pro</span> <span>After Effects</span> <span>Photoshop</span> <span>Audition</span> <span>Captivate</span> <span>Branded Assets</span></p>
           </div>
 
-          <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon">TEAM</div>
-              <h3>Team &amp; People Leadership</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">Trainer Management</span>
-              <span class="skill-tag">Performance Reviews</span>
-              <span class="skill-tag">Coaching</span>
-              <span class="skill-tag">Development Plans</span>
-              <span class="skill-tag">Scheduling</span>
-              <span class="skill-tag">Consistency Programs</span>
-            </div>
+          <div class="row">
+            <h3 class="name">Team &amp; People Leadership</h3>
+            <p class="commas"><span>Trainer Management</span> <span>Performance Reviews</span> <span>Coaching</span> <span>Development Plans</span> <span>Scheduling</span> <span>Consistency Programs</span></p>
           </div>
 
-          <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon">OPS</div>
-              <h3>Strategic Partnership</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">Client Communication</span>
-              <span class="skill-tag">Ops Alignment</span>
-              <span class="skill-tag">Training Needs Analysis</span>
-              <span class="skill-tag">Launch Planning</span>
-              <span class="skill-tag">QA Coordination</span>
-            </div>
+          <div class="row">
+            <h3 class="name">Strategic Partnership</h3>
+            <p class="commas"><span>Client Communication</span> <span>Ops Alignment</span> <span>Training Needs Analysis</span> <span>Launch Planning</span> <span>QA Coordination</span></p>
           </div>
         </div>
 
@@ -480,82 +280,40 @@
     </section>
 
     <!-- -- Tools -------------------------------------------- -->
-    <section class="section section-alt">
+    <section class="section section--tint">
       <div class="container">
 
-        <div class="section-header cs-tech-head">
-          <p class="section-label">Tools &amp; Platforms</p>
-          <h2 class="section-title">Full Stack Used Across All Six Phases</h2>
-        </div>
-
-        <div class="tool-grid">
-          <div class="tool-pill"><div class="tool-dot" style="background:#8B5CF6"></div>LearnUpon</div>
-          <div class="tool-pill"><div class="tool-dot" style="background:#8B5CF6"></div>KnowledgeOwl</div>
-          <div class="tool-pill"><div class="tool-dot" style="background:#3B82F6"></div>Talkdesk</div>
-          <div class="tool-pill"><div class="tool-dot" style="background:#3B82F6"></div>Talkdesk Copilot</div>
-          <div class="tool-pill"><div class="tool-dot" style="background:#3B82F6"></div>Microsoft 365</div>
-          <div class="tool-pill"><div class="tool-dot" style="background:#14B8A6"></div>SharePoint</div>
-          <div class="tool-pill"><div class="tool-dot" style="background:#14B8A6"></div>Power Automate</div>
-          <div class="tool-pill"><div class="tool-dot" style="background:#14B8A6"></div>Microsoft Forms</div>
-          <div class="tool-pill"><div class="tool-dot" style="background:#06B6D4"></div>HTML / CSS</div>
-          <div class="tool-pill"><div class="tool-dot" style="background:#06B6D4"></div>JavaScript</div>
-          <div class="tool-pill"><div class="tool-dot" style="background:#F97316"></div>Adobe Premiere Pro</div>
-          <div class="tool-pill"><div class="tool-dot" style="background:#F97316"></div>Adobe After Effects</div>
-          <div class="tool-pill"><div class="tool-dot" style="background:#F97316"></div>Adobe Photoshop</div>
-          <div class="tool-pill"><div class="tool-dot" style="background:#F97316"></div>Adobe Audition</div>
-          <div class="tool-pill"><div class="tool-dot" style="background:#F97316"></div>Adobe Captivate</div>
-          <div class="tool-pill"><div class="tool-dot" style="background:#6B7280"></div>Teams</div>
-          <div class="tool-pill"><div class="tool-dot" style="background:#6B7280"></div>Excel</div>
-          <div class="tool-pill"><div class="tool-dot" style="background:#6B7280"></div>PowerPoint</div>
-        </div>
+        <h2 class="big">Full Stack Used Across All Six Phases</h2>
+        <p class="commas large"><span>LearnUpon</span> <span>KnowledgeOwl</span> <span>Talkdesk</span> <span>Talkdesk Copilot</span> <span>Microsoft 365</span> <span>SharePoint</span> <span>Power Automate</span> <span>Microsoft Forms</span> <span>HTML / CSS</span> <span>JavaScript</span> <span>Adobe Premiere Pro</span> <span>Adobe After Effects</span> <span>Adobe Photoshop</span> <span>Adobe Audition</span> <span>Adobe Captivate</span> <span>Teams</span> <span>Excel</span> <span>PowerPoint</span></p>
 
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta-section">
+    <section class="section next">
       <div class="container">
-        <div class="cta-sheet sheet stack">
-        <h2>See more of the <em>work.</em></h2>
+        <h2 class="big">See more of the work.</h2>
         <p>Most of the systems named in this timeline have a case study of their own, from the KnowledgeOwl component library to the call-flow tools.</p>
-        <div class="hero-actions">
-          <a href="/portfolio#projects" class="btn btn-primary">Back to Portfolio</a>
-          <a href="/resume" class="btn btn-ghost">View R&eacute;sum&eacute;</a>
+        <div class="next-links">
+          <a href="/portfolio" class="link">Back to Portfolio</a>
+          <a href="/resume" class="link">View R&eacute;sum&eacute;</a>
         </div>
-      </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <p class="footer-brand">Jesse<em>&nbsp;Becker</em></p>
-        <p class="footer-tag">Global L&amp;D Manager &middot; Learning Systems &middot; Knowledge Management &amp; Tools</p>
-        <div class="footer-contact" aria-label="Contact Jesse Becker">
-          <a href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
-          <span aria-hidden="true">&middot;</span>
-          <a href="tel:+19786212223">978-621-2223 <small>Text or call</small></a>
-        </div>
-        <div class="footer-social">
-          <a href="https://www.linkedin.com/in/jesse-becker-830997100/" target="_blank" rel="noopener noreferrer" aria-label="Jesse Becker on LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-            LinkedIn
-          </a>
-        </div>
+    <div class="container">
+      <h2>Let&rsquo;s connect.</h2>
+      <div class="footer-contact">
+        <a class="link" href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
+        <a class="link" href="tel:+19786212223">978-621-2223</a>
+        <a class="link" href="https://www.linkedin.com/in/jesse-becker-830997100/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="/" class="footer-link">Home</a>
-        <a href="/portfolio#projects" class="footer-link">Portfolio</a>
-        <a href="/resume" class="footer-link">R&eacute;sum&eacute;</a>
-        <a href="/personal" class="footer-link">Personal</a>
-      </nav>
-      <p class="footer-base">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
+      <p class="footer-copyright">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
     </div>
   </footer>
-  <script src="site.js?v=20261230-1"></script>
-  <script src="training-case-study.js?v=20261230-1"></script>
+  <script src="site.js?v=20261230-3"></script>
+  <script src="training-case-study.js?v=20261230-3"></script>
 </body>
 </html>

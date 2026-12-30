@@ -29,12 +29,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/tokens.css?v=20261230-1">
-  <link rel="stylesheet" href="css/base.css?v=20261230-1">
-  <link rel="stylesheet" href="css/components.css?v=20261230-1">
-  <link rel="stylesheet" href="css/layout.css?v=20261230-1">
-  <link rel="stylesheet" href="css/home.css?v=20261230-1">
-  <link rel="stylesheet" href="css/print.css?v=20261230-1" media="print">
+  <link rel="stylesheet" href="css/tokens.css?v=20261230-3">
+  <link rel="stylesheet" href="css/base.css?v=20261230-3">
+  <link rel="stylesheet" href="css/components.css?v=20261230-3">
+  <link rel="stylesheet" href="css/layout.css?v=20261230-3">
+  <link rel="stylesheet" href="css/home.css?v=20261230-3">
+  <link rel="stylesheet" href="css/print.css?v=20261230-3" media="print">
+  <link rel="stylesheet" href="css/print.css?v=20261230-3" media="print">
   <link rel="preload" as="image" href="images/headshot.jpg" fetchpriority="high">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script type="application/ld+json">
@@ -85,10 +86,10 @@
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="home-header">
-    <a href="/" class="home-logo" aria-current="page">Jesse Becker</a>
-    <nav class="home-nav" aria-label="Main">
-      <a href="/portfolio#projects">Portfolio</a>
+  <header class="site-header">
+    <a href="/" class="site-logo" aria-current="page">Jesse Becker</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/portfolio">Portfolio</a>
       <a href="/personal">Personal</a>
       <a href="/resume">R&eacute;sum&eacute;</a>
     </nav>
@@ -124,43 +125,43 @@
           <div>
             <a class="ask-row" href="/resume"><span>I have two minutes</span><svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M1.5 1.5L9 9l-7.5 7.5"/></svg></a>
             <a class="ask-row" href="/case-study-training"><span>I run a training team</span><svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M1.5 1.5L9 9l-7.5 7.5"/></svg></a>
-            <a class="ask-row" href="/portfolio#projects"><span>I want to try something you made</span><svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M1.5 1.5L9 9l-7.5 7.5"/></svg></a>
+            <a class="ask-row" href="/portfolio"><span>I want to try something you made</span><svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M1.5 1.5L9 9l-7.5 7.5"/></svg></a>
             <a class="ask-row" href="/personal"><span>I&rsquo;m just curious</span><svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M1.5 1.5L9 9l-7.5 7.5"/></svg></a>
           </div>
         </div>
         <div class="ask-steps" hidden>
-          <button type="button" class="home-link" data-back>Back</button>
-          <button type="button" class="home-link" data-restart>Start over</button>
+          <button type="button" class="link" data-back>Back</button>
+          <button type="button" class="link" data-restart>Start over</button>
         </div>
       </div>
     </section>
 
-    <section class="home-lead home-wrap" aria-labelledby="lead">
-      <h2 id="lead" class="home-big">I started on the phones. Now I run the training function.</h2>
-      <div class="home-steps">
-        <div class="home-step">
-          <p class="home-step-year">2020</p>
-          <h3 class="home-name">Trainer</h3>
+    <section class="home-lead container" aria-labelledby="lead">
+      <h2 id="lead" class="big">I started on the phones. Now I run the training function.</h2>
+      <div class="rows rows--spaced rows--three">
+        <div class="row">
+          <p class="row-label">2020</p>
+          <h3 class="name">Trainer</h3>
           <p>I spent my first month in the same class as every new agent, taking live calls to learn the job from their seat.</p>
         </div>
-        <div class="home-step">
-          <p class="home-step-year">2022</p>
-          <h3 class="home-name">Philippines launch</h3>
+        <div class="row">
+          <p class="row-label">2022</p>
+          <h3 class="name">Philippines launch</h3>
           <p>Six weeks on site opening a call center with a new partner: training their trainer and helping a new company learn how we work.</p>
         </div>
-        <div class="home-step">
-          <p class="home-step-year">2025</p>
-          <h3 class="home-name">Global L&amp;D Manager</h3>
+        <div class="row">
+          <p class="row-label">2025</p>
+          <h3 class="name">Global L&amp;D Manager</h3>
           <p>I lead a team of trainers and own the strategy, the learning systems and the knowledge base behind them.</p>
         </div>
       </div>
-      <p class="home-results">Learners rate the programs 4.5+ out of 5, and 90%+ of new hires certify first time. The work spans 8+ client programs in three countries.</p>
-      <a class="home-link" href="/case-study-training">Read how the role grew</a>
+      <p class="home-results large">Learners rate the programs 4.5+ out of 5, and 90%+ of new hires certify first time. The work spans 8+ client programs in three countries.</p>
+      <a class="link" href="/case-study-training">Read how the role grew</a>
     </section>
 
     <section class="home-build" aria-labelledby="build">
-      <div class="home-wrap">
-        <h2 id="build" class="home-big">When the answer is hard to find, I build a better way to find it.</h2>
+      <div class="container">
+        <h2 id="build" class="big">When the answer is hard to find, I build a better way to find it.</h2>
 
         <!-- Fictional sample content. "Before" is the same article as plain paragraphs. -->
         <div class="split kb-split">
@@ -173,31 +174,31 @@
           <input class="split-range" type="range" min="4" max="96" step="2" value="50" aria-label="Compare the article before and after">
           <div class="split-bar" aria-hidden="true"><span class="split-knob"><svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 1L1 7l6 6M17 1l6 6-6 6"/></svg></span></div>
         </div>
-        <div class="home-row home-row--caption">
-          <h3 class="home-name">Knowledge base</h3>
+        <div class="pair home-row home-row--caption">
+          <h3 class="name">Knowledge base</h3>
           <div>
             <p>Agents had to read whole articles to find one policy detail, mid-call. I designed 15+ components any author can drop in, so the answer stands out in seconds. Drag across to see the difference.</p>
-            <a class="home-link" href="/case-study-kb">Explore the case study</a>
+            <a class="link" href="/case-study-kb">Explore the case study</a>
           </div>
         </div>
 
-        <div class="home-row home-row--middle">
+        <div class="pair home-row home-row--middle">
           <div>
-            <h3 class="home-name">Call flows</h3>
+            <h3 class="name">Call flows</h3>
             <p>One question at a time, until there is one clear action left. You used one at the top of this page; this is the version agents use, with the details fictionalized.</p>
-            <a class="home-link" href="/case-study-callflows">Try the full demo</a>
+            <a class="link" href="/case-study-callflows">Try the full demo</a>
           </div>
           <a href="/case-study-callflows" aria-label="Try the call flow demo"><img class="home-shot" src="images/home-callflow.jpg" alt="" width="1100" height="676" loading="lazy"></a>
         </div>
 
-        <div class="home-row">
+        <div class="pair home-row">
           <div>
-            <h3 class="home-name">Courses</h3>
+            <h3 class="name">Courses</h3>
             <p>Five short lessons and a graded check, in a course player I wrote from scratch as a demonstration. Here is one of its questions.</p>
-            <a class="home-link" href="/case-study-elearning">Take the whole course</a>
+            <a class="link" href="/case-study-elearning">Take the whole course</a>
           </div>
           <div class="quiz" role="group" aria-labelledby="quiz-question">
-            <p id="quiz-question" class="home-name">A prospect says, &ldquo;Your price is higher than I expected.&rdquo; What is the best first response?</p>
+            <p id="quiz-question" class="name">A prospect says, &ldquo;Your price is higher than I expected.&rdquo; What is the best first response?</p>
             <div class="quiz-options">
               <button type="button" class="quiz-option" aria-pressed="false">Immediately offer a discount</button>
               <button type="button" class="quiz-option" aria-pressed="false" data-right>Acknowledge it, then ask what they&rsquo;re comparing it to</button>
@@ -210,16 +211,16 @@
       </div>
     </section>
 
-    <section class="home-after home-wrap" aria-labelledby="after">
-      <h2 id="after" class="home-big">After hours it&rsquo;s two dogs, two cats and a camera.</h2>
+    <section class="home-after container" aria-labelledby="after">
+      <h2 id="after" class="big">After hours it&rsquo;s two dogs, two cats and a camera.</h2>
       <div class="home-photos">
         <figure>
-          <div class="split gull-split">
+          <div class="split split--mono gull-split">
             <img class="split-layer split-img" src="images/home-gull.jpg" alt="A seagull mid-flight against a pale blue sky" width="1200" height="857" loading="lazy">
             <div class="split-layer split-layer--top"><img class="split-img" src="images/home-gull.jpg" alt="" width="1200" height="857" loading="lazy"></div>
             <div class="split-bar" aria-hidden="true"></div>
           </div>
-          <figcaption>Caught mid-glide. <a class="home-link" href="/personal">See the photographs</a></figcaption>
+          <figcaption>Caught mid-glide. <a class="link" href="/personal">See the photographs</a></figcaption>
         </figure>
         <figure>
           <img class="home-dogs" src="images/dogs-web-landscape.jpg" alt="Two dogs playing on the grass" width="1200" height="675" loading="lazy">
@@ -229,19 +230,20 @@
     </section>
   </main>
 
-  <footer class="home-footer">
-    <div class="home-wrap">
+  <footer class="site-footer">
+    <div class="container">
       <h2>Let&rsquo;s connect.</h2>
-      <div class="home-contact">
-        <a class="home-link" href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
-        <a class="home-link" href="tel:+19786212223">978-621-2223</a>
-        <a class="home-link" href="https://www.linkedin.com/in/jesse-becker-830997100/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <div class="footer-contact">
+        <a class="link" href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
+        <a class="link" href="tel:+19786212223">978-621-2223</a>
+        <a class="link" href="https://www.linkedin.com/in/jesse-becker-830997100/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
-      <p class="home-copyright">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
+      <p class="footer-copyright">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
     </div>
   </footer>
 
-  <script src="site.js?v=20261230-1"></script>
-  <script src="home.js?v=20261230-1"></script>
+  <script src="site.js?v=20261230-3"></script>
+  <script src="split.js?v=20261230-3"></script>
+  <script src="home.js?v=20261230-3"></script>
 </body>
 </html>

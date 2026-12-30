@@ -1,396 +1,65 @@
 /* ==========================================================
    Jesse Becker - Personal Site  |  training-case-study.css
-   The career-progression timeline.
-
-   The old version gave every phase its own hue, which read as
-   six unrelated colours. Progression is now carried by the
-   phase number and the spine, so the accent stays single.
-
-   Progressive enhancement: training-case-study.js sets
-   .training-js on <html>. Without it every entry is visible at
-   rest, so the content survives with JavaScript disabled.
+   The career timeline. An amber line draws down beside the six
+   phases as the page scrolls; training-case-study.js sets --at.
+   Without it the line simply rests fully drawn.
 
    Depends on: css/tokens.css, css/base.css, css/components.css,
                case-study.css
    ========================================================== */
 
-/* ==========================================================
-   Stat row (this page uses its own -num / -row class names)
-   ========================================================== */
-
-.cs-stats-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--sp-4);
-}
-
-.cs-meta-label {
-  margin-bottom: var(--sp-3);
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--accent-deep);
-}
-
-.cs-stat-num {
-  margin-bottom: var(--sp-2);
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -.02em;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-
-/* ==========================================================
-   Timeline
-   ========================================================== */
-
-.tl-section { padding: var(--sp-12) 0; }
-
-.tl-wrap {
+.timeline {
+  --at: 100%;
+  --line-x: 11rem;
   position: relative;
-  max-width: 820px;
-  margin: 0 auto;
+  margin-top: clamp(3rem, 5.8vw, 5.25rem);
 }
 
-.tl-spine {
+.timeline-line {
   position: absolute;
-  left: 32px;          /* centres on the 68px node column */
-  top: 52px;
-  bottom: 0;
+  inset: .75rem auto 0 var(--line-x);
   width: 2px;
-  border-radius: 99px;
-  background: linear-gradient(
-    to bottom,
-    var(--accent) 0%,
-    var(--accent) 70%,
-    var(--hairline-strong) 100%
-  );
-  transform-origin: top center;
-  transform: scaleY(1);
-  transition: transform 1.6s cubic-bezier(.22, 1, .36, 1);
-  pointer-events: none;
+  background: var(--hairline);
 }
 
-.training-js .tl-spine { transform: scaleY(0); }
-.training-js .tl-wrap.spine-drawn .tl-spine { transform: scaleY(1); }
-
-/* -- Entry row --------------------------------------------- */
-
-.tl-entry {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sp-5);
-  margin-bottom: var(--sp-6);
-  opacity: 1;
-  transform: translateX(0);
-  transition: opacity .55s var(--ease-out), transform .55s var(--ease-out);
-}
-
-.training-js .tl-entry { opacity: 0; transform: translateX(20px); }
-.training-js .tl-entry.tl-visible { opacity: 1; transform: translateX(0); }
-
-.tl-node-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  width: 68px;
-  flex-shrink: 0;
-  padding-top: 2px;
-}
-
-.tl-year {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: .72rem;
-  font-weight: 600;
-  line-height: 1.2;
-  text-align: center;
-  color: var(--ink-faint);
-}
-
-.tl-node {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 1.1rem;
-  box-shadow: 0 0 0 4px var(--bg), 0 4px 14px rgba(23,19,16,.18);
-  transform: scale(1);
-  transition: transform .4s var(--ease-spring) .18s;
-}
-
-.training-js .tl-node { transform: scale(0); }
-.training-js .tl-entry.tl-visible .tl-node { transform: scale(1); }
-
-/* -- Card -------------------------------------------------- */
-
-.tl-card {
-  flex: 1;
-  position: relative;
-  overflow: hidden;
-  padding: var(--sp-5);
-  border: 1px solid var(--hairline);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-sheet);
-  transition: transform var(--dur-mid) var(--ease-spring),
-              box-shadow var(--dur-mid) var(--ease-out);
-}
-
-.tl-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
-
-.tl-phase-label {
-  margin-bottom: var(--sp-2);
-  font-size: .7rem;
-  font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--accent-deep);
-}
-
-.tl-card-title {
-  margin-bottom: var(--sp-2);
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 560;
-  letter-spacing: -.015em;
-}
-
-.tl-card-desc { margin-bottom: var(--sp-4); font-size: .9rem; line-height: 1.65; color: var(--ink-soft); }
-
-.tl-wins { display: flex; flex-direction: column; gap: var(--sp-2); margin-bottom: var(--sp-4); }
-
-.tl-win {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sp-3);
-  font-size: .85rem;
-  line-height: 1.5;
-  color: var(--ink-soft);
-}
-
-.tl-win::before {
+.timeline-line::before {
   content: "";
   display: block;
-  flex-shrink: 0;
-  width: 6px;
-  height: 6px;
-  margin-top: .42rem;
-  border-radius: 50%;
-  background: var(--accent);
-  opacity: .8;
-}
-
-/* Oversized phase numeral bleeding off the card corner */
-.tl-phase-bg {
-  position: absolute;
-  right: -6px;
-  bottom: -22px;
-  font-family: var(--font-display);
-  font-size: 6rem;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -.04em;
-  color: var(--accent);
-  opacity: calc(.08 * var(--ghost-damp));
-  user-select: none;
-  pointer-events: none;
-}
-
-/* Photo inside a timeline card */
-.tl-photo {
   width: 100%;
-  margin: var(--sp-4) 0;
-  overflow: hidden;
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-sm);
+  height: var(--at);
+  background: var(--amber);
+  transition: height .3s var(--ease-out);
 }
 
-/* The source is a portrait frame, so a short strip crops away the subject.
-   The taller band plus the downward bias keeps the road and the tricycle
-   in view instead of framing empty sky. */
-.tl-photo img {
-  width: 100%;
-  height: 320px;
-  object-fit: cover;
-  object-position: 50% 65%;
-  display: block;
-  transition: transform .4s var(--ease-out);
-}
-
-.tl-photo:hover img { transform: scale(1.025); }
-
-.tl-photo-caption {
-  margin-top: var(--sp-2);
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: .75rem;
-  text-align: right;
-  color: var(--ink-faint);
-}
-
-/* -- Future-facing endpoint -------------------------------- */
-
-.tl-future {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sp-5);
-  max-width: 820px;
-  margin: var(--sp-1) auto 0;
-}
-
-.tl-future::before {
-  content: "";
+.timeline-dot {
   position: absolute;
-  top: -2.2rem;
-  left: 32px;
-  height: calc(2.2rem + 22px);
-  border-left: 2px dashed var(--hairline-strong);
+  top: var(--at);
+  left: 50%;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: -.625rem;
+  border-radius: 50%;
+  background: var(--amber);
+  transition: top .3s var(--ease-out);
 }
 
-.tl-future-node {
+.phase {
   display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 2px dashed var(--accent);
-  border-radius: 50%;
-  background: var(--bg);
-  color: var(--accent-deep);
-  font-size: 1.1rem;
-  font-weight: 800;
-  box-shadow: 0 0 0 4px var(--bg);
+  grid-template-columns: calc(var(--line-x) - 1.5rem) minmax(0, 1fr);
+  gap: .75rem 5rem;
 }
 
-.tl-future-card {
-  flex: 1;
-  padding: var(--sp-5);
-  border: 1px dashed var(--hairline-strong);
-  border-radius: var(--r-lg);
-  background: var(--surface-sunken);
-}
+.phase + .phase { margin-top: clamp(4rem, 7vw, 6.5rem); }
 
-.tl-future-status {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  font-size: .74rem;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--accent-deep);
-}
+.phase-what { max-width: 46rem; }
+.phase-what > * + * { margin-top: 1.25rem; }
+.phase-what .soft + .name { margin-top: .375rem; }
+.phase-tools { font-size: var(--fs-small); }
 
-.tl-future-status span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-tint);
-}
+.phase-photo img { width: 100%; height: clamp(16rem, 30vw, 26rem); object-fit: cover; object-position: 50% 65%; }
+.phase-photo figcaption { margin-top: .75rem; font-size: var(--fs-small); }
 
-/* ==========================================================
-   Journey bar (compact phase row above the timeline)
-   ========================================================== */
-
-.journey-bar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: var(--sp-8);
-  flex-wrap: nowrap;
-}
-
-.jb-step { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); min-width: 0; }
-
-.jb-dot {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: .95rem;
-  box-shadow: 0 0 0 3px var(--bg), 0 3px 10px rgba(23,19,16,.14);
-}
-
-.jb-label {
-  font-size: .68rem;
-  font-weight: 600;
-  text-align: center;
-  white-space: nowrap;
-  color: var(--ink-faint);
-}
-
-.jb-connector {
-  flex: 1;
-  height: 1px;
-  min-width: 24px;
-  max-width: 80px;
-  margin-bottom: 20px;   /* aligns with the dot centres */
-  background: var(--hairline-strong);
-}
-
-/* ==========================================================
-   Capability cards + tool pills
-   ========================================================== */
-
-.cap-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--sp-5);
-}
-
-.tool-grid { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
-
-.tool-pill {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-4);
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--r-md);
-  background: var(--surface);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  color: var(--ink-soft);
-}
-
-.tool-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  background: var(--accent);
-}
-
-/* ==========================================================
-   Responsive
-   ========================================================== */
-
-@media (max-width: 900px) {
-  .cs-stats-row { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 680px) {
-  .journey-bar { display: none; }   /* the full timeline says the same thing */
-  .tl-year { font-size: .66rem; }
-  .tl-node,
-  .tl-future-node { width: 34px; height: 34px; font-size: 1rem; }
-  .tl-spine { left: 26px; }
-  .tl-future::before { left: 26px; }
-  .tl-node-col { width: 56px; }
-  .tl-photo img { height: 240px; }
+@media (max-width: 760px) {
+  .timeline { --line-x: 0rem; }
+  .phase { grid-template-columns: minmax(0, 1fr); padding-left: 2.25rem; }
 }

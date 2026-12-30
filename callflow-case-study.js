@@ -4,61 +4,6 @@
 
 /* Footer year + nav toggle are handled by the shared site.js */
 
-/* Scroll reveal */
-if ('IntersectionObserver' in window) {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); } });
-  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-  document.querySelectorAll('.section-header, .cs-meta-card, .cs-stat, .skill-card').forEach((el, i) => {
-    el.classList.add('reveal');
-    el.style.transitionDelay = ((i % 3) * 0.06) + 's';
-    obs.observe(el);
-  });
-}
-
-/* Animated stat counters */
-(function () {
-  const counters = document.querySelectorAll('.cs-stat-value[data-count]');
-  if (!counters.length) return;
-
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function setCounter(el, value) {
-    const suffix = el.dataset.suffix || '';
-    el.textContent = Math.round(value) + suffix;
-  }
-
-  function runCounter(el) {
-    const target = Number(el.dataset.count);
-    const duration = 600;
-    const start = performance.now();
-
-    function frame(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCounter(el, target * eased);
-      if (progress < 1) requestAnimationFrame(frame);
-    }
-
-    requestAnimationFrame(frame);
-  }
-
-  if (reducedMotion || !('IntersectionObserver' in window)) {
-    counters.forEach(el => setCounter(el, Number(el.dataset.count)));
-    return;
-  }
-
-  const counterObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      runCounter(entry.target);
-      counterObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0.5 });
-
-  counters.forEach(el => counterObserver.observe(el));
-})();
-
 /* -- Decision-tree engine ----------------------------------- */
 (function () {
   const root = document.getElementById('cf-demo');

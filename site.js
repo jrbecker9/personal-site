@@ -24,38 +24,6 @@
     });
   }
 
-  /* -- Mobile navigation ---------------------------------- */
-
-  function initMobileNav() {
-    var toggle = document.querySelector('.nav-toggle');
-    var links = document.querySelector('.nav-links');
-    if (!toggle || !links) return;
-
-    toggle.addEventListener('click', function () {
-      var open = links.classList.toggle('open');
-      toggle.classList.toggle('open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-
-    // Close the menu when a link is chosen or Escape is pressed
-    links.addEventListener('click', function (e) {
-      if (e.target.closest('.nav-link')) close();
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && links.classList.contains('open')) {
-        close();
-        toggle.focus();
-      }
-    });
-
-    function close() {
-      links.classList.remove('open');
-      toggle.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    }
-  }
-
   /* -- Theme ---------------------------------------------- */
 
   function initTheme() {
@@ -131,7 +99,7 @@
 
       // Hand focus back to the top of the page so keyboard users are
       // not stranded at the end of the document after the jump.
-      var first = document.querySelector('.skip-link') || document.querySelector('.nav-logo');
+      var first = document.querySelector('.skip-link') || document.querySelector('.site-logo');
       if (first) first.focus({ preventScroll: true });
     });
   }
@@ -139,112 +107,6 @@
   /* -- Boot ------------------------------------------------ */
 
   initYear();
-  initMobileNav();
   initTheme();
   initToTop();
 })();
-
-/* ==========================================================
-   Scroll reveal
-   Pages call window.initReveal({...}) with:
-     singles : ['.selector', ...]        - each match revealed
-     grids   : ['.selector', ...]        - children, staggered
-     items   : [{ sel, step, mod }, ...] - flat list, staggered
-     step / threshold / rootMargin       - optional tuning
-   ========================================================== */
-
-window.initReveal = function (cfg) {
-  if (!('IntersectionObserver' in window)) return null;
-  cfg = cfg || {};
-
-  var step = cfg.step != null ? cfg.step : 0.08;
-  var obs = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        e.target.classList.add('is-visible');
-        obs.unobserve(e.target);
-      }
-    });
-  }, {
-    threshold: cfg.threshold || 0.08,
-    rootMargin: cfg.rootMargin || '0px 0px -30px 0px'
-  });
-
-  function mark(el, delay) {
-    el.classList.add('reveal');
-    if (delay) el.style.transitionDelay = delay + 's';
-    obs.observe(el);
-  }
-
-  (cfg.singles || []).forEach(function (sel) {
-    document.querySelectorAll(sel).forEach(function (el) { mark(el, 0); });
-  });
-
-  (cfg.grids || []).forEach(function (sel) {
-    document.querySelectorAll(sel + ' > *').forEach(function (el, i) { mark(el, i * step); });
-  });
-
-  (cfg.items || []).forEach(function (spec) {
-    var s = spec.step != null ? spec.step : step;
-    var mod = spec.mod || 0;
-    document.querySelectorAll(spec.sel).forEach(function (el, i) {
-      mark(el, (mod ? i % mod : i) * s);
-    });
-  });
-
-  return obs;
-};
-
-/* ==========================================================
-   Count-up
-   Animates numeric values into view once. Each element
-   declares its own target via data attributes:
-     data-count="90"  data-suffix="%+"  data-decimals="0"
-   Suffixes render into a <sup> so display type can style them.
-   ========================================================== */
-
-window.initCounters = function (containerSel) {
-  var container = document.querySelector(containerSel);
-  if (!container) return;
-
-  var els = Array.prototype.slice.call(container.querySelectorAll('[data-count]'));
-  if (!els.length) return;
-
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function render(el, value) {
-    var decimals = parseInt(el.dataset.decimals || '0', 10);
-    var suffix = el.dataset.suffix || '';
-    el.textContent = value.toFixed(decimals);
-    if (suffix) {
-      var sup = document.createElement('sup');
-      sup.textContent = suffix;
-      el.appendChild(sup);
-    }
-  }
-
-  function settle() {
-    els.forEach(function (el) { render(el, parseFloat(el.dataset.count)); });
-  }
-
-  if (reduced || !('IntersectionObserver' in window)) { settle(); return; }
-
-  var ran = false;
-  var ease = function (t) { return t < .5 ? 2 * t * t : -1 + (4 - 2 * t) * t; };
-
-  new IntersectionObserver(function (entries, observer) {
-    if (!entries[0].isIntersecting || ran) return;
-    ran = true;
-    observer.disconnect();
-
-    var start = performance.now();
-    var duration = 600;
-
-    (function frame(now) {
-      var p = Math.min((now - start) / duration, 1);
-      var eased = ease(p);
-      els.forEach(function (el) { render(el, parseFloat(el.dataset.count) * eased); });
-      if (p < 1) requestAnimationFrame(frame);
-    })(start);
-  }, { threshold: 0.5 }).observe(container);
-};

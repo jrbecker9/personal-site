@@ -1,75 +1,19 @@
-document.documentElement.classList.add('training-js');
+/* ----------------------------------------------------------
+   Career timeline: the amber line follows the reader down the
+   six phases. The CSS eases it between scroll positions.
+---------------------------------------------------------- */
 
-// Footer year + nav toggle are handled by the shared site.js
+(function () {
+  const timeline = document.querySelector('.timeline');
+  if (!timeline || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-const wrap = document.getElementById('tl-wrap');
-const timelineEntries = document.querySelectorAll('.tl-entry');
-const counters = document.querySelectorAll('.cs-stat-num[data-count]');
-
-function showTimeline() {
-  wrap?.classList.add('spine-drawn');
-  timelineEntries.forEach(el => el.classList.add('tl-visible'));
-}
-
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function renderCounter(el, value) {
-  const prefix = el.dataset.prefix || '';
-  const suffix = el.dataset.suffix || '';
-  const isDecimal = el.dataset.decimal === '1';
-  el.textContent = prefix + (isDecimal ? value.toFixed(1) : Math.round(value)) + suffix;
-}
-
-function runCounter(el) {
-  const target = parseFloat(el.dataset.count);
-
-  if (reducedMotion) { renderCounter(el, target); return; }
-
-  const duration = 600;
-  const start = performance.now();
-
-  function step(now) {
-    const progress = Math.min((now - start) / duration, 1);
-    const ease = 1 - Math.pow(1 - progress, 3);
-    renderCounter(el, ease * target);
-    if (progress < 1) requestAnimationFrame(step);
+  function draw() {
+    const box = timeline.getBoundingClientRect();
+    const at = (innerHeight * .55 - box.top) / box.height;
+    timeline.style.setProperty('--at', (Math.max(0, Math.min(1, at)) * 100).toFixed(1) + '%');
   }
 
-  requestAnimationFrame(step);
-}
-
-if ('IntersectionObserver' in window) {
-  const spineObserver = new IntersectionObserver(entries => {
-    if (entries[0].isIntersecting) {
-      wrap?.classList.add('spine-drawn');
-      spineObserver.disconnect();
-    }
-  }, { threshold: 0.08 });
-
-  if (wrap) spineObserver.observe(wrap);
-
-  const entryObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('tl-visible');
-        entryObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-
-  timelineEntries.forEach(el => entryObserver.observe(el));
-
-  const counterObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        runCounter(entry.target);
-        counterObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  counters.forEach(el => counterObserver.observe(el));
-} else {
-  showTimeline();
-  counters.forEach(runCounter);
-}
+  addEventListener('scroll', draw, { passive: true });
+  addEventListener('resize', draw);
+  draw();
+})();
