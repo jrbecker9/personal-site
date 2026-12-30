@@ -29,11 +29,12 @@
     });
     hero.nudge(-90);
 
+    // The new article wipes in over the old one, far enough to read its title
     new Split(document.querySelector('.kb-split'), {
-      rest: 50,
+      rest: window.matchMedia('(max-width: 640px)').matches ? 76 : 60,
       slow: { pull: 40, drag: 12 },
-      describe: function (at) { return at > 55 ? 'Mostly before' : at < 45 ? 'Mostly after' : 'Half before, half after'; }
-    }).sweepFrom(92);
+      describe: function (at) { return at > 65 ? 'Mostly after' : at < 35 ? 'Mostly before' : 'Part after, part before'; }
+    }).sweepFrom(6);
 
     new Split(document.querySelector('.gull-split'), {
       rest: 0,

@@ -1,9 +1,9 @@
 /* ==========================================================
    Jesse Becker - Personal Site  |  case-study.css
-   Shared by the case studies: the figures row, the frame round
-   a live sample, the showcase tabs, the component explorer, and
-   the code viewer. Everything else on those pages is .rows,
-   .pair and .big from the css/ modules.
+   Shared by the case studies: the frame round a live sample,
+   the showcase tabs, the component explorer, and the code
+   viewer. Everything else on those pages is .rows, .pair,
+   .stage and .big from the css/ modules.
 
    The .bi-* block at the bottom is different in kind: it is a
    work sample itself, so it keeps its own palette in both themes
@@ -14,21 +14,6 @@
                css/layout.css
    ========================================================== */
 
-/* -- Figures ------------------------------------------------- */
-
-.figures {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2.5rem var(--column-gap);
-  margin-top: clamp(3rem, 5.8vw, 5.25rem);
-}
-
-.figure {
-  margin-bottom: .5rem;
-  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
-  line-height: 1;
-  letter-spacing: -.045em;
-}
 
 .tools { margin-top: clamp(3.5rem, 6vw, 5.5rem); }
 .big + .commas { margin-top: 2.5rem; }
@@ -36,11 +21,11 @@
 /* ==========================================================
    Live sample frame
    The embedded samples are their own products with their own
-   light branding. The night bar labels them as such, so they
-   look deliberate when the site is dark.
+   light branding. The night bar labels them as such, and the
+   stage behind them carries their colour out to the screen edge.
    ========================================================== */
 
-.cs-specimen { margin-top: 2.5rem; }
+.stage-band { margin-top: 2.5rem; }
 
 .cs-specimen__label {
   display: flex;
@@ -82,7 +67,7 @@
 
 .cs-panel { display: none; }
 .cs-panel.active { display: block; }
-.cs-panel .cs-specimen { margin-top: 1.25rem; }
+.cs-panel .stage-band { margin-top: 1.25rem; }
 
 /* ==========================================================
    Component explorer
@@ -122,8 +107,9 @@
 .big ~ .comp-split { margin-top: clamp(3rem, 5.8vw, 5.25rem); }
 
 /* What the code beside it draws: a light sample in both themes */
-.preview-pane { padding: 1.125rem; background: var(--specimen-bg); color: var(--specimen-ink); }
-.preview-pane__label { margin-bottom: .875rem; font-size: 1rem; }
+.preview-pane { padding: .75rem 1.125rem 1.125rem; background: var(--stage-kb); color: var(--on-night); }
+.preview-pane__label { margin-bottom: .75rem; font-size: 1rem; }
+.preview-pane > .kb-live { padding: 1.125rem; background: var(--specimen-bg); color: var(--specimen-ink); }
 
 .reasons > * + * { margin-top: 1rem; }
 
@@ -176,7 +162,6 @@
 }
 
 @media (max-width: 999px) {
-  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .comp-split { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -202,7 +187,6 @@
   --bi-paper:#FFFFFF; --bi-sunken:#EEF3F6; --bi-dark:#0D1820;
   --bi-ink:#0D1820; --bi-ink-soft:#4B5F6C; --bi-line:#C5D3DC;
   --bi-accent:#1F6F8B; --bi-accent-light:#8CC3D6;
-  margin-top:2.5rem;
 }
 
 .bi-sheet {
@@ -279,7 +263,7 @@
   color:var(--bi-ink-soft);
 }
 
-.bi-caption { max-width:45em; margin-top:1rem; color:var(--ink-soft); font-size:var(--fs-small); }
+.bi-caption { max-width:45em; margin-top:1rem; color:var(--on-night); font-size:var(--fs-small); }
 
 @media (max-width: 600px) {
   .bi-regions { grid-template-columns:1fr; }

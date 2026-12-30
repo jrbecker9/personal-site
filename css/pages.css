@@ -11,19 +11,27 @@
 
 /* The amber marker is added by the page script and slides to the
    pressed filter. Until then the filter carries its own fill. */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+  margin-bottom: clamp(2rem, 3.6vw, 3.25rem);
+}
+
 .filters {
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: .25rem .5rem;
-  margin: 1rem 0 1.25rem -.6rem;
-  font-size: var(--fs-large);
-  letter-spacing: -.02em;
+  gap: .25rem;
+  margin-left: -.7rem;
 }
 
 .filter {
   position: relative;
-  padding: .3rem .6rem;
+  min-height: 2.75rem;
+  padding: .3rem .7rem;
   color: var(--ink-soft);
   transition: color var(--dur-mid) var(--ease-out);
 }
@@ -41,40 +49,38 @@
               width .35s var(--ease-out);
 }
 
-.filter-count { margin-bottom: 2.5rem; }
+.filter-count { font-size: var(--fs-small); }
 
+/* Shown work: the picture runs to the edge of the screen */
 .project {
   display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: 1.5rem var(--column-gap);
-  padding-block: clamp(2.5rem, 4.5vw, 4rem);
-  border-top: 1px solid var(--hairline);
+  grid-template-columns: 11fr 9fr;
+  gap: 1.75rem var(--column-gap);
+  align-items: start;
   scroll-margin-top: 1rem;
 }
 
-.project[hidden] { display: none; }
+.project ~ .project { margin-top: clamp(4rem, 7vw, 6.5rem); }
+:is(.project, .project-brief, .project-more)[hidden], .project-more + [hidden] { display: none; }
 .project > * { min-width: 0; }
-.project .name + p { margin-top: .5rem; }
+.project .stage { --stage-left: var(--bleed); margin-left: calc(-1 * var(--bleed)); }
+:is(.project, .project-brief) .name + p { margin-top: .5rem; }
+.project-text { margin-top: 1.25rem; }
 
-.project-shot { display: block; overflow: hidden; margin-top: 1.75rem; border: 1px solid var(--hairline); aspect-ratio: 5 / 3; }
+/* The rest: rows that open */
+.project-more { margin-top: var(--section); }
+.project-brief { scroll-margin-top: 1rem; }
+.project-brief summary { margin-top: .25rem; cursor: pointer; list-style: none; }
+.project-brief summary::-webkit-details-marker { display: none; }
+.project-brief summary::after { content: " +"; content: " +" / ""; }
+.project-brief [open] summary::after { content: " \2212"; content: " \2212" / ""; }
+.project-brief .facts { margin-top: .75rem; }
 
-.project-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 0 0;
-  transition: transform var(--dur-slow) var(--ease-out);
-}
-
-.project-shot:hover .project-img { transform: scale(1.03); }
-#training-journey .project-img { object-position: 50% 70%; }
-
-.facts { margin-top: 1.75rem; }
+.facts { margin-top: 1.5rem; }
 
 .facts > div {
   display: grid;
-  grid-template-columns: 10rem 1fr;
+  grid-template-columns: 8rem 1fr;
   gap: .125rem 1.5rem;
   padding-block: .875rem;
   border-top: 1px solid var(--hairline);
@@ -89,10 +95,12 @@
 
 @media (max-width: 999px) {
   .project { grid-template-columns: minmax(0, 1fr); }
+  .project .stage { margin-right: calc(-1 * var(--bleed)); }
 }
 
 @media (max-width: 640px) {
-  .filters { font-size: 1.25rem; }
+  .filters { gap: 0; margin-left: -.5rem; font-size: 1.0625rem; }
+  .filter { padding-inline: .5rem; }
   .facts > div { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -126,36 +134,14 @@
 .photo img { width: 100%; }
 .photo:hover figcaption { text-decoration: underline; text-underline-offset: .24em; }
 
-.practical { margin-top: 2.5rem; }
-
-/* Heliofall: a sun going down behind the section's rule */
+/* Heliofall */
 .heliofall { background: var(--night); color: var(--on-night); }
 .heliofall .soft { color: var(--night-soft); }
 .heliofall :is(.rows, .row) { border-color: var(--night-hairline); }
 
-.sunset {
-  overflow: hidden;
-  height: clamp(7rem, 15vw, 13rem);
-  margin-bottom: 2.5rem;
-  border-bottom: 1px solid var(--night-hairline);
-}
-
-.sun {
-  display: block;
-  width: clamp(9rem, 20vw, 17rem);
-  aspect-ratio: 1;
-  margin-left: auto;
-  border-radius: 50%;
-  background: var(--amber);
-  transform: translateY(34%);
-  transition: transform 3.2s cubic-bezier(.25, .6, .3, 1);
-}
-
-.sunset.is-up .sun { transform: translateY(-14%); }
-
-/* Heliofall concept renders */
-/* The opened ship. The stage holds a camera: --x and --y (0 to 1)
-   are the point of the picture to center, --zoom how close. */
+/* The opened ship, with the sun going down behind it. The stage
+   holds a camera: --x and --y (0 to 1) are the point of the picture
+   to center, --zoom how close. */
 .ship { margin-bottom: clamp(2.75rem, 5vw, 4.5rem); }
 
 .ship-stage {
@@ -163,6 +149,7 @@
   --y: .5;
   --zoom: 1;
   --closer: 1;
+  position: relative;
   display: grid;
   align-items: center;
   overflow: hidden;
@@ -174,13 +161,29 @@
 .ship-stage.is-live { cursor: zoom-in; }
 .ship-stage.is-close { --closer: var(--closer-in, 1); cursor: zoom-out; }
 
+.sun {
+  position: absolute;
+  top: 9%;
+  left: 62%;
+  width: 21%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--amber);
+  transition: transform 3.2s cubic-bezier(.25, .6, .3, 1), opacity .5s;
+}
+
+.is-day .sun { transform: translateY(-45%); }
+.is-close .sun { opacity: 0; transform: translateY(60%); transition-duration: 1.2s, .4s; }
+
 .ship-camera {
   --z: calc(var(--zoom) * var(--closer));
   position: relative;
   transform-origin: 0 0;
   transform: translate(calc((.5 - var(--x) * var(--z)) * 100%), calc((.5 - var(--y) * var(--z)) * 100%)) scale(var(--z));
   transition: transform 1.6s cubic-bezier(.45, 0, .15, 1);
-  mix-blend-mode: lighten;   /* the picture's black becomes the section's night */
+  /* The ship's outline, so the sun shows round it and not through it */
+  -webkit-mask: url("../images/heliofall-cruiser-mask.png") 0 0 / 100% 100% no-repeat;
+  mask: url("../images/heliofall-cruiser-mask.png") 0 0 / 100% 100% no-repeat;
 }
 
 .ship-camera img { width: 100%; }
@@ -222,6 +225,7 @@
   :is(.photos, .ship-life) { grid-template-columns: minmax(0, 1fr); }
   .bridge-split, .street-split { aspect-ratio: 4 / 5; }
   .ship-stage { --closer-in: 1.5; aspect-ratio: 4 / 3; }
+  .sun { top: 23%; width: 27%; }
 }
 
 /* -- Photo viewer -------------------------------------------- */
@@ -267,7 +271,7 @@
    Resume
    ========================================================== */
 
-.resume-role { max-width: 26em; margin-top: 1.25rem; }
+.resume-role { max-width: 26em; }
 .resume-contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.5rem; margin: 1rem 0 1.5rem; }
 .resume-contact small { color: var(--ink-soft); font-size: var(--fs-small); }
 .resume-summary p { margin-top: 1rem; font-size: var(--fs-lead); }

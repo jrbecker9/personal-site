@@ -117,6 +117,11 @@ h1, h2, h3, h4 { font-weight: 400; text-wrap: balance; }
   border: 0;
 }
 
+main,
+.banner { container-type: inline-size; }
+
+.print-only { display: none; }
+
 /* ==========================================================
    Accessibility
    ========================================================== */

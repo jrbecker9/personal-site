@@ -9,7 +9,7 @@ The site is built with plain HTML, CSS, and JavaScript. It is intentionally ligh
 | File | Purpose |
 | --- | --- |
 | `index.html` | Homepage: draggable portrait, opening question, career, work samples |
-| `portfolio.html` | Filterable portfolio grid with project cards |
+| `portfolio.html` | Filterable portfolio: five shown projects, then five rows that open |
 | `resume.html` | Web resume |
 | `personal.html` | Personal interests and projects |
 | `site.js` | Footer year, theme toggle, back to top |
@@ -26,7 +26,7 @@ file has one job, so a change usually only touches one of them.
 | --- | --- |
 | `css/tokens.css` | Every colour, space, size, radius, and easing curve. Light and dark. No selectors beyond `:root` and `[data-theme="dark"]` |
 | `css/base.css` | Reset, type styles, layout primitives, accessibility layer, reduced motion |
-| `css/components.css` | Reusable vocabulary: ruled rows, comma lists, points, button, the divider |
+| `css/components.css` | Reusable vocabulary: ruled rows, comma lists, points, stages, figures, button, the divider |
 | `css/layout.css` | Page furniture: header and theme toggle, opening banner, closing links, footer |
 | `css/home.css` | Homepage only, in place of `pages.css` |
 | `css/pages.css` | Sections belonging to one page: portfolio, personal, resume |
@@ -87,17 +87,14 @@ Cloudflare Pages should publish the pushed revision automatically.
 
 ## Content Updates
 
-### Add a portfolio card
+### Add a portfolio project
 
-Add a new `<article class="project">` inside `#project-list` in `portfolio.html`.
+With a picture: add an `<article class="project">` above "Behind the scenes" in
+`portfolio.html`, with the picture inside a `.stage`. Without one: add an
+`<article class="row project-brief">` below it.
 
-Each card needs a `data-category` value that matches an existing filter:
-
-- `km` - Knowledge Management
-- `ld` - Learning and Development
-- `lt` - Learning Systems
-- `ops` - Operations
-- `creative` - Creative Production
+Each needs a `data-category` with one or more of the filters: `knowledge`,
+`training`, `systems`, `design`.
 
 ### Add a deep dive
 
@@ -150,6 +147,12 @@ A few rules worth keeping:
 
 - **Rows, not cards.** Lists are ruled rows (`.rows`), with no boxes, shadows or
   rounded corners. Tools and topics are comma lists (`.commas`), not chips.
+- **Work sits on a stage.** Pictures of work go on a `.stage` in the project's own
+  deep colour (`--stage-*` in `css/tokens.css`), running to the edge of the screen.
+  The same picture and colour open the case study, and `.stage-band` puts the colour
+  behind its live sample. These colours belong to the work; they are not accents.
+- **Project names keep their capitals; other headings use sentence case.** The résumé
+  keeps title case.
 - **Amber is the only accent.** It marks what is selected or movable, and it always
   sits on night or carries night-coloured text. On white it fails contrast as text.
 - **The header and footer stay night in both themes.** So do the call-flow demo,
@@ -157,7 +160,9 @@ A few rules worth keeping:
 - **Motion has a job.** The divider compares two things, the filter marker shows
   what is picked, the timeline line shows how far you have read, and the opened ship
   on Personal moves in to the room you choose. Its room positions are the `data-x`,
-  `data-y` and `data-zoom` values on the buttons in `personal.html`.
+  `data-y` and `data-zoom` values on the buttons in `personal.html`. The sun sets
+  behind it, which needs `images/heliofall-cruiser-mask.png`: the ship's outline, to
+  be redrawn if `heliofall-cruiser.jpg` ever changes.
 - **Links are underlined.** One amber button is kept for downloading the resume.
 - **Letter-spacing is reset when the resume prints.** Tight spacing makes PDF text
   extraction drop the spaces between words.
@@ -165,8 +170,8 @@ A few rules worth keeping:
   `course-sample.html` are work samples with their own fictional branding, so the
   site's styles stay out of them. The KB sample follows the Lighthouse design
   language: change it in `kb-components.css`, and keep company names, real policies
-  and internal system names out of it. They are framed as labelled "Live sample" specimens rather than
-  restyled, so the frame reads as intentional in dark mode.
+  and internal system names out of it. They are framed as labelled "Live sample" specimens on a
+  stage band rather than restyled.
 - The training timeline progressively enhances: content remains visible without JavaScript.
 - SEO-oriented terms such as `LMS`, `KMS`, `training enablement`, `learning operations`,
   and `performance support` appear naturally in metadata and page copy.

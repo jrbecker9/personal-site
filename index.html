@@ -29,13 +29,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/tokens.css?v=20261230-10">
-  <link rel="stylesheet" href="css/base.css?v=20261230-10">
-  <link rel="stylesheet" href="css/components.css?v=20261230-10">
-  <link rel="stylesheet" href="css/layout.css?v=20261230-10">
-  <link rel="stylesheet" href="css/home.css?v=20261230-10">
-  <link rel="stylesheet" href="css/print.css?v=20261230-10" media="print">
-  <link rel="stylesheet" href="css/print.css?v=20261230-10" media="print">
+  <link rel="stylesheet" href="css/tokens.css?v=20261230-11">
+  <link rel="stylesheet" href="css/base.css?v=20261230-11">
+  <link rel="stylesheet" href="css/components.css?v=20261230-11">
+  <link rel="stylesheet" href="css/layout.css?v=20261230-11">
+  <link rel="stylesheet" href="css/home.css?v=20261230-11">
+  <link rel="stylesheet" href="css/print.css?v=20261230-11" media="print">
+  <link rel="stylesheet" href="css/print.css?v=20261230-11" media="print">
   <link rel="preload" as="image" href="images/headshot.jpg" fetchpriority="high">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script type="application/ld+json">
@@ -155,26 +155,47 @@
           <p>I lead a team of trainers and own the strategy, the learning systems and the knowledge base behind them.</p>
         </div>
       </div>
-      <p class="home-results large">Learners rate the programs 4.5+ out of 5, and 90%+ of new hires certify first time. The work spans 8+ client programs in three countries.</p>
-      <a class="link" href="/case-study-training">Read how the role grew</a>
+      <div class="figures">
+        <div>
+          <p class="figure">4.5+/5</p>
+          <p>Learner rating across the programs</p>
+        </div>
+        <div>
+          <p class="figure">90%+</p>
+          <p>New hires who certify first time</p>
+        </div>
+        <div>
+          <p class="figure">8+</p>
+          <p>Client programs supported</p>
+        </div>
+        <div>
+          <p class="figure">3</p>
+          <p>Countries: the US, Ireland and the Philippines</p>
+        </div>
+      </div>
+      <a class="link home-more" href="/case-study-training">Read how the role grew</a>
     </section>
 
     <section class="home-build" aria-labelledby="build">
       <div class="container">
         <h2 id="build" class="big">When the answer is hard to find, I build a better way to find it.</h2>
 
-        <!-- Fictional sample content. "Before" is the same article as plain paragraphs. -->
+        <!-- Fictional sample content. "Before" is the same article as plain paragraphs.
+             "After" is on the left so its title and first choices stay readable. -->
+        <div class="stage-band stage--kb kb-stage">
+        <p class="kb-labels" aria-hidden="true"><span>After</span><span>Before</span></p>
         <div class="split kb-split">
-          <img class="split-layer split-img" src="images/home-kb.jpg" alt="After: the same article with a clear title, four choices to pick from and one highlighted warning" width="1420" height="846" loading="lazy">
-          <div class="split-layer split-layer--top kb-before">
+          <div class="split-layer kb-before">
             <p>Apex Pro Plans and Account Access. This article covers what each plan includes, how to get a customer back into their account, and when to hand off. Prices and plan contents are listed under Plans and prices. If the customer cannot log in, send a new login link, which is covered under Getting back into an account.</p>
             <p>If the customer is asking for a refund, the window depends on the product and is covered under Refunds. If the customer has a question about a charge, such as two charges or the wrong amount, see Questions about a charge.</p>
             <p>Price testing is live, so two customers can see different prices on the same page. Always check the order confirmation before you quote a price. Standard is $39, $69 or $99 and Professional is $99, $149 or $249. Both are one-time purchases with a 30 day refund window. Members is a subscription at $59 a month or $549 a year.</p>
             <p>Workflow automation is limited to three workflows on the free plan and is included in Standard and Professional. The 500+ templates and priority email support are included in Standard and Professional but not in the free plan. API access and webhooks are only included in Professional, and so is the onboarding specialist.</p>
             <p>There are no passwords. Customers log in with a link we email to them, and the link works for 6 hours. Before you send a new one, ask the customer to look in their spam folder and to open the link in a private window, and confirm the email address on the order.</p>
           </div>
-          <input class="split-range" type="range" min="4" max="96" step="2" value="50" aria-label="Compare the article before and after">
+          <div class="split-layer split-layer--top"><img class="split-img" src="images/home-kb.jpg" alt="After: the same article with a clear title, four choices to pick from and one highlighted warning" width="1420" height="846" loading="lazy"></div>
+          <input class="split-range" type="range" min="4" max="96" step="2" value="60" aria-label="Compare the article after and before">
           <div class="split-bar" aria-hidden="true"><span class="split-knob"><svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 1L1 7l6 6M17 1l6 6-6 6"/></svg></span></div>
+        </div>
         </div>
         <div class="pair home-row home-row--caption">
           <h3 class="name">Knowledge base</h3>
@@ -190,7 +211,7 @@
             <p>One question at a time, until there is one clear action left. You used one at the top of this page; this is the version agents use, with the details fictionalized.</p>
             <a class="link" href="/case-study-callflows">Try the full demo</a>
           </div>
-          <a href="/case-study-callflows" aria-label="Try the call flow demo"><img class="home-shot" src="images/home-callflow.jpg" alt="" width="1100" height="676" loading="lazy"></a>
+          <a class="stage stage--flow" href="/case-study-callflows" aria-label="Try the call flow demo"><img src="images/home-callflow.jpg" alt="" width="1100" height="676" loading="lazy"></a>
         </div>
 
         <div class="pair home-row">
@@ -244,8 +265,8 @@
     </div>
   </footer>
 
-  <script src="site.js?v=20261230-10"></script>
-  <script src="split.js?v=20261230-10"></script>
-  <script src="home.js?v=20261230-10"></script>
+  <script src="site.js?v=20261230-11"></script>
+  <script src="split.js?v=20261230-11"></script>
+  <script src="home.js?v=20261230-11"></script>
 </body>
 </html>

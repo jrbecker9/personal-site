@@ -29,13 +29,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="css/tokens.css?v=20261230-10">
-  <link rel="stylesheet" href="css/base.css?v=20261230-10">
-  <link rel="stylesheet" href="css/components.css?v=20261230-10">
-  <link rel="stylesheet" href="css/layout.css?v=20261230-10">
-  <link rel="stylesheet" href="css/print.css?v=20261230-10" media="print">
-  <link rel="stylesheet" href="case-study.css?v=20261230-10">
-  <link rel="stylesheet" href="kb-components.css?v=20261230-10">
+  <link rel="stylesheet" href="css/tokens.css?v=20261230-11">
+  <link rel="stylesheet" href="css/base.css?v=20261230-11">
+  <link rel="stylesheet" href="css/components.css?v=20261230-11">
+  <link rel="stylesheet" href="css/layout.css?v=20261230-11">
+  <link rel="stylesheet" href="css/print.css?v=20261230-11" media="print">
+  <link rel="stylesheet" href="case-study.css?v=20261230-11">
+  <link rel="stylesheet" href="kb-components.css?v=20261230-11">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -54,13 +54,14 @@
     </button>
   </header>
 
-  <header class="banner">
+  <header class="banner banner--work">
     <div class="container">
       <p class="banner-path"><a href="/portfolio">Portfolio</a> &rsaquo; Knowledge Management System</p>
       <h1>Knowledge Base Design System</h1>
       <p class="banner-lead">Lighthouse is the design language I built for a KnowledgeOwl knowledge base. It shows frontline agents where they are and what to do next, at a glance, in the middle of a call.</p>
       <p class="banner-note">Anonymized portfolio sample. Names, URLs, pricing, and policy details are fictionalized.</p>
     </div>
+    <div class="stage stage--kb"><img src="images/home-kb.jpg" alt="" width="1420" height="846"></div>
   </header>
 
   <main id="main">
@@ -69,17 +70,17 @@
         <h2 class="visually-hidden">Overview</h2>
         <div class="rows rows--three">
           <div class="row">
-            <p class="row-label">The Challenge</p>
+            <p class="row-label">The challenge</p>
             <h3 class="name">Plain articles weren't working</h3>
-            <p>The default KnowledgeOwl theme rendered all article content as uniform paragraphs. During live customer interactions, agents had to read full articles to locate a single policy detail - slowing handle time and increasing errors.</p>
+            <p>The default KnowledgeOwl theme rendered all article content as uniform paragraphs. During live customer interactions, agents had to read full articles to locate a single policy detail, slowing handle time and increasing errors.</p>
           </div>
           <div class="row">
-            <p class="row-label">The Approach</p>
+            <p class="row-label">The approach</p>
             <h3 class="name">A design language, not just a stylesheet</h3>
             <p>The first version gave authors reusable components. Lighthouse, the second, adds the rules that hold them together: what each color means, when to use a number or an icon, and what belongs at the top of every page.</p>
           </div>
           <div class="row">
-            <p class="row-label">The Outcome</p>
+            <p class="row-label">The outcome</p>
             <h3 class="name">Faster, more consistent lookups</h3>
             <p>Articles became immediately scannable. In the new layout the first choice sits at the top, each step has its own card, and the page ends with who to go to next. Agents can find the detail they need during the call, without reading the whole page.</p>
           </div>
@@ -109,18 +110,18 @@
     <section class="section section--tint">
       <div class="container">
 
-        <h2 class="big">See the System in Action</h2>
+        <h2 class="big">See the system in action</h2>
         <p class="lead">Browse the complete rendered article, or explore individual components alongside the HTML that produces them.</p>
 
         <!-- Tab bar -->
         <div class="cs-tab-bar" role="tablist" aria-label="Knowledge base showcase views">
-          <button class="cs-tab active" id="cs-tab-preview" data-cs-tab="preview" role="tab" aria-selected="true" aria-controls="cs-panel-preview" tabindex="0">Full Article Preview</button>
-          <button class="cs-tab" id="cs-tab-explorer" data-cs-tab="explorer" role="tab" aria-selected="false" aria-controls="cs-panel-explorer" tabindex="-1">Component Explorer</button>
+          <button class="cs-tab active" id="cs-tab-preview" data-cs-tab="preview" role="tab" aria-selected="true" aria-controls="cs-panel-preview" tabindex="0">Full article preview</button>
+          <button class="cs-tab" id="cs-tab-explorer" data-cs-tab="explorer" role="tab" aria-selected="false" aria-controls="cs-panel-explorer" tabindex="-1">Component explorer</button>
         </div>
 
         <!-- -- Panel 1: Browser mockup ----------------- -->
         <div class="cs-panel active" id="cs-panel-preview" role="tabpanel" aria-labelledby="cs-tab-preview" tabindex="0">
-          <div class="cs-specimen">
+          <div class="stage-band stage--kb">
             <div class="cs-specimen__label">
               <span>Live sample</span>
               <span class="cs-specimen__url">support.apexpro.example/plans-and-account-access</span>
@@ -142,19 +143,19 @@
 
             <nav class="comp-nav" aria-label="Component list">
               <button class="comp-nav-item active" data-comp="picks" type="button" aria-pressed="true" aria-controls="comp-picks">
-                Choice Cards
+                Choice cards
               </button>
               <button class="comp-nav-item" data-comp="callouts" type="button" aria-pressed="false" aria-controls="comp-callouts">
                 Callouts
               </button>
               <button class="comp-nav-item" data-comp="steps" type="button" aria-pressed="false" aria-controls="comp-steps">
-                Guided Steps
+                Guided steps
               </button>
               <button class="comp-nav-item" data-comp="branches" type="button" aria-pressed="false" aria-controls="comp-branches">
-                If and Then
+                If and then
               </button>
               <button class="comp-nav-item" data-comp="table" type="button" aria-pressed="false" aria-controls="comp-table">
-                Data Tables
+                Data tables
               </button>
               <button class="comp-nav-item" data-comp="handoff" type="button" aria-pressed="false" aria-controls="comp-handoff">
                 Hand-off
@@ -515,32 +516,32 @@
     <section class="section">
       <div class="container">
 
-        <h2 class="big">How It Was Built</h2>
+        <h2 class="big">How it was built</h2>
 
         <div class="rows rows--spaced">
           <div class="row">
-            <h3 class="name">Audit &amp; Pain-Pointing</h3>
+            <h3 class="name">Audit and pain points</h3>
             <p>Reviewed existing articles with operations team members during live call simulations. Identified friction points: buried alerts, no visual hierarchy, no way to distinguish warnings from tips, inconsistent formatting across authors.</p>
           </div>
           <div class="row">
-            <h3 class="name">One Test to Pass</h3>
+            <h3 class="name">One test to pass</h3>
             <p>An agent should be able to look away from an article, do something in another system, and come back to exactly where they left off. That test decided the numbered steps, the separate cards, the steady spacing, and the landmarks that look the same on every page.</p>
           </div>
           <div class="row">
-            <h3 class="name">Color with a Job</h3>
+            <h3 class="name">Color with a job</h3>
             <p>Blue informs, gold cautions, mint allows, and red stops. Every color is paired with an icon or a word, so the meaning never rests on color alone. A color that is only there to decorate comes out.</p>
           </div>
           <div class="row">
-            <h3 class="name">Built Around the Editor</h3>
+            <h3 class="name">Built around the editor</h3>
             <p>KnowledgeOwl's editor flattens grid layouts and often strips spacing, so side-by-side content is built on tables that stack in a narrow window. One shared stylesheet runs every article, which means a fix in one place reaches all of them.</p>
           </div>
           <div class="row">
-            <h3 class="name">Author Documentation</h3>
+            <h3 class="name">Author documentation</h3>
             <p>Wrote the standard and a snippet for every component, so authors can copy a short block without knowing CSS. The components are starting points: if the content has to be cut or padded to fit one, it is the wrong one.</p>
           </div>
         </div>
         <div class="pair tools">
-          <h2 class="name">Tech Stack</h2>
+          <h2 class="name">Tech stack</h2>
           <p class="commas large"><span>CSS3 Custom Properties</span> <span>Semantic HTML5</span> <span>KnowledgeOwl</span> <span>Font Awesome 6</span> <span>Google Fonts (Poppins)</span> <span>CSS Animations</span> <span>Vanilla JavaScript</span> <span>No build step</span></p>
         </div>
 
@@ -571,8 +572,8 @@
       <p class="footer-copyright">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
     </div>
   </footer>
-  <script src="site.js?v=20261230-10"></script>
-  <script src="case-study.js?v=20261230-10"></script>
-  <script src="kb-components.js?v=20261230-10"></script>
+  <script src="site.js?v=20261230-11"></script>
+  <script src="case-study.js?v=20261230-11"></script>
+  <script src="kb-components.js?v=20261230-11"></script>
 </body>
 </html>

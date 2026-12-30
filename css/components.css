@@ -1,7 +1,7 @@
 /* ==========================================================
    Jesse Becker - Personal Site  |  components.css
-   The reusable vocabulary: ruled rows, comma lists, buttons,
-   the draggable divider, and the back-to-top button.
+   The reusable vocabulary: ruled rows, comma lists, stages,
+   figures, buttons, the draggable divider, and back to top.
    Depends on: tokens.css, base.css
    ========================================================== */
 
@@ -45,6 +45,77 @@
 .points li { padding-left: 1.375rem; text-indent: -1.375rem; }
 .points li + li { margin-top: .7rem; }
 .points li::before { content: "\2013"; display: inline-block; width: 1.375rem; color: var(--ink-soft); text-indent: 0; }
+
+/* ==========================================================
+   Stages
+   How work is shown. A .stage runs to the edge of the screen in
+   the project's own colour, and the picture on it runs off the
+   far side and the bottom. A .stage-band is the same colour
+   behind something you can use, so nothing is cut off.
+   ========================================================== */
+
+.stage--kb     { --stage: var(--stage-kb); }
+.stage--course { --stage: var(--stage-course); }
+.stage--flow   { --stage: var(--stage-flow); }
+.stage--brand  { --stage: var(--stage-brand); }
+
+.stage {
+  --stage-top:  clamp(1.5rem, 3.4vw, 3rem);
+  --stage-left: clamp(1.5rem, 3.4vw, 3rem);
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: var(--stage, var(--night));
+}
+
+/* Taller than its space, so it can lift on hover without a gap */
+.stage > :is(img, svg) {
+  position: absolute;
+  top: var(--stage-top);
+  left: var(--stage-left);
+  width: calc(100% - var(--stage-left));
+  max-width: none;
+  height: calc(100% - var(--stage-top) + 1rem);
+  object-fit: cover;
+  object-position: 0 0;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+a.stage:hover > :is(img, svg) { transform: translateY(-1rem); }
+a.stage:focus-visible { outline: 3px solid var(--amber); outline-offset: -3px; }
+
+.stage--photo > img { inset: 0; width: 100%; height: 100%; object-position: 50% 70%; }
+a.stage--photo:hover > img { transform: scale(1.03); }
+
+.stage-band {
+  margin-inline: calc(-1 * var(--bleed));
+  padding: clamp(1.375rem, 3.6vw, 3.25rem) var(--bleed);
+  background: var(--stage);
+  color: var(--on-night);
+}
+
+/* ==========================================================
+   Figures: a few numbers given room
+   ========================================================== */
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem var(--column-gap);
+  margin-top: clamp(3rem, 5.8vw, 5.25rem);
+}
+
+.figure {
+  margin-bottom: .5rem;
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+@media (max-width: 999px) {
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* ==========================================================
    Buttons

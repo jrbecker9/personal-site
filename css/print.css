@@ -31,6 +31,7 @@
     --section: .3in;
     --gutter:  0px;
     --column-gap: .3in;
+    --bleed: 0px;
   }
 
   @page { size: Letter; margin: .5in .55in; }
@@ -42,12 +43,12 @@
   .to-top,
   .btn,
   .next,
-  .filters,
-  .filter-count,
+
+  .filter-bar,
   .site-footer h2,
   .banner-path,
   .cs-tab-bar,
-  .cs-specimen,
+  .stage-band:has(iframe),
   .specimen-note { display: none !important; }
 
   /* Nothing is left of the live-sample section once the sample is hidden */
@@ -62,6 +63,8 @@
   .site-footer,
   .banner,
   .heliofall,
+  .stage,
+  .stage-band,
   .cf-demo,
   .code-viewer,
   .timeline-line::before,
@@ -75,6 +78,18 @@
   .banner { margin-bottom: .1in; padding: .8in .3in .3in; }
   .site-header { padding: .2in .3in 0; }
   .heliofall { padding-inline: .3in; }
+
+  .print-only { display: block; }
+
+  /* Paper has no screen edge to run to */
+  .banner--work { display: block; min-height: 0; }
+  .banner--work .stage { display: none; }
+  .stage-band { padding: .2in; }
+  .project .stage { aspect-ratio: 5 / 3; }
+
+  /* Rows that open are printed open */
+  details::details-content { content-visibility: visible; block-size: auto; }
+  details > summary { display: none; }
 
   /* Paper gets the resting view, wherever the reader left things */
   .split { --at: 50% !important; }

@@ -11,13 +11,13 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Jesse Becker">
   <meta property="og:title" content="Interactive Decision Trees &amp; Call Flows | Case Study">
-  <meta property="og:description" content="Browser-based decision trees that walk agents to the right action step by step - built from scratch in HTML, CSS, and JavaScript. Try the live demo.">
+  <meta property="og:description" content="Browser-based decision trees that walk agents to the right action step by step, built from scratch in HTML, CSS, and JavaScript. Try the live demo.">
   <meta property="og:url" content="https://jesserbecker.com/case-study-callflows">
   <meta property="og:image" content="https://jesserbecker.com/images/headshot.jpg">
   <meta property="og:image:alt" content="Interactive decision tree and call flow case study by Jesse Becker">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Interactive Decision Trees &amp; Call Flows | Case Study">
-  <meta name="twitter:description" content="Browser-based decision trees that walk agents to the right action step by step - built from scratch in HTML, CSS, and JavaScript. Try the live demo.">
+  <meta name="twitter:description" content="Browser-based decision trees that walk agents to the right action step by step, built from scratch in HTML, CSS, and JavaScript. Try the live demo.">
   <meta name="twitter:image" content="https://jesserbecker.com/images/headshot.jpg">
   <meta name="twitter:image:alt" content="Interactive decision tree and call flow case study by Jesse Becker">
   <meta name="theme-color" content="#0D1820">
@@ -28,13 +28,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=20261230-10">
-  <link rel="stylesheet" href="css/base.css?v=20261230-10">
-  <link rel="stylesheet" href="css/components.css?v=20261230-10">
-  <link rel="stylesheet" href="css/layout.css?v=20261230-10">
-  <link rel="stylesheet" href="css/print.css?v=20261230-10" media="print">
-  <link rel="stylesheet" href="case-study.css?v=20261230-10">
-  <link rel="stylesheet" href="callflow-case-study.css?v=20261230-10">
+  <link rel="stylesheet" href="css/tokens.css?v=20261230-11">
+  <link rel="stylesheet" href="css/base.css?v=20261230-11">
+  <link rel="stylesheet" href="css/components.css?v=20261230-11">
+  <link rel="stylesheet" href="css/layout.css?v=20261230-11">
+  <link rel="stylesheet" href="css/print.css?v=20261230-11" media="print">
+  <link rel="stylesheet" href="case-study.css?v=20261230-11">
+  <link rel="stylesheet" href="callflow-case-study.css?v=20261230-11">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -53,13 +53,14 @@
     </button>
   </header>
 
-  <header class="banner">
+  <header class="banner banner--work">
     <div class="container">
       <p class="banner-path"><a href="/portfolio">Portfolio</a> &rsaquo; Interactive Performance Support</p>
       <h1>Interactive Decision Trees &amp; Call Flows</h1>
-      <p class="banner-lead">Browser-based tools that walk frontline agents to the right action one question at a time - built from scratch in HTML, CSS, and JavaScript, with no framework and no build step.</p>
+      <p class="banner-lead">Browser-based tools that walk frontline agents to the right action one question at a time, built from scratch in HTML, CSS, and JavaScript, with no framework and no build step.</p>
       <p class="banner-note">Anonymized portfolio sample. The flow, product, and policy details below are fictionalized.</p>
     </div>
+    <div class="stage stage--flow"><img src="images/home-callflow.jpg" alt="" width="1100" height="676"></div>
   </header>
 
   <main id="main">
@@ -71,17 +72,17 @@
 
         <div class="rows rows--three">
           <div class="row">
-            <p class="row-label">The Challenge</p>
+            <p class="row-label">The challenge</p>
             <h3 class="name">The answer was buried in the article</h3>
-            <p>Complex procedures lived inside long knowledge-base articles. On a live call, an agent had to read through dense policy text to find the one branch that applied - slow, inconsistent, and easy to get wrong under pressure.</p>
+            <p>Complex procedures lived inside long knowledge-base articles. On a live call, an agent had to read through dense policy text to find the one branch that applied, which was slow, inconsistent, and easy to get wrong under pressure.</p>
           </div>
           <div class="row">
-            <p class="row-label">The Approach</p>
+            <p class="row-label">The approach</p>
             <h3 class="name">Model the decision, not the document</h3>
-            <p>I mapped the real decision points into a data-driven tree. Each answer narrows to the next question until the agent lands on a single, unambiguous action - with clear escalation boundaries built in. All of it is plain HTML, CSS, and JavaScript.</p>
+            <p>I mapped the real decision points into a data-driven tree. Each answer narrows to the next question until the agent lands on a single, unambiguous action, with clear escalation boundaries built in. All of it is plain HTML, CSS, and JavaScript.</p>
           </div>
           <div class="row">
-            <p class="row-label">The Outcome</p>
+            <p class="row-label">The outcome</p>
             <h3 class="name">One path, one action</h3>
             <p>Agents reach the right step faster and handle cases more consistently, with escalation rules that are hard to miss. The same tool doubles as a training aid for new hires learning the workflow.</p>
           </div>
@@ -113,13 +114,15 @@
     <section class="section section--tint">
       <div class="container">
 
-        <h2 class="big">Walk a Call, Step by Step</h2>
-        <p class="lead">Answer as if you were the agent. Each choice narrows the path until you reach a single recommended action - exactly how the tool works in the flow of a real call.</p>
+        <h2 class="big">Walk a call, step by step</h2>
+        <p class="lead">Answer as if you were the agent. Each choice narrows the path until you reach a single recommended action, exactly how the tool works in the flow of a real call.</p>
 
-        <div id="cf-demo" class="cf-demo" aria-live="polite">
-          <noscript>
-            <p>This interactive demo needs JavaScript enabled. With JavaScript off, the same logic ships as a printable decision chart.</p>
-          </noscript>
+        <div class="stage-band stage--flow">
+          <div id="cf-demo" class="cf-demo" aria-live="polite">
+            <noscript>
+              <p>This interactive demo needs JavaScript enabled. With JavaScript off, the same logic ships as a printable decision chart.</p>
+            </noscript>
+          </div>
         </div>
 
         <p class="note specimen-note">
@@ -133,7 +136,7 @@
     <section class="section">
       <div class="container">
 
-        <h2 class="big">Data In, Decisions Out</h2>
+        <h2 class="big">Data in, decisions out</h2>
         <p class="lead">The whole tool is a small state machine. The logic lives in a plain data structure, so the flow can be edited or extended without touching the rendering code.</p>
 
         <div class="comp-split">
@@ -158,7 +161,7 @@
 
   <span class="hl-prop">r_escalate</span>: {
     <span class="hl-prop">tone</span>:   <span class="hl-str">"escalate"</span>,
-    <span class="hl-prop">title</span>:  <span class="hl-str">"Escalate - do not refund"</span>,
+    <span class="hl-prop">title</span>:  <span class="hl-str">"Escalate: do not refund"</span>,
     <span class="hl-prop">detail</span>: <span class="hl-str">"Members are handled by retention&hellip;"</span>
   }
 
@@ -167,33 +170,33 @@
           </div>
           <div class="reasons">
             <h3 class="name">Why it's built this way</h3>
-              <p><strong>Editable by non-developers.</strong> Adding a branch means adding an object - no logic to rewire. A subject-matter expert can read and sanity-check the flow.</p>
+              <p><strong>Editable by non-developers.</strong> Adding a branch means adding an object, with no logic to rewire. A subject-matter expert can read and sanity-check the flow.</p>
               <p><strong>Single source of truth.</strong> The questions, paths, and recommended actions all live in one place, so the tool and the training stay in sync.</p>
               <p><strong>Accessible by default.</strong> Options are real buttons, the path is announced via a live region, and focus moves to each new step for keyboard and screen-reader users.</p>
-              <p><strong>Portable.</strong> No framework, no build step - it drops straight into a knowledge base, SharePoint page, or a standalone HTML file.</p>
+              <p><strong>Portable.</strong> No framework, no build step. It drops straight into a knowledge base, SharePoint page, or a standalone HTML file.</p>
           </div>
         </div>
         <div class="rows rows--spaced">
           <div class="row">
-            <h3 class="name">Map the Real Decision</h3>
-            <p>Shadowed live calls and walked procedures with experienced agents to capture the actual branch points - including the edge cases that the written policy glossed over.</p>
+            <h3 class="name">Map the real decision</h3>
+            <p>Shadowed live calls and walked procedures with experienced agents to capture the actual branch points, including the edge cases that the written policy glossed over.</p>
           </div>
           <div class="row">
-            <h3 class="name">Build the State Machine</h3>
-            <p>Turned the map into a node graph: questions route to questions, and terminal nodes return a clearly toned action - approve, escalate, or handle / follow up.</p>
+            <h3 class="name">Build the state machine</h3>
+            <p>Turned the map into a node graph: questions route to questions, and terminal nodes return a clearly toned action: approve, escalate, or handle / follow up.</p>
           </div>
           <div class="row">
-            <h3 class="name">Make It Usable Under Pressure</h3>
+            <h3 class="name">Make it usable under pressure</h3>
             <p>Designed for fast scanning and recovery: a visible breadcrumb of choices, one-tap back and restart, large targets, and clear visual tone for escalation.</p>
           </div>
           <div class="row">
-            <h3 class="name">Fit the Flow of Work</h3>
-            <p>Packaged it to live where agents already are - embeddable in the knowledge base and training, with the same logic reusable across different procedures.</p>
+            <h3 class="name">Fit the flow of work</h3>
+            <p>Packaged it to live where agents already are: embeddable in the knowledge base and training, with the same logic reusable across different procedures.</p>
           </div>
         </div>
         <div class="pair tools">
-          <h2 class="name">Tech Stack</h2>
-          <p class="commas large"><span>Semantic HTML5</span> <span>Vanilla JavaScript</span> <span>CSS Custom Properties</span> <span>CSS Grid &amp; Flexbox</span> <span>ARIA live regions</span> <span>No build step - drop-in</span></p>
+          <h2 class="name">Tech stack</h2>
+          <p class="commas large"><span>Semantic HTML5</span> <span>Vanilla JavaScript</span> <span>CSS Custom Properties</span> <span>CSS Grid &amp; Flexbox</span> <span>ARIA live regions</span> <span>No build step</span></p>
         </div>
 
       </div>
@@ -223,7 +226,7 @@
       <p class="footer-copyright">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
     </div>
   </footer>
-  <script src="site.js?v=20261230-10"></script>
-  <script src="callflow-case-study.js?v=20261230-10"></script>
+  <script src="site.js?v=20261230-11"></script>
+  <script src="callflow-case-study.js?v=20261230-11"></script>
 </body>
 </html>

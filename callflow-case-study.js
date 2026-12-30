@@ -40,29 +40,29 @@
     billing_recognized: {
       q: 'Does the customer recognize the charge?',
       options: [
-        { label: 'Yes - just wants it explained', next: 'b_explain' },
-        { label: 'No - possible duplicate',       next: 'billing_dupe' }
+        { label: 'Yes, just wants it explained', next: 'b_explain' },
+        { label: 'No, possible duplicate',       next: 'billing_dupe' }
       ]
     },
     billing_dupe: {
       q: 'Are there two identical charges on the same order?',
       options: [
-        { label: 'Yes - identical amounts', next: 'b_dupe' },
-        { label: 'No - the amounts differ', next: 'b_investigate' }
+        { label: 'Yes, identical amounts', next: 'b_dupe' },
+        { label: 'No, the amounts differ', next: 'b_investigate' }
       ]
     },
     cancel_trial: {
       q: 'Is the customer still inside the free-trial window?',
       options: [
-        { label: 'Yes - within trial', next: 'c_free' },
-        { label: 'No - trial has ended', next: 'c_retain' }
+        { label: 'Yes, within trial', next: 'c_free' },
+        { label: 'No, trial has ended', next: 'c_retain' }
       ]
     },
     access_login: {
       q: 'Can the customer log in to their account?',
       options: [
-        { label: 'No - login fails',          next: 'a_reset' },
-        { label: 'Yes - but content is missing', next: 'a_sync' }
+        { label: 'No, login fails',          next: 'a_reset' },
+        { label: 'Yes, but content is missing', next: 'a_sync' }
       ]
     },
 
@@ -75,21 +75,21 @@
     },
     r_escalate: {
       tone: 'escalate',
-      title: 'Escalate - do not refund',
-      detail: 'Members / lifetime plans are handled by the retention team. Do not process this refund independently - create an escalation and warm-transfer the customer.',
-      script: `"Your plan is looked after by a specialist team - let me connect you with the right person who can take care of this."`
+      title: 'Escalate: do not refund',
+      detail: 'Members / lifetime plans are handled by the retention team. Do not process this refund independently. Create an escalation and warm-transfer the customer.',
+      script: `"Your plan is looked after by a specialist team. Let me connect you with the right person who can take care of this."`
     },
     r_partial: {
       tone: 'info',
       title: 'Offer a partial credit',
       detail: 'Outside 30 days but within 60: offer account credit or a partial refund. Manager approval is required before committing to an amount.',
-      script: `"You're just past the full-refund window, but I can look into a partial credit for you - let me confirm the details."`
+      script: `"You're just past the full-refund window, but I can look into a partial credit for you. Let me confirm the details."`
     },
     r_closed: {
       tone: 'info',
       title: 'Refund window is closed',
-      detail: 'Past 60 days the refund window is closed. Acknowledge it directly, then offer retention options - a pause, downgrade, or extended access.',
-      script: `"That purchase is outside our refund window, but I do have a couple of options that might help - can I walk you through them?"`
+      detail: 'Past 60 days the refund window is closed. Acknowledge it directly, then offer retention options: a pause, downgrade, or extended access.',
+      script: `"That purchase is outside our refund window, but I do have a couple of options that might help. Can I walk you through them?"`
     },
     b_explain: {
       tone: 'info',
@@ -118,7 +118,7 @@
     c_retain: {
       tone: 'info',
       title: 'Attempt retention, then cancel',
-      detail: "Past the trial, offer one retention path - pause, downgrade, or discount. If it's declined, process the cancellation and confirm in writing.",
+      detail: "Past the trial, offer one retention path: pause, downgrade, or discount. If it's declined, process the cancellation and confirm in writing.",
       script: null
     },
     a_reset: {
@@ -130,7 +130,7 @@
     a_sync: {
       tone: 'approve',
       title: 'Re-sync the entitlement',
-      detail: 'Login works but content is missing - regenerate the access link / re-sync the entitlement, then confirm the content appears for the customer.',
+      detail: 'Login works but content is missing. Regenerate the access link / re-sync the entitlement, then confirm the content appears for the customer.',
       script: null
     }
   };

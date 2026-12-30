@@ -35,6 +35,14 @@
   --specimen-ink:  #333333;
   --specimen-line: #C5D3DC;
 
+  /* -- Stages ---------------------------------------------- */
+  /* The deep colour each project's work is shown on, taken from
+     the work itself. White text passes on all of them. */
+  --stage-kb:     #12395E;
+  --stage-course: #2C2A66;
+  --stage-flow:   #6E450F;
+  --stage-brand:  #17505F;
+
   /* -- Type ------------------------------------------------ */
   --font: 'Familjen Grotesk', 'Segoe UI', Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
@@ -60,6 +68,9 @@
   --column-gap:  clamp(1.25rem, 3vw, 2.75rem);
   --section:     clamp(5rem, 9.4vw, 8.5rem);
   --container-w: 1440px;
+  /* From the edge of the text column out to the edge of the screen.
+     cqw, not vw: vw counts the scrollbar. base.css sets the container. */
+  --bleed:       calc(var(--gutter) + max(0px, (100cqw - var(--container-w)) / 2));
 
   /* -- Motion ---------------------------------------------- */
   --ease-out: cubic-bezier(.2, .7, .2, 1);

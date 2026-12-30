@@ -126,14 +126,18 @@
 
 .home-lead,
 .home-after { padding-block: clamp(5.5rem, 9.7vw, 8.75rem); }
-.home-results { margin: 4.5rem 0 1.375rem; }
+.home-more { margin-top: 2rem; }
 
 .home-build { background: var(--tint); }
 .home-build > .container { padding-block: clamp(5.5rem, 9.4vw, 8.5rem); }
 
+/* The article runs off the bottom of its stage */
+.kb-stage { margin-top: clamp(2.75rem, 5.3vw, 4.75rem); padding-top: 1.25rem; padding-bottom: 0; }
+.kb-labels { display: flex; justify-content: space-between; margin-bottom: .75rem; font-size: var(--fs-small); }
+
 .kb-split {
-  margin-top: clamp(2.75rem, 5.3vw, 4.75rem);
-  aspect-ratio: 1420 / 846;
+  --at: 60%;
+  aspect-ratio: 1420 / 740;
   background: var(--specimen-bg);
   container-type: inline-size;
 }
@@ -157,7 +161,7 @@
 
 .home-row p { max-width: 33em; }
 .home-row .name + p { max-width: 27em; margin: .875rem 0 .5rem; }
-.home-shot { width: 100%; height: auto; }
+.home-row .stage { margin-right: calc(-1 * var(--bleed)); }
 
 .quiz-options { margin-top: 1.625rem; }
 
@@ -195,7 +199,8 @@
 .home-photos figcaption .link { padding-block: .3rem; }
 .home-photos figure + figure { margin-top: 11.875rem; }
 
-.gull-split { --at: 0%; aspect-ratio: 3 / 2; }
+/* The gull's sky runs to the edge of the screen; its caption stays put */
+.gull-split { --at: 0%; aspect-ratio: 3 / 2; margin-left: calc(-1 * var(--bleed)); }
 .gull-split .split-bar { opacity: 0; }
 .gull-split.is-sweeping .split-bar { opacity: 1; }
 
@@ -223,6 +228,8 @@
 
   .ask { min-height: 37.5rem; padding: 2.75rem var(--gutter) 4rem; }
 
+  .home-row .stage { margin-left: calc(-1 * var(--bleed)); }
+
   .home-photos { grid-template-columns: minmax(0, 1fr); }
 
   .home-photos figure + figure { margin-top: 0; }
@@ -232,7 +239,7 @@
   .portrait-copy { bottom: 2.125rem; }
   .portrait-copy p { font-size: 1rem; }
 
-  .kb-split { aspect-ratio: 4 / 5; }
+  .kb-split { --at: 76%; aspect-ratio: 1; }
   .kb-before { padding: 5cqw; font-size: 4.1cqw; line-height: 1.5; }
 }
 
@@ -246,6 +253,6 @@
   .ask { min-height: 0; padding-top: .3in; }
   .ask-row svg { display: none; }
   /* Print the resting split, even if a sweep has not run yet */
-  .kb-split { --at: 50% !important; }
+  .kb-split { --at: 60% !important; }
   .gull-split { --at: 0% !important; }
 }

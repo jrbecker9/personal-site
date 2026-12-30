@@ -56,8 +56,6 @@
 .phase-what .soft + .name { margin-top: .375rem; }
 .phase-tools { font-size: var(--fs-small); }
 
-.phase-photo img { width: 100%; height: clamp(16rem, 30vw, 26rem); object-fit: cover; object-position: 50% 65%; }
-.phase-photo figcaption { margin-top: .75rem; font-size: var(--fs-small); }
 
 @media (max-width: 760px) {
   .timeline { --line-x: 0rem; }

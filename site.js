@@ -68,7 +68,6 @@
   /* -- Back to top ---------------------------------------- */
 
   function initToTop() {
-    if (!('IntersectionObserver' in window)) return;
 
     var btn = document.createElement('button');
     btn.type = 'button';
@@ -78,20 +77,16 @@
                     '<path d="M12 5.6l7.4 7.4-1.6 1.6-4.7-4.7V20h-2.2V9.9l-4.7 4.7L4.6 13z"/></svg>';
     document.body.appendChild(btn);
 
-    // A sentinel spanning the top of the page decides when to show the
-    // button: once it is fully scrolled past, the visitor is far enough
-    // down to want a way back. This beats a throttled scroll listener,
-    // which needs its own "already queued" flag and stays stuck in that
-    // state if the frame it is waiting on never runs.
-    var sentinel = document.createElement('div');
-    sentinel.setAttribute('aria-hidden', 'true');
-    sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;' +
-                             'height:max(500px, 80vh);pointer-events:none;opacity:0';
-    document.body.prepend(sentinel);
-
-    new IntersectionObserver(function (entries) {
-      btn.classList.toggle('is-visible', !entries[0].isIntersecting);
-    }).observe(sentinel);
+    // Shown only on the way back up, a screen or more down the page, so
+    // it never sits on top of something being read. The listener does
+    // two comparisons and touches one class, so it needs no throttle.
+    var last = window.scrollY;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (Math.abs(y - last) < 6) return;
+      btn.classList.toggle('is-visible', y < last && y > window.innerHeight);
+      last = y;
+    }, { passive: true });
 
     btn.addEventListener('click', function () {
       var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
