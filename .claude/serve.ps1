@@ -35,7 +35,9 @@ while ($listener.IsListening) {
       $ctx.Response.StatusCode = 200
       $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)
     } else {
-      $body = [System.Text.Encoding]::UTF8.GetBytes("Not Found")
+      # The host shows 404.html for any address it does not know
+      $body = [System.IO.File]::ReadAllBytes((Join-Path $root "404.html"))
+      $ctx.Response.ContentType = $mime[".html"]
       $ctx.Response.StatusCode = 404
       $ctx.Response.OutputStream.Write($body, 0, $body.Length)
     }

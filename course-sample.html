@@ -120,6 +120,23 @@
     .lms-btn--primary:hover{background:var(--lms-indigo-dark)}
     .lms-btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
 
+    /* Practice activities (SCORM) and what they report */
+    .lms-sco{margin-top:12px;border:1px solid var(--lms-line);border-radius:var(--lms-radius);background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.04);overflow:hidden}
+    .lms-sco iframe{display:block;width:100%;height:460px;border:0}
+    .lms-record{margin-top:16px;padding:15px 17px;border:1px solid #DADCFB;border-radius:12px;background:#F3F4FF;font-size:13px;color:#3C4250}
+    .lms-lesson .lms-record h2{margin:0;font-size:13.5px}
+    .lms-record__facts{display:flex;flex-wrap:wrap;gap:6px 32px;margin:10px 0 12px}
+    .lms-record dt{font-size:11px;font-weight:600;color:#5F6673}
+    .lms-record dd{margin:0;font-size:16px;font-weight:800;color:var(--lms-ink);font-variant-numeric:tabular-nums}
+    .lms-record dd.done{color:#15803D}
+    .lms-record summary{width:fit-content;padding:4px 0;font-weight:600;color:var(--lms-indigo-dark);cursor:pointer}
+    .lms-calls{max-height:230px;margin:6px 0 8px;padding:10px 12px 10px 42px;overflow-y:auto;border-radius:8px;background:var(--lms-ink);color:#C9CEDA;font:11.5px/1.7 Consolas,Menlo,monospace}
+    .lms-calls li{overflow-wrap:anywhere}
+    .lms-calls li::marker{color:#8A91A1}
+    .lms-calls b{font-weight:400;color:#fff}
+    .lms-calls .bad{color:#FCA5A5}
+    .lms-record__get{display:flex;width:fit-content;align-items:center;gap:7px;padding:4px 0;font-weight:600;color:var(--lms-indigo-dark);text-underline-offset:3px}
+
     .lms-quiz-intro{margin-bottom:18px}
     .lms-q{margin:0 0 16px;padding:18px;border:1px solid var(--lms-line);border-radius:var(--lms-radius);background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.04)}
     .lms-q__num{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--lms-indigo)}
@@ -228,7 +245,7 @@
         <div class="lms-sidebar__head">
           <div class="lms-sidebar__title">Course Content</div>
           <div class="lms-bar"><div class="lms-bar__fill" id="sideBar"></div></div>
-          <div class="lms-sidebar__meta"><span id="doneCount">0</span> of 6 complete</div>
+          <div class="lms-sidebar__meta"><span id="doneCount">0</span> of <span id="stepCount">9</span> complete</div>
         </div>
         <ul class="lms-outline" id="outline"><!-- steps injected --></ul>
       </aside>
@@ -251,7 +268,7 @@
                   <g transform="translate(206,18)"><rect x="0" y="0" width="3" height="26" rx="1.5" fill="#4338CA"/><path d="M3 1 L24 7 L3 13 Z" fill="#F59E0B"/></g>
                 </svg>
               </div>
-              <p>This short course covers five techniques that consistently separate top sales performers from the rest. Each lesson takes two to three minutes, and a knowledge check at the end lets you test what you have learned.</p>
+              <p>This short course covers four techniques that consistently separate top sales performers from the rest. Each lesson takes two to three minutes, practice activities let you try them on a made-up buyer, and a knowledge check at the end lets you test what you have learned.</p>
               <h2>What you'll learn</h2>
               <ul class="lms-objectives">
                 <li><i class="fa-solid fa-circle-check"></i> Open conversations by building genuine rapport</li>
@@ -292,7 +309,7 @@
               </div>
             </section>
 
-            <section class="lms-lesson" data-step="2">
+            <section class="lms-lesson" data-step="3">
               <span class="lms-eyebrow">Core Techniques &middot; Technique 2</span>
               <h1>Discover Needs</h1>
               <div class="lms-hero-art">
@@ -321,7 +338,7 @@
               </div>
             </section>
 
-            <section class="lms-lesson" data-step="3">
+            <section class="lms-lesson" data-step="5">
               <span class="lms-eyebrow">Core Techniques &middot; Technique 3</span>
               <h1>Handle Objections</h1>
               <div class="lms-hero-art">
@@ -345,7 +362,7 @@
               </div>
             </section>
 
-            <section class="lms-lesson" data-step="4">
+            <section class="lms-lesson" data-step="6">
               <span class="lms-eyebrow">Core Techniques &middot; Technique 4</span>
               <h1>Ask for the Sale</h1>
               <div class="lms-hero-art">
@@ -371,7 +388,26 @@
               </div>
             </section>
 
-            <section class="lms-lesson" data-step="5">
+            <!-- One frame for every practice: the player launches the right activity into it -->
+            <section class="lms-lesson" id="practice" data-step="practice">
+              <span class="lms-eyebrow">Practice &middot; SCORM Activity</span>
+              <div class="lms-sco" id="sco"></div>
+              <div class="lms-record">
+                <h2>What the LMS recorded</h2>
+                <dl class="lms-record__facts">
+                  <div><dt>Status</dt><dd id="recStatus"></dd></div>
+                  <div><dt>Score</dt><dd id="recScore"></dd></div>
+                  <div><dt>Answers received</dt><dd id="recAnswers"></dd></div>
+                </dl>
+                <details>
+                  <summary>See every call the activity makes (<span id="recCount">0</span>)</summary>
+                  <ol class="lms-calls" id="recCalls" tabindex="0" aria-label="SCORM calls"></ol>
+                </details>
+                <a class="lms-record__get" id="recGet" download><i class="fa-solid fa-file-zipper"></i> Download this activity as a SCORM 1.2 package</a>
+              </div>
+            </section>
+
+            <section class="lms-lesson" data-step="8">
               <span class="lms-eyebrow">Assessment</span>
               <h1>Knowledge Check</h1>
               <p class="lms-quiz-intro">Answer the four questions below. You'll get instant feedback on each, and earn <strong>15 XP</strong> for every correct answer. You need <strong>3 of 4</strong> to pass.</p>
@@ -410,6 +446,7 @@
             <div class="lms-complete__stats">
               <div class="lms-complete__stat"><b id="cXp">0</b><span>XP earned</span></div>
               <div class="lms-complete__stat"><b id="cScore">0/4</b><span>Quiz score</span></div>
+              <div class="lms-complete__stat"><b id="cPractice">0/3</b><span>Practice</span></div>
               <div class="lms-complete__stat"><b id="cLessons">5</b><span>Lessons</span></div>
             </div>
             <div class="lms-rating-box" id="feedbackWidget">
@@ -438,18 +475,22 @@
     </div>
   </div>
 
+  <script src="scorm/lms.js?v=20261230-25"></script>
   <script>
   (function(){
     "use strict";
     var STEPS = [
       {title:'Welcome & Objectives', type:'Lesson',         group:'Getting Started',  module:'Getting Started'},
       {title:'Build Rapport First',  type:'Lesson',         group:'Core Techniques',  module:'Core Techniques'},
+      {title:'Start the Call',       type:'Practice',       group:'Core Techniques',  module:'Core Techniques', sco:'start-the-call'},
       {title:'Discover Needs',       type:'Lesson',         group:'Core Techniques',  module:'Core Techniques'},
+      {title:'Find the Need',        type:'Practice',       group:'Core Techniques',  module:'Core Techniques', sco:'find-the-need'},
       {title:'Handle Objections',    type:'Lesson',         group:'Core Techniques',  module:'Core Techniques'},
       {title:'Ask for the Sale',     type:'Lesson',         group:'Core Techniques',  module:'Core Techniques'},
+      {title:'Coach the Call',       type:'Practice',       group:'Core Techniques',  module:'Core Techniques', sco:'coach-the-call'},
       {title:'Knowledge Check',      type:'Assessment',     group:'Assessment',       module:'Assessment'}
     ];
-    var LESSON_XP = 20, CORRECT_XP = 15, QUIZ_INDEX = 5, PASS = 3, TOTAL_Q = 4;
+    var LESSON_XP = 20, CORRECT_XP = 15, QUIZ_INDEX = 8, PASS = 3, TOTAL_Q = 4;
 
     var QUESTIONS = [
       {q:'A prospect says, "Your price is higher than I expected." What is the best first response?',
@@ -466,7 +507,7 @@
        answer:1, fb:'A trial close gently tests the buyer’s readiness to move forward without applying pressure.'}
     ];
 
-    var state = { idx:0, done:[false,false,false,false,false,false], xp:0, answered:[false,false,false,false], correct:[false,false,false,false], badges:[] };
+    var state = { idx:0, done:STEPS.map(function(){ return false; }), xp:0, answered:[false,false,false,false], correct:[false,false,false,false], badges:[] };
 
     var $ = function(s,c){ return (c||document).querySelector(s); };
     var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
@@ -501,7 +542,9 @@
 
     function go(i){
       state.idx = i;
-      lessons.forEach(function(l){ l.classList.toggle('active', +l.getAttribute('data-step') === i); });
+      var sco = STEPS[i].sco;
+      lessons.forEach(function(l){ l.classList.toggle('active', l.getAttribute('data-step') === (sco ? 'practice' : String(i))); });
+      launch(sco);
       stepBtns.forEach(function(b){ b.classList.toggle('active', +b.getAttribute('data-i') === i); });
       $('#content').scrollTop = 0;
       renderCrumbs();
@@ -522,15 +565,22 @@
         nextBtn.style.display = 'none';
       } else {
         nextBtn.style.display = '';
+        // Skipping a practice is the quiet choice; doing it is the loud one
+        var skipping = STEPS[state.idx].sco && !state.done[state.idx];
+        nextBtn.classList.toggle('lms-btn--ghost', !!skipping);
+        nextBtn.classList.toggle('lms-btn--primary', !skipping);
         nextBtn.innerHTML = state.done[state.idx]
           ? 'Continue <i class="fa-solid fa-arrow-right"></i>'
+          : skipping
+          ? 'Skip for Now <i class="fa-solid fa-arrow-right"></i>'
           : 'Mark Complete &amp; Continue <i class="fa-solid fa-arrow-right"></i>';
       }
     }
 
     prevBtn.addEventListener('click', function(){ if(state.idx>0) go(state.idx-1); });
     nextBtn.addEventListener('click', function(){
-      if(state.idx !== QUIZ_INDEX && !state.done[state.idx]){ complete(state.idx); }
+      // A practice is complete when the activity itself says so, not when the learner moves on
+      if(state.idx !== QUIZ_INDEX && !STEPS[state.idx].sco && !state.done[state.idx]){ complete(state.idx); }
       if(state.idx < STEPS.length-1){ go(state.idx+1); }
     });
 
@@ -539,9 +589,73 @@
       state.done[i] = true;
       addXp(LESSON_XP);
       refreshProgress();
-      // Badge: finished all 5 content lessons
-      if(state.done.slice(0,5).every(Boolean)){ awardBadge('Technique Master'); }
+      if(allDone('Lesson')) awardBadge('Technique Master');
+      if(allDone('Practice')) awardBadge('Practice Pro');
     }
+
+    function countDone(type){
+      return STEPS.filter(function(s, i){ return s.type === type && state.done[i]; }).length;
+    }
+    function allDone(type){
+      return countDone(type) === STEPS.filter(function(s){ return s.type === type; }).length;
+    }
+
+    /* Practice activities are separate SCORM packages. Each one is launched into a
+       frame, finds window.API (scorm/lms.js), and reports to it on its own. */
+    var sco = $('#sco'), playing = null;
+    function launch(id){
+      if(id === playing) return;
+      sco.innerHTML = '';               // closing the old activity ends its session
+      playing = id || null;
+      if(!id) return;
+      LMS.launch(id);
+      var frame = document.createElement('iframe');
+      frame.title = 'Practice activity: ' + STEPS[state.idx].title;
+      frame.addEventListener('load', function(){ fitFrame(frame); });
+      frame.src = 'scorm/' + id + '.html';
+      sco.appendChild(frame);
+      $('#recGet').href = 'scorm/packages/' + id + '-scorm12.zip';
+      $('#recCalls').innerHTML = '';
+      LMS.record(id).calls.forEach(showCall);
+      showRecord(LMS.record(id));
+    }
+
+    // As tall as the activity, so it scrolls with the lesson and not inside it
+    function fitFrame(frame){
+      try {
+        var body = frame.contentDocument.body;
+        new frame.contentWindow.ResizeObserver(function(){ frame.style.height = Math.ceil(body.offsetHeight) + 'px'; }).observe(body);
+      } catch(e) {}
+    }
+
+    function showRecord(rec){
+      var status = rec.data['cmi.core.lesson_status'], score = rec.data['cmi.core.score.raw'];
+      $('#recStatus').textContent = status.charAt(0).toUpperCase() + status.slice(1);
+      $('#recStatus').className = status === 'completed' ? 'done' : '';
+      $('#recScore').textContent = score === '' ? 'None yet' : score + '%';
+      $('#recAnswers').textContent = rec.answers.length;
+      $('#recCount').textContent = rec.calls.length;
+    }
+
+    function showCall(call){
+      var li = document.createElement('li'), name = document.createElement('b');
+      name.textContent = call.call;
+      li.appendChild(name);
+      li.appendChild(document.createTextNode('(' + (call.args.length ? call.args : ['']).map(function(a){ return JSON.stringify(a); }).join(', ') + ') → ' + JSON.stringify(call.value)));
+      if(call.error) li.className = 'bad';
+      $('#recCalls').appendChild(li);
+    }
+
+    LMS.onchange = function(rec, call){
+      if(rec.data['cmi.core.lesson_status'] === 'completed'){
+        STEPS.forEach(function(s, i){ if(s.sco === rec.id && !state.done[i]) complete(i); });
+        syncFooter();
+      }
+      if(rec.id !== playing) return;
+      showCall(call);
+      showRecord(rec);
+      $('#recCalls').scrollTop = $('#recCalls').scrollHeight;
+    };
 
     function addXp(n){
       state.xp += n;
@@ -565,7 +679,7 @@
       if(from === to){ el.textContent = to; return; }
       var t0 = performance.now(), dur = 500;
       function fr(now){
-        var p = Math.min((now - t0)/dur, 1);
+        var p = Math.max(0, Math.min((now - t0)/dur, 1));
         el.textContent = Math.round(from + (to - from) * (p<.5 ? 2*p*p : -1+(4-2*p)*p));
         if(p < 1) requestAnimationFrame(fr);
       }
@@ -664,6 +778,7 @@
     function showComplete(){
       awardBadge('Course Champion');
       $('#cXp').textContent = state.xp;
+      $('#cPractice').textContent = countDone('Practice') + '/3';
       $('#cScore').textContent = state.correct.filter(Boolean).length + '/' + TOTAL_Q;
       var wrap = $('#cBadges');
       wrap.innerHTML = '';
@@ -744,6 +859,7 @@
       feedbackThanks.style.display = '';
     });
 
+    $('#stepCount').textContent = STEPS.length;
     renderCrumbs();
     refreshProgress();
     syncFooter();

@@ -28,7 +28,7 @@ $stamp = "$Date-$Revision"
 # Matches href/src="<local .css or .js>?v=<anything>" and captures the path
 $pattern = '(?<attr>(?:href|src)\s*=\s*")(?<path>(?!https?:)[^"?]+\.(?:css|js))(?:\?v=[^"]*)?(?<tail>")'
 
-$files = Get-ChildItem -Path $root -Filter '*.html' -File
+$files = Get-ChildItem -Path $root, (Join-Path $root 'scorm') -Filter '*.html' -File
 if (-not $files) { throw "No HTML files found in $root" }
 
 $touched = 0

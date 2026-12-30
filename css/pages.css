@@ -25,6 +25,36 @@
 .scene--ridge :is(.pet, g) { stroke-linejoin: round; stroke-linecap: round; }
 .scene--ridge .tilt { transform: rotate(calc(-13deg * var(--go))); transform-origin: 0 -76px; }
 
+/* Page not found: something is said on a line that comes down before
+   it gets anywhere. The dot's path is the wire, then the drop, two
+   bounces and a roll; the percentages are where each of those starts. */
+
+.scene--line .loose { transform-origin: 904px 72px; animation: sway 1.8s var(--ease-slow) 2.1s both; }
+.scene--line .said {
+  offset-path: path('M1924 72Q1600 170 1276 72Q1240 84 1204 72Q1090 140 976 72Q940 84 904 72C898 130 912 170 896 214C888 236 870 242 862 228Q837 190 812 351Q797 255 782 351Q772 311 762 351L738 351');
+  offset-rotate: 0deg;
+  offset-distance: 100%;
+  animation: said 3.6s linear both;
+}
+
+@keyframes said {
+  from { offset-distance: 0%; }
+  44%  { offset-distance: 66.93%; animation-timing-function: cubic-bezier(.4, 0, 1, 1); }
+  58%  { offset-distance: 79.13%; animation-timing-function: cubic-bezier(.4, .4, 1, 1); }
+  70%  { offset-distance: 88.88%; animation-timing-function: cubic-bezier(.2, .6, .8, .4); }
+  80%  { offset-distance: 95.49%; animation-timing-function: cubic-bezier(.2, .6, .8, .4); }
+  87%  { offset-distance: 98.46%; animation-timing-function: ease-out; }
+  to   { offset-distance: 100%; }
+}
+
+@keyframes sway {
+  from { transform: none; }
+  25%  { transform: rotate(-5deg); }
+  55%  { transform: rotate(3deg); }
+  80%  { transform: rotate(-1deg); }
+  to   { transform: none; }
+}
+
 /* Portfolio: the work, hung on a rail and still settling */
 
 .banner--scene .scene--gallery svg { top: calc(6.5rem - var(--wide) * 104 / 1312); bottom: auto; }
@@ -48,11 +78,13 @@
   .banner--scene .scene { --wide: min(82rem, 100cqw - 2 * var(--gutter)); }
   .banner--scene :is(h1, .banner-lead) { max-width: 48%; }
   .banner--ridge { padding-bottom: 9rem; }
+  .banner--line { padding-bottom: 7rem; }
 }
 
 @media (max-width: 999px) {
   .banner--ridge { padding-bottom: 21rem; }
   .banner--gallery { padding-bottom: 26rem; }
+  .banner--line { padding-bottom: 25rem; }
   .banner--scene .scene--gallery svg { top: auto; bottom: -3.5rem; }
 }
 
@@ -60,6 +92,8 @@
   .banner--gallery { padding-bottom: 21.5rem; }
   .banner--scene .scene--ridge svg { right: -8.25rem; width: 64rem; }
   .banner--scene .scene--gallery svg { bottom: -3rem; width: 65.5rem; }
+  .banner--line { padding-bottom: 22rem; }
+  .banner--scene .scene--line svg { right: -17rem; width: 76rem; }
 }
 
 /* Personal: the books stand on the first rule of the list below them */

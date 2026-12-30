@@ -12,6 +12,7 @@ The site is built with plain HTML, CSS, and JavaScript. It is intentionally ligh
 | `portfolio.html` | Filterable portfolio: five shown projects, then five rows that open |
 | `resume.html` | Web resume |
 | `personal.html` | Personal interests and projects |
+| `404.html` | Page not found. The host shows it for any unknown address, so its paths start from the root |
 | `site.js` | Footer year, theme toggle, the sliding tab marker, the move between pages, back to top. Loaded in the `<head>` so it is ready before the first paint |
 | `split.js` | The draggable divider, used by the homepage and Personal |
 | `home.js` | Homepage only: its dividers, opening question, course question |
@@ -29,7 +30,7 @@ file has one job, so a change usually only touches one of them.
 | `css/components.css` | Reusable vocabulary: ruled rows, comma lists, points, stages, figures, icons, tabs, choices, rows that open, button, the divider |
 | `css/layout.css` | Page furniture: header and theme toggle, opening banner, closing links, footer |
 | `css/home.css` | Homepage only, in place of `pages.css` |
-| `css/pages.css` | Sections belonging to one page: portfolio, personal, resume |
+| `css/pages.css` | Sections belonging to one page: portfolio, personal, resume, page not found |
 | `css/print.css` | Loaded `media="print"`. Generates the resume PDF |
 
 **Never hardcode a colour or spacing value downstream.** If a value is missing,
@@ -52,7 +53,12 @@ The deeper portfolio stories are modularized so each one can have its own layout
 | `case-study-callflows.html` | Interactive decision-tree case study |
 | `callflow-case-study.css` / `.js` | Decision-tree widget and its state machine |
 | `case-study-elearning.html` | Interactive e-learning case study |
-| `course-sample.html` | Self-contained LMS course demo — **do not restyle** |
+| `course-sample.html` | LMS course demo with its own look — **do not restyle** |
+| `scorm/start-the-call`, `find-the-need`, `coach-the-call` (`.html` + `.js`) | The course's three practice activities. Each `.js` holds only that activity's content |
+| `scorm/activity.js` / `.css` | The engine and look every activity shares |
+| `scorm/scorm.js` | The activity's side of SCORM 1.2: finds the LMS, keeps the place, reports answers and score |
+| `scorm/lms.js` | The LMS's side, for the demo course only: checks and records every call |
+| `scorm/packages/*.zip` | The same activities, ready to import into an LMS. Built by `build-scorm.ps1` |
 
 ## Local Preview
 
@@ -116,6 +122,9 @@ file, run:
 ```powershell
 .\.claude\bump-cache.ps1
 ```
+
+After changing anything in `scorm/`, also run `.\.claude\build-scorm.ps1`, which rebuilds
+the downloadable packages.
 
 Pass `-Revision 2` for a second release on the same day, or `-WhatIf` to preview
 without writing.
@@ -231,4 +240,6 @@ Before publishing:
 5. Print-preview `resume.html` **in dark mode** — it must come out light, and the
    layout should match `jesse-becker-resume.pdf`.
 6. Verify that anonymized samples do not expose sensitive details.
-7. Run `.\.claude\bump-cache.ps1` and update `sitemap.xml` lastmod dates.
+7. Play the three practice activities in the demo course. "See every call" must show no red lines.
+8. Run `.\.claude\bump-cache.ps1`, then `.\.claude\build-scorm.ps1` if anything in `scorm/`
+   changed, and update `sitemap.xml` lastmod dates.
