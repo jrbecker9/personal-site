@@ -8,11 +8,12 @@ The site is built with plain HTML, CSS, and JavaScript. It is intentionally ligh
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Homepage, professional summary, expertise, and featured work |
+| `index.html` | Homepage: draggable portrait, opening question, career, work samples |
 | `portfolio.html` | Filterable portfolio grid with project cards |
 | `resume.html` | Web resume |
 | `personal.html` | Personal interests and projects |
 | `site.js` | Footer year, mobile nav, theme toggle, `initReveal`, `initCounters` |
+| `home.js` | Homepage only: divider, opening question, course question |
 | `jesse-becker-resume.pdf` | Downloadable resume |
 
 ### Stylesheets
@@ -26,6 +27,7 @@ file has one job, so a change usually only touches one of them.
 | `css/base.css` | Reset, document typography, layout primitives, paper grain, accessibility layer, reduced-motion |
 | `css/components.css` | Reusable vocabulary: paper sheets, tape, buttons, chips, ledger rows, work cards, reveal states |
 | `css/layout.css` | Page furniture: navbar and theme toggle, hero, page banner, CTA, footer |
+| `css/home.css` | Homepage only, in place of `pages.css`. Scoped to `body.home`; maps the shared tokens onto its own palette |
 | `css/pages.css` | Sections belonging to one page: home stats, portfolio filters, resume, personal |
 | `css/print.css` | Loaded `media="print"`. Generates the resume PDF |
 

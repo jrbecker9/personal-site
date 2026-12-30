@@ -20,22 +20,22 @@
   <meta name="twitter:description" content="L&amp;D leader and hands-on builder: learning operations, LMS &amp; knowledge systems, AI-assisted knowledge tools, and browser-based performance-support tools built from scratch.">
   <meta name="twitter:image" content="https://jesserbecker.com/images/headshot.jpg">
   <meta name="twitter:image:alt" content="Jesse Becker, Global Learning and Development Manager">
-  <meta name="theme-color" content="#F7F2E9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0D1820">
 
   <!-- Apply the saved theme before first paint so there is no flash. -->
   <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/tokens.css?v=20260806-3">
-  <link rel="stylesheet" href="css/base.css?v=20260806-3">
-  <link rel="stylesheet" href="css/components.css?v=20260806-3">
-  <link rel="stylesheet" href="css/layout.css?v=20260806-3">
-  <link rel="stylesheet" href="css/pages.css?v=20260806-3">
-  <link rel="stylesheet" href="css/print.css?v=20260806-3" media="print">
+  <link rel="stylesheet" href="css/tokens.css?v=20261230-1">
+  <link rel="stylesheet" href="css/base.css?v=20261230-1">
+  <link rel="stylesheet" href="css/components.css?v=20261230-1">
+  <link rel="stylesheet" href="css/layout.css?v=20261230-1">
+  <link rel="stylesheet" href="css/home.css?v=20261230-1">
+  <link rel="stylesheet" href="css/print.css?v=20261230-1" media="print">
+  <link rel="preload" as="image" href="images/headshot.jpg" fetchpriority="high">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script type="application/ld+json">
   {
@@ -82,271 +82,166 @@
   }
   </script>
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a href="/" class="nav-logo">Jesse<em>&nbsp;Becker</em></a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links">
-        <li><a href="/" class="nav-link active" aria-current="page">Home</a></li>
-        <li><a href="/portfolio#projects" class="nav-link">Portfolio</a></li>
-        <li><a href="/personal" class="nav-link">Personal</a></li>
-        <li><a href="/resume" class="nav-link">R&eacute;sum&eacute;</a></li>
-        <li class="nav-theme-item">
-          <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
-            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05z"/></svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4L3.5 4.9zm13.5 13.5l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM19.1 3.5l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1zM5.6 17l1.4 1.4-2.1 2.1-1.4-1.4L5.6 17zM1 11h3v2H1v-2zm19 0h3v2h-3v-2z"/></svg>
-          </button>
-        </li>
-      </ul>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="section-label">Jesse Becker &middot; Global L&amp;D Manager</p>
-        <h1>Leadership and <em>craft<svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 9 C 30 3, 60 11, 117 5"/></svg></em>, in the same role.</h1>
-        <p class="hero-tagline">
-          I lead global learning operations and build the systems behind them. Day to day that
-          means the LMS and the knowledge base, AI-assisted search, and the browser tools agents
-          keep open while they work.
-        </p>
-        <div class="hero-actions">
-          <a href="/portfolio#projects" class="btn btn-primary">Explore My Work <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          <a href="/resume" class="btn btn-ghost">View R&eacute;sum&eacute;</a>
-        </div>
-      </div>
-      <div class="hero-portrait">
-        <div class="under-sheet" aria-hidden="true"></div>
-        <div class="polaroid">
-          <span class="tape" aria-hidden="true"></span>
-          <span class="tape tape-right" aria-hidden="true"></span>
-          <div class="photo" role="img" aria-label="Photo of Jesse Becker"
-               style="background-image:url('images/headshot-avatar.jpg')"></div>
-          <p class="caption">Ashland, Kentucky. Working remote.</p>
-        </div>
-        <span class="stamp">US &middot; Ireland &middot; Philippines</span>
-      </div>
-    </div>
+  <header class="home-header">
+    <a href="/" class="home-logo" aria-current="page">Jesse Becker</a>
+    <nav class="home-nav" aria-label="Main">
+      <a href="/portfolio#projects">Portfolio</a>
+      <a href="/personal">Personal</a>
+      <a href="/resume">R&eacute;sum&eacute;</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4L3.5 4.9zm13.5 13.5l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM19.1 3.5l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1zM5.6 17l1.4 1.4-2.1 2.1-1.4-1.4L5.6 17zM1 11h3v2H1v-2zm19 0h3v2h-3v-2z"/></svg>
+    </button>
   </header>
 
-  <div class="stats-bar">
-    <div class="container">
-      <div class="stats-panel sheet stack">
-        <div class="stats-grid">
-          <div class="stat-item">
-            <div class="stat-value" data-count="4.5" data-decimals="1" data-suffix="+/5">4.5<sup>+/5</sup></div>
-            <div class="stat-label">Learner Satisfaction <span class="stat-note">Post-training surveys, all programs</span></div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value" data-count="90" data-decimals="0" data-suffix="%+">90<sup>%+</sup></div>
-            <div class="stat-label">First-Time Certification <span class="stat-note">New-hire certifications</span></div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value" data-count="8" data-decimals="0" data-suffix="+">8<sup>+</sup></div>
-            <div class="stat-label">Client Programs Supported</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value" data-count="3" data-decimals="0" data-suffix="">3</div>
-            <div class="stat-label">Regions: United States &middot; Ireland &middot; Philippines</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <main id="main">
-    <section class="section snapshot-section" id="about" aria-label="About Jesse Becker">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-num">&#8470; 01</span>
-          <h2 class="section-title">Still hands-on, by choice</h2>
-          <span class="section-rule" aria-hidden="true"></span>
+    <section class="home-hero" aria-label="Introduction">
+      <div class="split portrait">
+        <img class="split-layer split-img" src="images/headshot.jpg" alt="Jesse Becker" width="1200" height="1800">
+        <div class="split-layer split-layer--top"><img class="split-img" src="images/headshot.jpg" alt="" width="1200" height="1800"></div>
+        <div class="portrait-shade"></div>
+        <input class="split-range" type="range" min="10" max="90" step="2" value="50" aria-label="Slide between leading and building">
+        <div class="split-bar" aria-hidden="true"><span class="split-knob"><svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 1L1 7l6 6M17 1l6 6-6 6"/></svg></span></div>
+        <div class="portrait-copy portrait-copy--lead">
+          <h1 class="portrait-word"><span class="visually-hidden">Jesse Becker, Global L&amp;D Manager: </span>I lead.</h1>
+          <p>A team of trainers, across the US, Ireland and the Philippines.</p>
         </div>
-        <div class="snapshot">
-          <div class="snapshot-main">
-            <p>
-              I'm a Global L&amp;D Manager based in Ashland, KY, working remotely. I lead a training
-              team and partner on strategy, and I have kept my hands in the craft. I administer the
-              LMS and the knowledge base, write the CSS that makes documentation scannable, build
-              decision trees in HTML and JavaScript, and automate coordination in Power Automate.
-            </p>
-            <p>
-              I also still run live training, across the United States, Ireland, and the Philippines.
-              At 14West / The Contact Center I support distributed teams in all three regions, and
-              the tools I build are in production and used daily.
-            </p>
-            <div class="snapshot-actions">
-              <a href="/portfolio#projects" class="btn btn-primary btn-sm">See the Portfolio</a>
-              <a href="jesse-becker-resume.pdf" download class="btn btn-ghost btn-sm">Download R&eacute;sum&eacute; (PDF)</a>
-              <a href="https://www.linkedin.com/in/jesse-becker-830997100/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Connect on LinkedIn</a>
-            </div>
+        <div class="portrait-copy portrait-copy--build">
+          <h2 class="portrait-word">I build.</h2>
+          <p>Knowledge bases, call flows and courses, designed and coded by hand.</p>
+        </div>
+      </div>
+
+      <!-- home.js turns these links into the branching question -->
+      <div class="ask">
+        <p class="ask-path"></p>
+        <div class="ask-body">
+          <h2 class="ask-title">What brings you here?</h2>
+          <div>
+            <a class="ask-row" href="/resume"><span>I have two minutes</span><svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M1.5 1.5L9 9l-7.5 7.5"/></svg></a>
+            <a class="ask-row" href="/case-study-training"><span>I run a training team</span><svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M1.5 1.5L9 9l-7.5 7.5"/></svg></a>
+            <a class="ask-row" href="/portfolio#projects"><span>I want to try something you made</span><svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M1.5 1.5L9 9l-7.5 7.5"/></svg></a>
+            <a class="ask-row" href="/personal"><span>I&rsquo;m just curious</span><svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M1.5 1.5L9 9l-7.5 7.5"/></svg></a>
           </div>
-          <ul class="snapshot-facts sheet">
-            <li><span class="snapshot-fact-label">Based in</span><span class="snapshot-fact-value">Ashland, KY &middot; Remote</span></li>
-            <li><span class="snapshot-fact-label">Craft</span><span class="snapshot-fact-value">Instructional Design &middot; Front-End Enablement</span></li>
-            <li><span class="snapshot-fact-label">Also</span><span class="snapshot-fact-value">L&amp;D Leadership &middot; LMS / KMS &middot; AI Knowledge Tools</span></li>
-            <li><span class="snapshot-fact-label">Stack</span><span class="snapshot-fact-value">HTML &middot; CSS &middot; JavaScript &middot; Power Automate</span></li>
-          </ul>
+        </div>
+        <div class="ask-steps" hidden>
+          <button type="button" class="home-link" data-back>Back</button>
+          <button type="button" class="home-link" data-restart>Start over</button>
         </div>
       </div>
     </section>
 
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-num">&#8470; 02</span>
-          <h2 class="section-title">What I actually work on</h2>
-          <span class="section-rule" aria-hidden="true"></span>
+    <section class="home-lead home-wrap" aria-labelledby="lead">
+      <h2 id="lead" class="home-big">I started on the phones. Now I run the training function.</h2>
+      <div class="home-steps">
+        <div class="home-step">
+          <p class="home-step-year">2020</p>
+          <h3 class="home-name">Trainer</h3>
+          <p>I spent my first month in the same class as every new agent, taking live calls to learn the job from their seat.</p>
         </div>
-        <div class="ledger">
-          <div class="ledger-row">
-            <span class="ledger-idx" aria-hidden="true">a.</span>
-            <h3 class="ledger-name">Learning &amp; Development</h3>
-            <div class="ledger-tags">
-              <span class="tag">Training Enablement</span><span class="tag">Curriculum Development</span>
-              <span class="tag">Blended Learning</span><span class="tag">New-Hire Training</span>
-              <span class="tag">Upskilling</span><span class="tag">Facilitation</span>
-            </div>
+        <div class="home-step">
+          <p class="home-step-year">2022</p>
+          <h3 class="home-name">Philippines launch</h3>
+          <p>Six weeks on site opening a call center with a new partner: training their trainer and helping a new company learn how we work.</p>
+        </div>
+        <div class="home-step">
+          <p class="home-step-year">2025</p>
+          <h3 class="home-name">Global L&amp;D Manager</h3>
+          <p>I lead a team of trainers and own the strategy, the learning systems and the knowledge base behind them.</p>
+        </div>
+      </div>
+      <p class="home-results">Learners rate the programs 4.5+ out of 5, and 90%+ of new hires certify first time. The work spans 8+ client programs in three countries.</p>
+      <a class="home-link" href="/case-study-training">Read how the role grew</a>
+    </section>
+
+    <section class="home-build" aria-labelledby="build">
+      <div class="home-wrap">
+        <h2 id="build" class="home-big">When the answer is hard to find, I build a better way to find it.</h2>
+
+        <!-- Fictional sample content. "Before" is the same article as plain paragraphs. -->
+        <div class="split kb-split">
+          <img class="split-layer split-img" src="images/home-kb.jpg" alt="After: the same article with headings, a pricing table and a plan comparison" width="1420" height="846" loading="lazy">
+          <div class="split-layer split-layer--top kb-before">
+            <p>What We Sell. Pricing reflects current A/B test variants. Always verify against the customer's order confirmation before quoting a figure. The Standard Tier is $39, $69 or $99 and is a one-time purchase. It has a 30 day refund window. The Professional Tier is $99, $149 or $249 and is also a one-time purchase with a 30 day refund window.</p>
+            <p>Apex Live expert sessions are a live virtual event priced at $149, with a flash price of $79. Refunds for Apex Live are tiered, see Refunds. Members is a recurring subscription at $59 per month or $549 per year. Refund requests for Members should be escalated.</p>
+            <p>The workflow automation engine is limited on the free plan and included in Standard and Professional. The full template library of 500+ templates is not included in the free plan but is included in Standard and Professional. API access and webhooks are not included in the free plan or in Standard and are only included in Professional. Always check which tier the customer has before answering a question about features.</p>
           </div>
-          <div class="ledger-row">
-            <span class="ledger-idx" aria-hidden="true">b.</span>
-            <h3 class="ledger-name">Technical Tools</h3>
-            <div class="ledger-tags">
-              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
-              <span class="tag">SharePoint</span><span class="tag">Power Automate</span>
-              <span class="tag">GitHub</span><span class="tag">Jira</span>
-            </div>
+          <input class="split-range" type="range" min="4" max="96" step="2" value="50" aria-label="Compare the article before and after">
+          <div class="split-bar" aria-hidden="true"><span class="split-knob"><svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 1L1 7l6 6M17 1l6 6-6 6"/></svg></span></div>
+        </div>
+        <div class="home-row home-row--caption">
+          <h3 class="home-name">Knowledge base</h3>
+          <div>
+            <p>Agents had to read whole articles to find one policy detail, mid-call. I designed 15+ components any author can drop in, so the answer stands out in seconds. Drag across to see the difference.</p>
+            <a class="home-link" href="/case-study-kb">Explore the case study</a>
           </div>
-          <div class="ledger-row">
-            <span class="ledger-idx" aria-hidden="true">c.</span>
-            <h3 class="ledger-name">Knowledge Management</h3>
-            <div class="ledger-tags">
-              <span class="tag">Knowledge Management Systems</span><span class="tag">KnowledgeOwl</span>
-              <span class="tag">Talkdesk Copilot</span><span class="tag">Metadata</span><span class="tag">Content Governance</span>
-            </div>
+        </div>
+
+        <div class="home-row home-row--middle">
+          <div>
+            <h3 class="home-name">Call flows</h3>
+            <p>One question at a time, until there is one clear action left. You used one at the top of this page; this is the version agents use, with the details fictionalized.</p>
+            <a class="home-link" href="/case-study-callflows">Try the full demo</a>
           </div>
-          <div class="ledger-row">
-            <span class="ledger-idx" aria-hidden="true">d.</span>
-            <h3 class="ledger-name">Learning Systems</h3>
-            <div class="ledger-tags">
-              <span class="tag">LMS Administration</span><span class="tag">LearnUpon LMS</span><span class="tag">SCORM</span>
-              <span class="tag">Certification Paths</span><span class="tag">Course Builds</span>
-              <span class="tag">Reporting</span><span class="tag">Microsoft 365</span>
-            </div>
+          <a href="/case-study-callflows" aria-label="Try the call flow demo"><img class="home-shot" src="images/home-callflow.jpg" alt="" width="1100" height="676" loading="lazy"></a>
+        </div>
+
+        <div class="home-row">
+          <div>
+            <h3 class="home-name">Courses</h3>
+            <p>Five short lessons and a graded check, in a course player I wrote from scratch as a demonstration. Here is one of its questions.</p>
+            <a class="home-link" href="/case-study-elearning">Take the whole course</a>
           </div>
-          <div class="ledger-row">
-            <span class="ledger-idx" aria-hidden="true">e.</span>
-            <h3 class="ledger-name">Creative Production</h3>
-            <div class="ledger-tags">
-              <span class="tag">Premiere Pro</span><span class="tag">After Effects</span>
-              <span class="tag">Photoshop</span><span class="tag">Audition</span><span class="tag">Captivate</span>
+          <div class="quiz" role="group" aria-labelledby="quiz-question">
+            <p id="quiz-question" class="home-name">A prospect says, &ldquo;Your price is higher than I expected.&rdquo; What is the best first response?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option" aria-pressed="false">Immediately offer a discount</button>
+              <button type="button" class="quiz-option" aria-pressed="false" data-right>Acknowledge it, then ask what they&rsquo;re comparing it to</button>
+              <button type="button" class="quiz-option" aria-pressed="false">Explain why your competitors are worse</button>
+              <button type="button" class="quiz-option" aria-pressed="false">Move on and hope they forget</button>
             </div>
-          </div>
-          <div class="ledger-row">
-            <span class="ledger-idx" aria-hidden="true">f.</span>
-            <h3 class="ledger-name">Operations</h3>
-            <div class="ledger-tags">
-              <span class="tag">Trainer Management</span><span class="tag">Train-the-Trainer</span>
-              <span class="tag">Process Improvement</span><span class="tag">Jira Workflows</span>
-              <span class="tag">Learning Analytics &amp; Surveys</span><span class="tag">Change Management</span>
-            </div>
+            <p class="quiz-feedback" role="status"></p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="featured-projects">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-num">&#8470; 03</span>
-          <h2 class="section-title">Projects grounded in day-to-day impact</h2>
-          <span class="section-rule" aria-hidden="true"></span>
-        </div>
-        <p class="section-subtitle">Three examples. The rest are on the portfolio page.</p>
-        <div class="work-grid work-grid--three">
-          <article class="work-card work-card--lead sheet stack">
-            <span class="fold" aria-hidden="true"></span>
-            <span class="work-glyph" aria-hidden="true">Aa</span>
-            <p class="kicker">Case Study &middot; Front-End</p>
-            <h3>Knowledge Base Design System</h3>
-            <p>A modular CSS component library for KnowledgeOwl: 700+ lines of custom CSS, 15+ reusable components, no dependencies, and it runs in production today.</p>
-            <div class="tags">
-              <span class="tag tag-accent">Knowledge Management</span><span class="tag">Front-End</span>
-            </div>
-            <a href="/case-study-kb" class="card-link">Explore the case study <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          </article>
-          <article class="work-card work-card--minor sheet stack">
-            <span class="work-glyph" aria-hidden="true">AI</span>
-            <p class="kicker">Project &middot; AI Support</p>
-            <h3>Talkdesk Copilot Knowledge Integration</h3>
-            <p>Structured KnowledgeOwl content with tags, intents, and metadata to improve AI-assisted search results for frontline teams.</p>
-            <a href="/portfolio#copilot" class="card-link">View project <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          </article>
-          <article class="work-card work-card--minor sheet stack">
-            <span class="work-glyph" aria-hidden="true">?</span>
-            <p class="kicker">Interactive Demo</p>
-            <h3>Interactive Call-Flow Tools</h3>
-            <p>Decision trees built in HTML, CSS, and JavaScript that walk an agent to the right answer one question at a time. There is a working demo you can click through.</p>
-            <a href="/case-study-callflows" class="card-link">Try the interactive demo <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-section">
-      <div class="container">
-        <div class="cta-sheet sheet stack">
-          <h2>Let's <em>connect.</em></h2>
-          <p>For professional inquiries or questions about the work, reach out directly.</p>
-          <div class="hero-actions">
-            <a href="mailto:contact@jesserbecker.com" class="btn btn-primary">Email Me <span class="arrow" aria-hidden="true">&rarr;</span></a>
-            <a href="tel:+19786212223" class="btn btn-ghost">Text or Call</a>
+    <section class="home-after home-wrap" aria-labelledby="after">
+      <h2 id="after" class="home-big">After hours it&rsquo;s two dogs, two cats and a camera.</h2>
+      <div class="home-photos">
+        <figure>
+          <div class="split gull-split">
+            <img class="split-layer split-img" src="images/home-gull.jpg" alt="A seagull mid-flight against a pale blue sky" width="1200" height="857" loading="lazy">
+            <div class="split-layer split-layer--top"><img class="split-img" src="images/home-gull.jpg" alt="" width="1200" height="857" loading="lazy"></div>
+            <div class="split-bar" aria-hidden="true"></div>
           </div>
-        </div>
+          <figcaption>Caught mid-glide. <a class="home-link" href="/personal">See the photographs</a></figcaption>
+        </figure>
+        <figure>
+          <img class="home-dogs" src="images/dogs-web-landscape.jpg" alt="Two dogs playing on the grass" width="1200" height="675" loading="lazy">
+          <figcaption>Two members of the project management team, problem-solving.</figcaption>
+        </figure>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <p class="footer-brand">Jesse<em>&nbsp;Becker</em></p>
-        <p class="footer-tag">Global L&amp;D Manager &middot; Learning Systems &middot; Knowledge Management &amp; Tools</p>
-        <div class="footer-contact" aria-label="Contact Jesse Becker">
-          <a href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
-          <span aria-hidden="true">&middot;</span>
-          <a href="tel:+19786212223">978-621-2223 <small>Text or call</small></a>
-        </div>
-        <div class="footer-social">
-          <a href="https://www.linkedin.com/in/jesse-becker-830997100/" target="_blank" rel="noopener noreferrer" aria-label="Jesse Becker on LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-            LinkedIn
-          </a>
-        </div>
+  <footer class="home-footer">
+    <div class="home-wrap">
+      <h2>Let&rsquo;s connect.</h2>
+      <div class="home-contact">
+        <a class="home-link" href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
+        <a class="home-link" href="tel:+19786212223">978-621-2223</a>
+        <a class="home-link" href="https://www.linkedin.com/in/jesse-becker-830997100/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="/" class="footer-link">Home</a>
-        <a href="/portfolio#projects" class="footer-link">Portfolio</a>
-        <a href="/resume" class="footer-link">R&eacute;sum&eacute;</a>
-        <a href="/personal" class="footer-link">Personal</a>
-      </nav>
-      <p class="footer-base">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
+      <p class="home-copyright">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
     </div>
   </footer>
 
-  <script src="site.js?v=20260806-3"></script>
-  <script>
-    initReveal({
-      singles: ['.section-head', '.section-subtitle'],
-      grids: ['.ledger', '.work-grid']
-    });
-    initCounters('.stats-grid');
-  </script>
+  <script src="site.js?v=20261230-1"></script>
+  <script src="home.js?v=20261230-1"></script>
 </body>
 </html>

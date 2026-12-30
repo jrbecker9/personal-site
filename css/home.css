@@ -1,0 +1,472 @@
+/* ==========================================================
+   Jesse Becker - Personal Site  |  home.css
+   The homepage only. Everything is scoped to body.home, so
+   the other pages keep the shared Paper & Ink look.
+   One idea runs through it: a divider you can drag.
+   Depends on: tokens.css, base.css, components.css (to-top),
+   layout.css (theme toggle)
+   ========================================================== */
+
+/* Point the shared names at the homepage palette, so anything
+   borrowed from base.css or components.css matches. */
+.home {
+  --bg:               var(--home-bg);
+  --surface:          var(--home-bg);
+  --ink:              var(--home-ink);
+  --ink-soft:         var(--home-ink);
+  --accent:           var(--home-ink);
+  --accent-deep:      var(--home-ink);
+  --on-accent:        var(--home-bg);
+  --font-display:     var(--font-home);
+  --font-body:        var(--font-home);
+  --hairline:         color-mix(in srgb, var(--home-ink) 25%, transparent);
+  --hairline-strong:  color-mix(in srgb, var(--home-ink) 35%, transparent);
+  --gutter:           clamp(1.375rem, 4.4vw, 4rem);
+
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+.home::after { display: none; }   /* no paper grain here */
+
+.home :is(h1, h2, h3) { font-weight: 400; text-wrap: balance; }
+:where(.home) p { line-height: inherit; }
+
+.home :is(a, button, [tabindex]):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.home-wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+/* -- Type ---------------------------------------------------- */
+
+.home-big {
+  max-width: 15em;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+}
+
+.home-name {
+  font-size: clamp(1.75rem, 2.7vw, 2.375rem);
+  line-height: 1.1;
+  letter-spacing: -.025em;
+}
+
+.home-link {
+  display: inline-block;
+  padding-block: .55rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
+}
+
+.home-link:hover { text-decoration-thickness: 2px; }
+
+/* -- Header, laid over the opening screen -------------------- */
+
+.home-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.875rem;
+  padding: 1.125rem var(--gutter) 0;
+  color: var(--on-night);
+  pointer-events: none;
+}
+
+.home-header > * { pointer-events: auto; }
+
+.home-logo {
+  margin-right: auto;
+  padding-block: .6rem;
+  font-size: 1.375rem;
+  font-weight: 500;
+  text-shadow: 0 1px 12px color-mix(in srgb, var(--night) 70%, transparent);
+}
+
+.home-nav { display: flex; flex-wrap: wrap; gap: 0 1.875rem; }
+.home-nav a { padding-block: .7rem; }
+.home-nav a:hover { text-decoration: underline; text-underline-offset: .24em; }
+
+.home .theme-toggle {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-color: color-mix(in srgb, var(--on-night) 45%, transparent);
+  background: color-mix(in srgb, var(--night) 45%, transparent);
+  color: var(--on-night);
+}
+
+.home .theme-toggle:hover { border-color: var(--amber); color: var(--amber); }
+
+/* -- The divider --------------------------------------------- */
+/* Two stacked layers, the upper one clipped to --at. home.js
+   springs --at; without it the split simply rests in place. */
+
+.split { --at: 50%; position: relative; overflow: hidden; }
+
+.split-layer { position: absolute; inset: 0; }
+.split-layer--top { clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+
+.split-img { width: 100%; height: 100%; object-fit: cover; }
+
+.split-range {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.split-bar {
+  position: absolute;
+  top: 0;
+  left: var(--at);
+  z-index: 4;
+  width: 2px;
+  height: 100%;
+  margin-left: -1px;
+  background: var(--amber);
+  pointer-events: none;
+}
+
+.split-knob {
+  position: absolute;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin: -1.5rem;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--night);
+}
+
+.split-knob svg { width: 1.5rem; }
+
+.split-range:focus-visible + .split-bar .split-knob {
+  outline: 3px solid var(--on-night);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px var(--night);
+}
+
+/* -- Opening screen ------------------------------------------ */
+
+.home-hero {
+  --hero-h: clamp(43rem, 100vh, 68rem);
+  --hero-h: clamp(43rem, 100svh, 68rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: 58fr 42fr;
+  min-height: var(--hero-h);
+  background: var(--night);
+  color: var(--on-night);
+}
+
+.home-hero :is(h1, h2, p) { color: inherit; }
+
+/* Overlap by a pixel: the column edge can land on a fraction of one */
+.portrait { margin-right: -1px; }
+.portrait .split-img { object-position: 50% 40%; }
+.portrait .split-layer--top .split-img { filter: grayscale(1) contrast(1.05); }
+
+/* Darkens the top for the menu and the bottom for the words, and
+   dissolves the right edge into the panel beside it. */
+.portrait-shade {
+  position: absolute;
+  inset: 0 -2px 0 0;
+  background:
+    linear-gradient(color-mix(in srgb, var(--night) 60%, transparent), transparent 17%, transparent 50%, color-mix(in srgb, var(--night) 92%, transparent) 82%),
+    linear-gradient(90deg, transparent 72%, var(--night) 97%);
+}
+
+.portrait .split-bar { height: 66%; }
+.portrait .split-knob { top: 100%; }
+
+.portrait-copy {
+  position: absolute;
+  bottom: 3.25rem;
+  z-index: 5;
+  pointer-events: none;
+  text-shadow: 0 1px 14px color-mix(in srgb, var(--night) 60%, transparent);
+}
+
+.portrait-copy--lead { left: var(--gutter); width: 37%; }
+.portrait-copy--build { left: 55%; width: 39%; }
+
+.portrait-word {
+  font-size: clamp(3rem, 6.6vw, 6rem);
+  line-height: .95;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+
+.portrait-copy p { min-height: 4.35em; margin-top: .875rem; text-wrap: balance; }
+
+/* -- The question -------------------------------------------- */
+
+.ask {
+  position: relative;
+  background: var(--night);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(6rem, 19vh - .75rem, 11rem) var(--gutter) 2rem clamp(1.375rem, 2.4vw, 2.25rem);
+}
+
+.ask-path { min-height: 1.45em; font-size: 1.0625rem; }
+.home-hero .ask-path { color: var(--night-soft); }
+
+.ask-body { flex: 1; }
+
+.ask-title {
+  margin: .625rem 0 clamp(1rem, 3vh, 1.875rem);
+  font-size: clamp(2.125rem, 3.3vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -.025em;
+}
+
+.home .ask-title:focus { outline: none; }
+
+.ask-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+  min-height: 4.625rem;
+  padding: .75rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--on-night) 30%, transparent);
+  font-size: clamp(1.375rem, 1.9vw, 1.6875rem);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  text-align: left;
+  transition: color var(--dur-fast) var(--ease-out),
+              padding var(--dur-mid) var(--ease-out);
+}
+
+.ask-row:last-child { border-bottom: 1px solid color-mix(in srgb, var(--on-night) 30%, transparent); }
+.ask-row:hover { padding-left: .875rem; color: var(--amber); }
+.ask-row svg { flex: none; width: .6875rem; }
+
+.ask-img {
+  width: 100%;
+  height: clamp(10rem, min(19vw, 27vh), 17.5rem);
+  object-fit: cover;
+  object-position: 0 0;
+}
+
+.ask-img--dogs { object-position: 50% 40%; }
+.ask-img--gull { object-position: 50% 50%; }
+
+.ask-text { margin: 1.25rem 0 .375rem; font-size: 1.375rem; line-height: 1.4; }
+.ask .home-link--answer { color: var(--amber); font-size: 1.375rem; }
+
+.ask-steps { display: flex; gap: 1.625rem; margin-top: .75rem; }
+.ask-steps[hidden] { display: none; }
+.ask-steps .home-link { min-height: 2.75rem; }
+
+/* -- I lead -------------------------------------------------- */
+
+.home-lead { padding-block: clamp(5.5rem, 9.7vw, 8.75rem); }
+
+.home-steps {
+  margin-top: clamp(3rem, 5.8vw, 5.25rem);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.home-step {
+  display: grid;
+  grid-template-columns: 2fr 5fr 5fr;
+  gap: .375rem 1.75rem;
+  align-items: baseline;
+  padding-block: 1.875rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.home .home-step-year { color: var(--home-soft); }
+
+.home-results {
+  max-width: 27em;
+  margin: 4.5rem 0 1.375rem;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  line-height: 1.28;
+  letter-spacing: -.02em;
+}
+
+/* -- I build ------------------------------------------------- */
+
+.home-build { background: var(--home-tint); }
+.home-build > .home-wrap { padding-block: clamp(5.5rem, 9.4vw, 8.5rem); }
+
+.kb-split {
+  margin-top: clamp(2.75rem, 5.3vw, 4.75rem);
+  aspect-ratio: 1420 / 846;
+  background: var(--specimen-bg);
+  container-type: inline-size;
+}
+
+.kb-split .split-img { object-position: 0 0; }
+.kb-split .split-knob { top: 84%; }
+
+.kb-before {
+  padding: 3.2cqw 3.4cqw;
+  background: var(--specimen-bg);
+  font-family: Arial, sans-serif;
+  font-size: 1.75cqw;
+  line-height: 1.62;
+}
+
+.home .kb-before p { color: var(--specimen-ink); }
+.kb-before p + p { margin-top: 1.4cqw; }
+
+.home-row {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 2.25rem clamp(1.25rem, 3vw, 2.75rem);
+  margin-top: clamp(5rem, 8.9vw, 8rem);
+}
+
+.home-row--caption { margin-top: 2.125rem; }
+.home-row--middle { align-items: center; }
+
+.home-row p { max-width: 33em; }
+.home-row .home-name + p { max-width: 27em; margin: .875rem 0 .5rem; }
+.home-shot { width: 100%; height: auto; }
+
+.quiz-options { margin-top: 1.625rem; }
+
+.quiz-option {
+  width: 100%;
+  min-height: 3.875rem;
+  padding: .625rem .875rem;
+  border-top: 1px solid var(--hairline-strong);
+  line-height: 1.25;
+  text-align: left;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.quiz-option:last-child { border-bottom: 1px solid var(--hairline-strong); }
+.quiz-option:hover { background: color-mix(in srgb, var(--home-raised) 50%, transparent); }
+.quiz-option.is-wrong { background: var(--home-raised); }
+.quiz-option.is-right { background: var(--amber); color: var(--night); }
+.quiz-option.is-right::after { content: " \2713"; content: " \2713" / ""; }
+
+.quiz-feedback { min-height: 3em; margin-top: 1.125rem; }
+
+/* -- After hours --------------------------------------------- */
+
+.home-after { padding-block: clamp(5.5rem, 9.7vw, 8.75rem); }
+.home-after .home-big { max-width: 12em; }
+
+.home-photos {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2.25rem clamp(1.25rem, 3vw, 2.75rem);
+  align-items: start;
+  margin-top: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.home-photos figcaption { margin-top: .875rem; }
+.home-photos figcaption .home-link { padding-block: .3rem; }
+.home-photos figure + figure { margin-top: 11.875rem; }
+
+.gull-split { --at: 0%; aspect-ratio: 3 / 2; }
+.gull-split .split-layer--top .split-img { filter: grayscale(1); }
+.gull-split .split-bar { opacity: 0; }
+.gull-split.is-sweeping .split-bar { opacity: 1; }
+
+.home-dogs { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 58% 50%; }
+
+/* -- Footer -------------------------------------------------- */
+
+.home-footer { background: var(--night); color: var(--on-night); }
+
+.home-footer .home-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem 3.75rem;
+  padding-block: 7.5rem 4.5rem;
+}
+
+.home-footer h2 {
+  color: inherit;
+  font-size: clamp(3.5rem, 9vw, 8.125rem);
+  line-height: .92;
+  letter-spacing: -.05em;
+}
+
+.home-contact { display: flex; flex-wrap: wrap; gap: 0 2rem; font-size: 1.375rem; }
+.home .home-copyright { flex-basis: 100%; color: var(--night-soft); font-size: 1rem; }
+
+/* ==========================================================
+   Smaller screens
+   ========================================================== */
+
+@media (max-width: 999px) {
+  .home-hero { display: block; }
+
+  .home-header { text-shadow: 0 1px 10px var(--night), 0 0 3px var(--night); }
+  .home-nav { order: 1; flex-basis: 100%; }
+
+  .portrait { height: 40rem; margin-right: 0; }
+
+  .portrait-shade {
+    background: linear-gradient(
+      color-mix(in srgb, var(--night) 82%, transparent),
+      color-mix(in srgb, var(--night) 50%, transparent) 14%,
+      transparent 27%, transparent 48%, var(--night) 86%);
+  }
+
+  .portrait .split-bar { top: 7.25rem; height: calc(66% - 7.25rem); }
+
+  .ask { min-height: 37.5rem; padding: 2.75rem var(--gutter) 4rem; }
+
+  .home-step,
+  .home-row,
+  .home-photos { grid-template-columns: minmax(0, 1fr); }
+
+  .home-photos figure + figure { margin-top: 0; }
+}
+
+@media (max-width: 640px) {
+  .portrait-copy { bottom: 2.125rem; }
+  .portrait-copy p { font-size: 1rem; }
+
+  .kb-split { aspect-ratio: 4 / 5; }
+  .kb-before { padding: 5cqw; font-size: 4.1cqw; line-height: 1.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-row:hover { padding-left: 0; }
+}
+
+/* Browsers drop backgrounds when printing, which would leave
+   white words on white paper. */
+@media print {
+  .home {
+    --home-bg: #FFFFFF; --home-tint: #FFFFFF; --home-ink: #0D1820; --home-soft: #4B5F6C;
+    --night: #FFFFFF; --on-night: #0D1820; --night-soft: #4B5F6C;
+  }
+  .split-range, .split-bar, .ask-row svg { display: none; }
+  /* Print the resting split, even if a sweep has not run yet */
+  .kb-split { --at: 50% !important; }
+  .gull-split { --at: 0% !important; }
+  .home :is(.split, figure, .quiz) { break-inside: avoid; }
+  .portrait { height: 5in; }
+  .home-hero { display: block; min-height: 0; }
+  .ask { min-height: 0; padding-top: .3in; }
+}

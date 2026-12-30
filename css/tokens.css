@@ -101,6 +101,26 @@
   /* -- Layout ---------------------------------------------- */
   --nav-h:       4.25rem;
   --container-w: 1120px;
+
+  /* -- Homepage palette ------------------------------------- */
+  /* Read only by css/home.css, which maps these onto the shared
+     names above. Night and amber come from the portrait itself,
+     so they hold in both themes; the --home-* set flips. */
+  --night:      #0D1820;
+  --on-night:   #FFFFFF;
+  --night-soft: #A9BAC6;
+  --amber:      #F4B24E;
+
+  --home-bg:     #FFFFFF;
+  --home-tint:   #D6E2E9;
+  --home-ink:    #0D1820;
+  --home-soft:   #4B5F6C;
+  --home-raised: #FFFFFF;
+  --font-home:   'Familjen Grotesk', 'Segoe UI', Arial, sans-serif;
+
+  /* The embedded knowledge-base sample is a light page in both themes */
+  --specimen-bg:  #FFFFFF;
+  --specimen-ink: #333333;
 }
 
 [data-theme="dark"] {
@@ -137,4 +157,10 @@
   --polaroid-ink: #6B6259;
 
   --ghost-damp: .55;
+
+  --home-bg:     #13212B;
+  --home-tint:   #1B2E3B;
+  --home-ink:    #F1F5F7;
+  --home-soft:   #A9BAC6;
+  --home-raised: #35505F;
 }

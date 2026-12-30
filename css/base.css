@@ -174,11 +174,14 @@ p { color: var(--ink-soft); line-height: 1.7; }
   color: var(--bg);
   font-size: var(--fs-sm);
   font-weight: 600;
-  box-shadow: var(--shadow-lift);
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.skip-link:focus { transform: translateX(-50%) translateY(0); }
+/* Shadow only once shown: at rest it leaked into the top of the page */
+.skip-link:focus {
+  transform: translateX(-50%) translateY(0);
+  box-shadow: var(--shadow-lift);
+}
 
 a:focus-visible,
 button:focus-visible,
