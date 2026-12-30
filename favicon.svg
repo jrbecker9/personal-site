@@ -1,10 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Jesse Becker">
-  <!-- The homepage divider as a mark: J on night, B on amber.
-       Letters are drawn as strokes, so no font is needed. -->
-  <path fill="#0D1820" d="M0 0h16v32H0z"/>
-  <path fill="#F4B24E" d="M16 0h16v32H16z"/>
-  <g fill="none" stroke-width="3">
-    <path stroke="#FFFFFF" d="M11 8v11.500a3.750 3.750 0 0 1-7.500 0V18"/>
-    <path stroke="#0D1820" d="M21 8v16M21 9.500h3.750a3.100 3.100 0 0 1 0 6.200H21m0 0h4.200a3.400 3.400 0 0 1 0 6.800H21"/>
-  </g>
+  <!-- The site's line and amber dot, as a lowercase j. The edges sit on even
+       numbers so they stay sharp at 16px. favicon.ico and apple-touch-icon.png
+       are the same drawing: change all three together. -->
+  <path fill="#0D1820" d="M0 0h32v32H0z"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="6" d="M19 14v6a5 5 0 0 1-5 5H8"/>
+  <circle fill="#F4B24E" cx="19" cy="7.5" r="4"/>
 </svg>

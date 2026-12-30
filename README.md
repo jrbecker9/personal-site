@@ -17,6 +17,7 @@ The site is built with plain HTML, CSS, and JavaScript. It is intentionally ligh
 | `split.js` | The draggable divider, used by the homepage and Personal |
 | `home.js` | Homepage only: its dividers, opening question, course question |
 | `jesse-becker-resume.pdf` | Downloadable resume |
+| `favicon.svg` / `.ico`, `apple-touch-icon.png` | The browser-tab icon, its fallback, and the iPhone home-screen icon. One drawing: change all three together |
 
 ### Stylesheets
 
