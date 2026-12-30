@@ -29,13 +29,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/tokens.css?v=20261230-11">
-  <link rel="stylesheet" href="css/base.css?v=20261230-11">
-  <link rel="stylesheet" href="css/components.css?v=20261230-11">
-  <link rel="stylesheet" href="css/layout.css?v=20261230-11">
-  <link rel="stylesheet" href="css/pages.css?v=20261230-11">
-  <link rel="stylesheet" href="css/print.css?v=20261230-11" media="print">
+  <link rel="stylesheet" href="css/tokens.css?v=20261230-24">
+  <link rel="stylesheet" href="css/base.css?v=20261230-24">
+  <link rel="stylesheet" href="css/components.css?v=20261230-24">
+  <link rel="stylesheet" href="css/layout.css?v=20261230-24">
+  <link rel="stylesheet" href="css/pages.css?v=20261230-24">
+  <link rel="stylesheet" href="css/print.css?v=20261230-24" media="print">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- In the head so it is ready before the first paint, for the move between pages -->
+  <script src="site.js?v=20261230-24" defer blocking="render"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -48,15 +50,74 @@
       <a href="/resume">R&eacute;sum&eacute;</a>
     </nav>
     <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
-      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05z"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4L3.5 4.9zm13.5 13.5l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM19.1 3.5l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1zM5.6 17l1.4 1.4-2.1 2.1-1.4-1.4L5.6 17zM1 11h3v2H1v-2zm19 0h3v2h-3v-2z"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.2A8.7 8.7 0 0 1 9.8 3.8a8.7 8.7 0 1 0 10.4 10.4z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></svg>
     </button>
   </header>
 
-  <header class="banner">
+  <header class="banner banner--scene banner--gallery">
     <div class="container">
       <h1>The portfolio</h1>
       <p class="banner-lead">Instructional design and L&amp;D work, from a CSS component library to a six-week BPO launch in the Philippines. Several projects have a working demo you can try.</p>
+    </div>
+    <div class="mark scene scene--gallery" aria-hidden="true">
+      <svg viewBox="0 0 1312 520" focusable="false">
+        <path d="M674 104H3400"/>
+        <circle class="amber" cx="674" cy="104" r="6"/>
+        <!-- an article, with the answer picked out -->
+        <g class="hung" style="--x: 745px; --lean: 4deg">
+          <path class="wire" d="M700 178L745 104L790 178"/>
+          <path class="paper" d="M680 178H810V350H680Z"/>
+          <path class="soft" d="M688 186H802V342H688Z"/>
+          <path stroke-width="5" d="M700 208H758"/>
+          <path class="soft" d="M700 224H790M700 234H772"/>
+          <path d="M700 248H742V270H700ZM748 248H790V270H748Z"/>
+          <path class="amber" d="M700 280H790V302H700Z"/>
+          <path class="on" d="M708 291H764"/>
+          <path class="soft" d="M700 314H790M700 324H784"/>
+        </g>
+        <!-- a course, and the mark hung under it -->
+        <g class="hung" style="--x: 925px; --lean: -3deg">
+          <path class="wire" d="M856 152L925 104L994 152"/>
+          <path class="paper" d="M832 152H1018V280H832Z"/>
+          <path class="soft" d="M840 160H1010V272H840ZM890 160V272"/>
+          <path d="M848 176L852 180L859 171M848 196L852 200L859 191M848 216L852 220L859 211M866 176H882M866 196H882M866 216H882"/>
+          <path class="soft" d="M848 232H857V241H848ZM848 251H857V260H848ZM866 236H882M866 255H882"/>
+          <path class="lit" d="M906 246C924 246 926 218 944 218S962 196 984 196"/>
+          <path class="paper" d="M901 246A5 5 0 1 0 911 246A5 5 0 1 0 901 246ZM939 218A5 5 0 1 0 949 218A5 5 0 1 0 939 218Z"/>
+          <path d="M984 198V174"/>
+          <path class="amber" d="M985 174L1002 180L985 187Z"/>
+          <g class="hung" style="--x: 925px; --y: 280px; --lean: 7deg">
+            <path class="wire" d="M896 280V316M954 280V316"/>
+            <path class="paper" d="M878 316H972V410H878Z"/>
+            <path class="soft" d="M886 324H964V402H886ZM886 363H902M948 363H964M925 324V340M925 386V402"/>
+            <circle stroke-width="5" cx="925" cy="363" r="18"/>
+            <circle class="amber" cx="925" cy="363" r="6"/>
+          </g>
+        </g>
+        <!-- a call, with the way it went -->
+        <g class="hung" style="--x: 1110px; --lean: 3.5deg">
+          <path class="wire" d="M1062 196L1110 104L1158 196"/>
+          <path class="paper" d="M1042 196H1178V336H1042Z"/>
+          <path class="soft" d="M1050 204H1170V328H1050Z"/>
+          <path class="soft" d="M1066 266H1088V230H1116M1088 230V302H1116M1116 230V218H1142M1116 230V242H1142M1116 302V290H1142M1116 302V314H1142M1088 266H1142"/>
+          <path class="lit" d="M1066 266H1088V302H1116V290H1142"/>
+          <circle class="amber" cx="1066" cy="266" r="6"/>
+          <path fill="currentColor" stroke="none" d="M1140 214H1148V222H1140ZM1140 238H1148V246H1140ZM1140 262H1148V270H1140ZM1140 310H1148V318H1140Z"/>
+          <path class="amber" d="M1138 284H1150V296H1138Z"/>
+        </g>
+        <!-- a palm-lined road -->
+        <g class="hung" style="--x: 1257px; --lean: -4deg">
+          <path class="wire" d="M1220 150L1257 104L1294 150"/>
+          <path class="paper" d="M1202 150H1312V318H1202Z"/>
+          <path class="soft" d="M1210 158H1304V310H1210Z"/>
+          <circle class="amber" cx="1262" cy="226" r="17"/>
+          <path class="paper" d="M1211 248H1303V309H1211Z" stroke="none"/>
+          <path d="M1210 248H1304M1254 248L1222 310M1268 248L1296 310M1261 256V264M1260 274V286M1259 296V310"/>
+          <path d="M1230 292C1234 262 1234 234 1228 206M1228 206C1220 198 1214 200 1212 210M1228 206C1224 192 1214 188 1210 192M1228 206C1230 192 1240 188 1246 194M1228 206C1238 200 1246 204 1248 214M1228 206C1222 208 1220 214 1220 222"/>
+          <path d="M1286 272C1284 254 1284 238 1288 222M1288 222C1282 216 1276 218 1275 225M1288 222C1286 212 1280 210 1276 212M1288 222C1291 212 1298 211 1302 214M1288 222C1295 218 1301 221 1303 228"/>
+        </g>
+      </svg>
     </div>
   </header>
 
@@ -65,12 +126,12 @@
       <div class="container">
         <h2 class="visually-hidden">Case studies and projects</h2>
         <div class="filter-bar">
-          <div class="filters" role="group" aria-label="Portfolio filters">
-            <button class="filter" data-filter="all" aria-pressed="true">All</button>
-            <button class="filter" data-filter="knowledge" aria-pressed="false">Knowledge</button>
-            <button class="filter" data-filter="training" aria-pressed="false">Training</button>
-            <button class="filter" data-filter="systems" aria-pressed="false">Systems</button>
-            <button class="filter" data-filter="design" aria-pressed="false">Design</button>
+          <div class="filters tabs" role="group" aria-label="Portfolio filters">
+            <button class="tab" data-filter="all" aria-pressed="true">All</button>
+            <button class="tab" data-filter="knowledge" aria-pressed="false">Knowledge</button>
+            <button class="tab" data-filter="training" aria-pressed="false">Training</button>
+            <button class="tab" data-filter="systems" aria-pressed="false">Systems</button>
+            <button class="tab" data-filter="design" aria-pressed="false">Design</button>
           </div>
           <p class="filter-count soft" id="filter-count" role="status" aria-live="polite">Showing all 10 projects.</p>
         </div>
@@ -272,6 +333,11 @@
 
   <footer class="site-footer">
     <div class="container">
+      <div class="mark scene scene--cans" aria-hidden="true">
+        <svg class="can" viewBox="0 0 76 60" focusable="false"><path d="M15 4L62 8C68 16 68 44 62 52L15 56M33 5.6C41 16 41 44 33 54.4M41 6.2C49 17 49 43 41 53.8"/><ellipse cx="15" cy="30" rx="10" ry="26"/><path d="M19 11C12 18 12 42 19 49"/></svg>
+        <span class="string"><svg viewBox="0 0 100 48" preserveAspectRatio="none" focusable="false"><path vector-effect="non-scaling-stroke" d="M0 1Q50 89 100 1"/></svg><span class="voice"></span></span>
+        <svg class="can can--far" viewBox="0 0 76 60" focusable="false"><path d="M15 4L62 8C68 16 68 44 62 52L15 56M33 5.6C41 16 41 44 33 54.4M41 6.2C49 17 49 43 41 53.8"/><ellipse cx="15" cy="30" rx="10" ry="26"/><path d="M19 11C12 18 12 42 19 49"/></svg>
+      </div>
       <h2>Let&rsquo;s connect.</h2>
       <div class="footer-contact">
         <a class="link" href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
@@ -282,32 +348,13 @@
     </div>
   </footer>
 
-  <script src="site.js?v=20261230-11"></script>
   <script>
     (function () {
-      var group = document.querySelector('.filters');
-      var filters = Array.prototype.slice.call(group.querySelectorAll('.filter'));
+      var filters = Array.prototype.slice.call(document.querySelectorAll('.filters .tab'));
       var projects = Array.prototype.slice.call(document.querySelectorAll('[data-category]'));
       var more = document.querySelector('.project-more');
       var count = document.getElementById('filter-count');
       var still = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-      // One amber marker slides between the filters
-      var marker = document.createElement('span');
-      marker.className = 'filter-marker';
-      marker.setAttribute('aria-hidden', 'true');
-      group.prepend(marker);
-
-      function mark() {
-        var on = group.querySelector('[aria-pressed="true"]');
-        marker.style.width = on.offsetWidth + 'px';
-        marker.style.height = on.offsetHeight + 'px';
-        marker.style.transform = 'translate(' + on.offsetLeft + 'px,' + on.offsetTop + 'px)';
-      }
-
-      if ('ResizeObserver' in window) new ResizeObserver(mark).observe(group);
-      if (document.fonts) document.fonts.ready.then(mark);
-      mark();
 
       function show(filter) {
         var before = projects.map(function (p) { return p.hidden ? null : p.getBoundingClientRect().top; });
@@ -324,20 +371,19 @@
           (shown === 1 ? ' project' : ' projects') + (filter === 'all' ? '.' : ' in this focus area.');
 
         // Rows that stay glide to their new place; new ones fade in
-        if (still.matches || !group.animate) return;
+        if (still.matches || !count.animate) return;
         projects.forEach(function (p, i) {
           if (p.hidden) return;
           var from = before[i] === null
             ? { opacity: 0 }
             : { transform: 'translateY(' + (before[i] - p.getBoundingClientRect().top) + 'px)' };
-          p.animate([from, {}], { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1)' });
+          p.animate([from, {}], { duration: 350, easing: 'cubic-bezier(.2,.7,.2,1)' });   // --dur-mid, --ease-out
         });
       }
 
       filters.forEach(function (filter) {
         filter.addEventListener('click', function () {
           filters.forEach(function (f) { f.setAttribute('aria-pressed', String(f === filter)); });
-          mark();
           show(filter.dataset.filter);
         });
       });

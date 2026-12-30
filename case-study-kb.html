@@ -29,14 +29,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="css/tokens.css?v=20261230-11">
-  <link rel="stylesheet" href="css/base.css?v=20261230-11">
-  <link rel="stylesheet" href="css/components.css?v=20261230-11">
-  <link rel="stylesheet" href="css/layout.css?v=20261230-11">
-  <link rel="stylesheet" href="css/print.css?v=20261230-11" media="print">
-  <link rel="stylesheet" href="case-study.css?v=20261230-11">
-  <link rel="stylesheet" href="kb-components.css?v=20261230-11">
+  <link rel="stylesheet" href="css/tokens.css?v=20261230-24">
+  <link rel="stylesheet" href="css/base.css?v=20261230-24">
+  <link rel="stylesheet" href="css/components.css?v=20261230-24">
+  <link rel="stylesheet" href="css/layout.css?v=20261230-24">
+  <link rel="stylesheet" href="css/print.css?v=20261230-24" media="print">
+  <link rel="stylesheet" href="case-study.css?v=20261230-24">
+  <link rel="stylesheet" href="kb-components.css?v=20261230-24">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- In the head so it is ready before the first paint, for the move between pages -->
+  <script src="site.js?v=20261230-24" defer blocking="render"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -49,14 +51,14 @@
       <a href="/resume">R&eacute;sum&eacute;</a>
     </nav>
     <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
-      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05z"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4L3.5 4.9zm13.5 13.5l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM19.1 3.5l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1zM5.6 17l1.4 1.4-2.1 2.1-1.4-1.4L5.6 17zM1 11h3v2H1v-2zm19 0h3v2h-3v-2z"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.2A8.7 8.7 0 0 1 9.8 3.8a8.7 8.7 0 1 0 10.4 10.4z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></svg>
     </button>
   </header>
 
   <header class="banner banner--work">
     <div class="container">
-      <p class="banner-path"><a href="/portfolio">Portfolio</a> &rsaquo; Knowledge Management System</p>
+      <p class="banner-path"><a class="link" href="/portfolio">Portfolio</a> <span class="icon icon--next icon--path"></span> Knowledge Management System</p>
       <h1>Knowledge Base Design System</h1>
       <p class="banner-lead">Lighthouse is the design language I built for a KnowledgeOwl knowledge base. It shows frontline agents where they are and what to do next, at a glance, in the middle of a call.</p>
       <p class="banner-note">Anonymized portfolio sample. Names, URLs, pricing, and policy details are fictionalized.</p>
@@ -88,18 +90,22 @@
         <div class="figures">
           <div>
             <p class="figure">25+</p>
+            <span class="mark mark--tally mark--more" aria-hidden="true" style="--of: 25; --apart: 6px; --line: 2px"></span>
             <p>Reusable components</p>
           </div>
           <div>
             <p class="figure">8</p>
+            <span class="mark mark--tally" aria-hidden="true" style="--of: 8"></span>
             <p>Accent colors, each readable on white and on its own tint</p>
           </div>
           <div>
             <p class="figure">Zero</p>
+            <span class="mark mark--scale" aria-hidden="true" style="--of: 1; --is: 0"></span>
             <p>Frameworks or build steps</p>
           </div>
           <div>
             <p class="figure">Live</p>
+            <span class="mark mark--live" aria-hidden="true"></span>
             <p>In production today</p>
           </div>
         </div>
@@ -114,9 +120,9 @@
         <p class="lead">Browse the complete rendered article, or explore individual components alongside the HTML that produces them.</p>
 
         <!-- Tab bar -->
-        <div class="cs-tab-bar" role="tablist" aria-label="Knowledge base showcase views">
-          <button class="cs-tab active" id="cs-tab-preview" data-cs-tab="preview" role="tab" aria-selected="true" aria-controls="cs-panel-preview" tabindex="0">Full article preview</button>
-          <button class="cs-tab" id="cs-tab-explorer" data-cs-tab="explorer" role="tab" aria-selected="false" aria-controls="cs-panel-explorer" tabindex="-1">Component explorer</button>
+        <div class="cs-tab-bar tabs" role="tablist" aria-label="Knowledge base showcase views">
+          <button class="cs-tab tab active" id="cs-tab-preview" data-cs-tab="preview" role="tab" aria-selected="true" aria-controls="cs-panel-preview" tabindex="0">Full article preview</button>
+          <button class="cs-tab tab" id="cs-tab-explorer" data-cs-tab="explorer" role="tab" aria-selected="false" aria-controls="cs-panel-explorer" tabindex="-1">Component explorer</button>
         </div>
 
         <!-- -- Panel 1: Browser mockup ----------------- -->
@@ -142,22 +148,22 @@
           <div class="comp-explorer">
 
             <nav class="comp-nav" aria-label="Component list">
-              <button class="comp-nav-item active" data-comp="picks" type="button" aria-pressed="true" aria-controls="comp-picks">
+              <button class="comp-nav-item choice active" data-comp="picks" type="button" aria-pressed="true" aria-controls="comp-picks">
                 Choice cards
               </button>
-              <button class="comp-nav-item" data-comp="callouts" type="button" aria-pressed="false" aria-controls="comp-callouts">
+              <button class="comp-nav-item choice" data-comp="callouts" type="button" aria-pressed="false" aria-controls="comp-callouts">
                 Callouts
               </button>
-              <button class="comp-nav-item" data-comp="steps" type="button" aria-pressed="false" aria-controls="comp-steps">
+              <button class="comp-nav-item choice" data-comp="steps" type="button" aria-pressed="false" aria-controls="comp-steps">
                 Guided steps
               </button>
-              <button class="comp-nav-item" data-comp="branches" type="button" aria-pressed="false" aria-controls="comp-branches">
+              <button class="comp-nav-item choice" data-comp="branches" type="button" aria-pressed="false" aria-controls="comp-branches">
                 If and then
               </button>
-              <button class="comp-nav-item" data-comp="table" type="button" aria-pressed="false" aria-controls="comp-table">
+              <button class="comp-nav-item choice" data-comp="table" type="button" aria-pressed="false" aria-controls="comp-table">
                 Data tables
               </button>
-              <button class="comp-nav-item" data-comp="handoff" type="button" aria-pressed="false" aria-controls="comp-handoff">
+              <button class="comp-nav-item choice" data-comp="handoff" type="button" aria-pressed="false" aria-controls="comp-handoff">
                 Hand-off
               </button>
             </nav>
@@ -513,11 +519,55 @@
       </div><!-- /container -->
     </section>
 
-    <section class="section">
+    <section class="built">
+      <div class="scene-band night">
+        <div class="container">
+          <h2 class="big">How it was built</h2>
+        </div>
+        <div class="mark scene scene--lighthouse" aria-hidden="true">
+          <svg viewBox="0 0 1312 520" focusable="false">
+            <defs>
+              <linearGradient id="beam-fade" gradientUnits="userSpaceOnUse" x1="1080" x2="180"><stop offset="0" stop-color="var(--amber)" stop-opacity=".62"/><stop offset="1" stop-color="var(--amber)" stop-opacity="0"/></linearGradient>
+              <clipPath id="beam-lights"><path class="beam" d="M1080 100L80 26V174Z"/></clipPath>
+            </defs>
+            <path class="stars" d="M-930 120h.01M-610 60h.01M-380 210h.01M-120 110h.01M720 64h.01M655 212h.01M905 150h.01M792 170h.01M968 250h.01M1212 60h.01M1290 150h.01M1420 90h.01M1560 190h.01M1700 70h.01M560 150h.01"/>
+            <path class="stars stars--wide" d="M842 38h.01M1010 30h.01"/>
+            <path class="soft" d="M-1500 332H1010"/>
+            <g class="sea" id="sea">
+              <path stroke-width="1.2" d="M-1375 343h13M-1358 343h22M-1332 343h7M-1321 343h8M-1310 343h14M-1292 343h18M-1270 343h6M-1260 343h21M-1236 343h15M-1217 343h17M-1168 343h15M-1149 343h14M-1131 343h6M-1121 343h14M-1103 343h11M-1088 343h17M-1068 343h11M-1053 343h4M-1045 343h12M-1029 343h11M-1014 343h7M-980 343h4M-972 343h8M-960 343h15M-941 343h14M-923 343h10M-909 343h10M-895 343h21M-871 343h13M-854 343h19M-831 343h22M-805 343h13M-788 343h8M-776 343h11M-717 343h18M-695 343h15M-677 343h5M-668 343h9M-656 343h9M-643 343h12M-627 343h20M-603 343h15M-584 343h7M-573 343h11M-559 343h19M-536 343h19M-459 343h19M-436 343h14M-418 343h18M-396 343h11M-381 343h6M-371 343h4M-363 343h10M-349 343h10M-335 343h4M-327 343h20M-244 343h20M-220 343h18M-198 343h14M-180 343h14M-162 343h12M-147 343h7M-136 343h6M-126 343h5M-117 343h17M-97 343h14M-79 343h22M-53 343h5M4 343h16M24 343h16M44 343h15M63 343h11M78 343h15M97 343h4M105 343h14M122 343h9M135 343h21M160 343h9M173 343h8M219 343h8M231 343h22M257 343h4M264 343h10M278 343h17M299 343h18M321 343h5M330 343h14M347 343h8M360 343h8M371 343h4M379 343h19M427 343h8M439 343h18M461 343h7M472 343h4M480 343h14M498 343h12M513 343h14M531 343h20M555 343h8M567 343h18M639 343h4M647 343h18M669 343h9M682 343h22M707 343h20M731 343h9M744 343h16M764 343h10M821 343h8M833 343h5M842 343h18M864 343h19M886 343h9M899 343h10M912 343h9M925 343h8M937 343h20"/>
+              <path stroke-width="1.4" d="M-1398 354h7M-1387 354h15M-1367 354h18M-1344 354h21M-1318 354h13M-1300 354h22M-1274 354h25M-1244 354h8M-1192 354h10M-1177 354h23M-1149 354h13M-1132 354h12M-1115 354h17M-1093 354h15M-1074 354h7M-1063 354h7M-972 354h19M-949 354h6M-938 354h19M-915 354h7M-903 354h19M-879 354h19M-855 354h11M-839 354h21M-814 354h12M-760 354h19M-736 354h5M-727 354h26M-696 354h6M-685 354h6M-674 354h11M-659 354h21M-633 354h10M-618 354h12M-535 354h14M-516 354h26M-486 354h16M-464 354h22M-438 354h8M-425 354h23M-398 354h21M-372 354h23M-344 354h18M-322 354h9M-308 354h14M-249 354h22M-223 354h22M-196 354h24M-167 354h11M-151 354h14M-132 354h19M-108 354h14M-89 354h25M-60 354h17M-38 354h23M22 354h22M48 354h10M63 354h23M91 354h25M120 354h11M136 354h23M164 354h15M184 354h26M215 354h27M246 354h21M343 354h10M357 354h17M379 354h23M407 354h19M431 354h24M459 354h27M490 354h12M507 354h11M523 354h21M549 354h20M644 354h8M657 354h28M689 354h25M719 354h27M750 354h5M760 354h25M790 354h13M807 354h25M837 354h8M926 354h15M945 354h13M963 354h21"/>
+              <path stroke-width="1.6" d="M-1415 368h10M-1399 368h13M-1380 368h24M-1351 368h14M-1331 368h22M-1304 368h18M-1280 368h7M-1267 368h35M-1226 368h16M-1204 368h6M-1128 368h24M-1097 368h17M-1074 368h9M-1060 368h22M-1032 368h15M-1011 368h25M-980 368h30M-944 368h19M-920 368h8M-906 368h35M-865 368h28M-751 368h12M-733 368h27M-700 368h28M-666 368h10M-651 368h32M-613 368h27M-580 368h12M-563 368h29M-498 368h34M-458 368h35M-418 368h9M-402 368h23M-374 368h14M-354 368h27M-321 368h13M-303 368h25M-272 368h16M-251 368h8M-237 368h17M-172 368h28M-138 368h7M-125 368h33M-86 368h15M-65 368h22M-38 368h14M-18 368h7M-5 368h32M32 368h29M67 368h33M105 368h31M142 368h21M225 368h27M257 368h7M270 368h14M291 368h18M315 368h14M335 368h18M359 368h30M395 368h11M412 368h18M436 368h33M475 368h28M509 368h10M602 368h25M632 368h25M663 368h23M691 368h33M731 368h33M769 368h18M792 368h10M808 368h29M842 368h34M882 368h28M916 368h20M942 368h9"/>
+              <path stroke-width="1.8" d="M-1374 386h36M-1331 386h27M-1296 386h9M-1280 386h35M-1238 386h19M-1212 386h38M-1167 386h18M-1142 386h33M-1102 386h26M-1068 386h29M-964 386h39M-919 386h15M-897 386h35M-854 386h21M-826 386h27M-792 386h41M-744 386h35M-702 386h34M-660 386h21M-632 386h34M-591 386h43M-541 386h27M-506 386h22M-477 386h32M-387 386h10M-369 386h19M-343 386h45M-291 386h16M-268 386h16M-244 386h31M-206 386h25M-174 386h17M-150 386h42M-41 386h45M10 386h8M26 386h26M58 386h34M99 386h20M126 386h21M154 386h11M172 386h45M224 386h38M269 386h18M294 386h11M313 386h31M457 386h28M492 386h14M513 386h11M531 386h42M580 386h11M598 386h31M636 386h25M668 386h11M725 386h21M752 386h9M769 386h12M788 386h27M822 386h29M858 386h23M888 386h11M906 386h36M949 386h12"/>
+              <path stroke-width="2" d="M-1418 408h36M-1373 408h23M-1341 408h21M-1312 408h31M-1273 408h44M-1220 408h27M-1184 408h26M-1149 408h40M-1100 408h37M-1054 408h10M-1036 408h26M-916 408h49M-858 408h37M-813 408h41M-764 408h18M-737 408h21M-708 408h20M-679 408h55M-615 408h17M-589 408h25M-425 408h41M-375 408h22M-344 408h49M-287 408h16M-262 408h37M-217 408h30M-179 408h23M-148 408h41M-98 408h55M-34 408h25M112 408h45M166 408h18M192 408h50M251 408h18M278 408h24M310 408h16M334 408h51M394 408h28M431 408h47M584 408h12M605 408h25M638 408h19M666 408h46M722 408h31M761 408h20M790 408h14M813 408h41M863 408h16M888 408h48"/>
+              <path stroke-width="2.2" d="M-1415 434h59M-1346 434h13M-1323 434h31M-1282 434h33M-1238 434h43M-1184 434h13M-1161 434h54M-1097 434h58M-1029 434h23M-995 434h40M-884 434h41M-832 434h22M-800 434h29M-760 434h56M-694 434h39M-645 434h23M-611 434h47M-554 434h12M-531 434h38M-483 434h57M-415 434h32M-269 434h42M-216 434h23M-183 434h45M-128 434h44M-74 434h51M-13 434h47M44 434h13M68 434h67M145 434h16M316 434h26M353 434h14M377 434h56M443 434h67M521 434h35M567 434h63M640 434h51M701 434h48M759 434h47M817 434h14M916 434h13"/>
+              <path stroke-width="2.4" d="M-1400 465h40M-1347 465h25M-1310 465h27M-1271 465h58M-1200 465h60M-1127 465h38M-1076 465h28M-1036 465h44M-980 465h81M-819 465h32M-774 465h48M-713 465h51M-650 465h46M-592 465h55M-524 465h39M-473 465h49M-412 465h69M-331 465h76M-242 465h27M-203 465h55M-135 465h68M157 465h53M223 465h82M316 465h49M378 465h24M414 465h24M451 465h58M521 465h30M563 465h68M841 465h63"/>
+              <path stroke-width="2.6" d="M-1410 501h78M-1318 501h78M-1225 501h55M-1156 501h50M-1091 501h64M-1013 501h67M-932 501h74M-843 501h40M-788 501h75M-699 501h61M-405 501h46M-345 501h80M-250 501h92M-143 501h27M-102 501h95M6 501h71M91 501h33M138 501h66M219 501h30M264 501h49M465 501h81M560 501h84M659 501h61M735 501h75M824 501h32"/>
+            </g>
+            <use class="sea sea--lit" href="#sea" clip-path="url(#beam-lights)"/>
+            <path class="beam" fill="url(#beam-fade)" stroke="none" d="M1080 100L80 26V174Z"/>
+            <!-- somebody out there, with the light on them -->
+            <g class="boat">
+              <path class="paper" d="M398 398H474L460 416H412Z"/>
+              <path class="paper" d="M434 398V338L466 388H434M428 388H412L428 352Z"/>
+            </g>
+            <!-- the headland, the keeper's house, the tower -->
+            <path class="paper" d="M862 524L884 500L906 494L916 470L938 462L946 440L964 432L972 402L996 388L1002 356L1024 340L1036 316L1058 308H1196L1232 316L1290 318L1340 332L1420 336L1520 352L1700 360L2900 372V560H862Z"/>
+            <path class="soft" d="M930 502L962 492L974 470M1000 440L1024 430L1034 406M1038 374L1062 364L1072 344"/>
+            <path class="paper" d="M1112 308V266L1100 270L1146 236L1192 270L1180 266V308ZM1160 246V228H1170V254"/>
+            <path class="amber" d="M1124 278H1138V292H1124Z"/>
+            <path d="M1154 308V278H1168V308"/>
+            <path class="paper" d="M1052 308L1062 130H1098L1108 308Z"/>
+            <path class="solid" d="M1059.500 175L1057 219H1103L1100.500 175ZM1054.600 263L1052 308H1108L1105.400 263Z"/>
+            <path class="paper" d="M1072 308V288A8 8 0 0 1 1088 288V308Z"/>
+            <path d="M1076 146H1084V158H1076ZM1076 232H1084V246H1076Z"/>
+            <path class="paper" d="M1050 130V122H1110V130ZM1066 122V86H1094V122Z"/>
+            <path d="M1054 122V110H1106V122M1067 122V110M1093 122V110M1073 86V122M1087 86V122"/>
+            <path class="paper" d="M1062 86C1064 72 1072 66 1080 66C1088 66 1096 72 1098 86ZM1080 66V56"/>
+            <circle class="amber lamp" cx="1080" cy="100" r="7"/>
+          </svg>
+        </div>
+      </div>
       <div class="container">
-
-        <h2 class="big">How it was built</h2>
-
         <div class="rows rows--spaced">
           <div class="row">
             <h3 class="name">Audit and pain points</h3>
@@ -563,6 +613,11 @@
 
   <footer class="site-footer">
     <div class="container">
+      <div class="mark scene scene--cans" aria-hidden="true">
+        <svg class="can" viewBox="0 0 76 60" focusable="false"><path d="M15 4L62 8C68 16 68 44 62 52L15 56M33 5.6C41 16 41 44 33 54.4M41 6.2C49 17 49 43 41 53.8"/><ellipse cx="15" cy="30" rx="10" ry="26"/><path d="M19 11C12 18 12 42 19 49"/></svg>
+        <span class="string"><svg viewBox="0 0 100 48" preserveAspectRatio="none" focusable="false"><path vector-effect="non-scaling-stroke" d="M0 1Q50 89 100 1"/></svg><span class="voice"></span></span>
+        <svg class="can can--far" viewBox="0 0 76 60" focusable="false"><path d="M15 4L62 8C68 16 68 44 62 52L15 56M33 5.6C41 16 41 44 33 54.4M41 6.2C49 17 49 43 41 53.8"/><ellipse cx="15" cy="30" rx="10" ry="26"/><path d="M19 11C12 18 12 42 19 49"/></svg>
+      </div>
       <h2>Let&rsquo;s connect.</h2>
       <div class="footer-contact">
         <a class="link" href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
@@ -572,8 +627,7 @@
       <p class="footer-copyright">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
     </div>
   </footer>
-  <script src="site.js?v=20261230-11"></script>
-  <script src="case-study.js?v=20261230-11"></script>
-  <script src="kb-components.js?v=20261230-11"></script>
+  <script src="case-study.js?v=20261230-24"></script>
+  <script src="kb-components.js?v=20261230-24"></script>
 </body>
 </html>

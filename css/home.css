@@ -6,8 +6,7 @@
    Depends on: tokens.css, base.css, components.css, layout.css
    ========================================================== */
 
-/* The portrait runs edge to edge, so the header does too */
-.home .site-header { max-width: none; }
+
 .home .site-logo { text-shadow: 0 1px 12px color-mix(in srgb, var(--night) 70%, transparent); }
 
 /* -- Opening screen ------------------------------------------ */
@@ -53,7 +52,7 @@
 .portrait-copy--build { left: 55%; width: 39%; }
 
 .portrait-word {
-  font-size: clamp(3rem, 6.6vw, 6rem);
+  font-size: var(--fs-page);
   line-height: .95;
   letter-spacing: -.045em;
   white-space: nowrap;
@@ -65,45 +64,25 @@
 
 .ask {
   position: relative;
-  background: var(--night);
   display: flex;
   flex-direction: column;
   padding: clamp(6rem, 19vh - .75rem, 11rem) var(--gutter) 2rem clamp(1.375rem, 2.4vw, 2.25rem);
 }
 
-.ask-path { min-height: 1.45em; color: var(--night-soft); font-size: 1.0625rem; }
+.ask-path { min-height: 1.45em; color: var(--night-soft); font-size: var(--fs-small); }
 
 .ask-body { flex: 1; }
 
 .ask-title {
   margin: .625rem 0 clamp(1rem, 3vh, 1.875rem);
-  font-size: clamp(2.125rem, 3.3vw, 3rem);
+  font-size: var(--fs-question);
   line-height: 1.1;
   letter-spacing: -.025em;
 }
 
 .ask-title:focus { outline: none; }
 
-.ask-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-  width: 100%;
-  min-height: 4.625rem;
-  padding: .75rem 0;
-  border-top: 1px solid var(--night-hairline);
-  font-size: clamp(1.375rem, 1.9vw, 1.6875rem);
-  line-height: 1.2;
-  letter-spacing: -.015em;
-  text-align: left;
-  transition: color var(--dur-fast) var(--ease-out),
-              padding var(--dur-mid) var(--ease-out);
-}
-
-.ask-row:last-child { border-bottom: 1px solid var(--night-hairline); }
-.ask-row:hover { padding-left: .875rem; color: var(--amber); }
-.ask-row svg { flex: none; width: .6875rem; }
+.ask-row { min-height: 4.625rem; font-size: var(--fs-lead); }
 
 .ask-img {
   width: 100%;
@@ -115,8 +94,8 @@
 .ask-img--dogs { object-position: 50% 40%; }
 .ask-img--gull { object-position: 50% 50%; }
 
-.ask-text { margin: 1.25rem 0 .375rem; font-size: 1.375rem; line-height: 1.4; }
-.ask .link--answer { color: var(--amber); font-size: 1.375rem; }
+.ask-text { margin: 1.25rem 0 .375rem; font-size: var(--fs-lead); line-height: 1.4; }
+.ask .link--answer { color: var(--amber); font-size: var(--fs-lead); }
 
 .ask-steps { display: flex; gap: 1.625rem; margin-top: .75rem; }
 .ask-steps[hidden] { display: none; }
@@ -127,6 +106,82 @@
 .home-lead,
 .home-after { padding-block: clamp(5.5rem, 9.7vw, 8.75rem); }
 .home-more { margin-top: 2rem; }
+
+/* -- The figures, drawn --------------------------------------- */
+/* Line drawings in the page, so they take the theme. --go runs from
+   0 to 1 when they are first seen (.mark, in components.css); --i is
+   a piece's place in the order they arrive. */
+
+.figures--drawn {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  row-gap: 3.5rem;
+  margin-top: clamp(4rem, 7vw, 6.5rem);
+}
+.figures--drawn .figure { margin-bottom: .625rem; }
+
+.mark--art { max-width: 20rem; height: auto; margin-block: 0 1.5rem; }
+.mark--art svg { display: block; width: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; }
+.mark--art [pathLength] { stroke-dasharray: 1 1.1; stroke-dashoffset: calc(1 - var(--go)); }
+
+.mark--art .art-amber { fill: var(--amber); stroke: none; opacity: calc(var(--go) * 8 - 2.5 - var(--i)); }
+.mark--art .art-on    { stroke: var(--night); opacity: calc(var(--go) * 8 - 2.5 - var(--i)); }
+.mark--art .art-soft  { stroke: var(--hairline-strong); }
+
+.mark--art .art-night { fill: var(--night); }
+.mark--art .art-tick  { stroke: var(--amber); stroke-width: 4; opacity: calc(var(--go) * 13 - 3.5 - var(--i)); }
+.mark--art .art-later { opacity: .55; }
+.mark--art .art-later .art-night { fill: none; }
+
+.mark--art .art-plus { stroke: var(--amber); stroke-width: 4; opacity: calc(var(--go) * 4 - 3); }
+
+/* The land is filled, so the line runs behind it */
+.mark--art .art-land { fill: var(--bg); stroke-width: 1.6; stroke-linejoin: round; }
+.mark--art .art-line { stroke: var(--amber); }
+.mark--art .art-ring { stroke-width: 2; }
+.mark--art .art-dot  { fill: var(--amber); stroke: none; opacity: calc(var(--go) * 5 - 2 - var(--i)); }
+
+@media (max-width: 1099px) {
+  .figures--drawn { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .figures--drawn { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* -- The career line ------------------------------------------ */
+/* Each stop branches a new line off the last, and they all run on
+   to the edge of the screen. home.js draws them, plays the dot
+   along once, and sends it to the stop being pointed at. On narrow
+   screens the line turns and runs down the side. */
+
+.career {
+  --apart: 1.75rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 var(--column-gap);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  padding-top: 7rem;
+}
+
+/* Without the script, one plain line */
+.career-line { position: absolute; inset: 5.25rem 0 auto; height: 2px; background: var(--amber); }
+.career.is-drawn .career-line { inset: 0 auto auto 0; height: 0; }
+
+.career-line svg { display: block; fill: none; stroke-width: 2; }
+.career-rest { stroke: var(--hairline-strong); }
+.career-done { stroke: var(--amber); }
+.career-dot { fill: var(--amber); }
+
+.career-stop > * { transition: opacity var(--dur-page) var(--ease-out); }
+.career-stop .name { margin-block: .25rem .75rem; }
+.career-stop > :last-child { max-width: 27rem; }
+.career-when { color: var(--ink-soft); font-size: var(--fs-lead); }
+
+@media (max-width: 999px) {
+  .career { --apart: .5rem; grid-template-columns: minmax(0, 1fr); row-gap: 3rem; padding: 0 0 1rem 3rem; }
+  .career-line { inset: 0 auto 0 .5rem; width: 2px; height: auto; }
+}
 
 .home-build { background: var(--tint); }
 .home-build > .container { padding-block: clamp(5.5rem, 9.4vw, 8.5rem); }
@@ -163,23 +218,14 @@
 .home-row .name + p { max-width: 27em; margin: .875rem 0 .5rem; }
 .home-row .stage { margin-right: calc(-1 * var(--bleed)); }
 
+.quiz .speech { margin-bottom: 1.5rem; }
 .quiz-options { margin-top: 1.625rem; }
 
-.quiz-option {
-  width: 100%;
-  min-height: 3.875rem;
-  padding: .625rem .875rem;
-  border-top: 1px solid var(--hairline-strong);
-  line-height: 1.25;
-  text-align: left;
-  transition: background var(--dur-fast) var(--ease-out);
-}
-
-.quiz-option:last-child { border-bottom: 1px solid var(--hairline-strong); }
-.quiz-option:hover { background: color-mix(in srgb, var(--raised) 50%, transparent); }
+.quiz-option:is(.is-right, .is-wrong) { padding-inline: .875rem; }
 .quiz-option.is-wrong { background: var(--raised); }
 .quiz-option.is-right { background: var(--amber); color: var(--night); }
-.quiz-option.is-right::after { content: " \2713"; content: " \2713" / ""; }
+.quiz-option .icon { visibility: hidden; }
+.quiz-option.is-right .icon { visibility: visible; }
 
 .quiz-feedback { min-height: 3em; margin-top: 1.125rem; }
 
@@ -196,7 +242,7 @@
 }
 
 .home-photos figcaption { margin-top: .875rem; }
-.home-photos figcaption .link { padding-block: .3rem; }
+.home-photos figcaption .link { --pad: .3rem; }
 .home-photos figure + figure { margin-top: 11.875rem; }
 
 /* The gull's sky runs to the edge of the screen; its caption stays put */
@@ -237,21 +283,18 @@
 
 @media (max-width: 640px) {
   .portrait-copy { bottom: 2.125rem; }
-  .portrait-copy p { font-size: 1rem; }
+  .portrait-copy p { font-size: var(--fs-small); }
 
   .kb-split { --at: 76%; aspect-ratio: 1; }
   .kb-before { padding: 5cqw; font-size: 4.1cqw; line-height: 1.5; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ask-row:hover { padding-left: 0; }
-}
 
 @media print {
   .portrait { height: 5in; }
   .home-hero { display: block; min-height: 0; }
   .ask { min-height: 0; padding-top: .3in; }
-  .ask-row svg { display: none; }
+  .ask-row .icon { display: none; }
   /* Print the resting split, even if a sweep has not run yet */
   .kb-split { --at: 60% !important; }
   .gull-split { --at: 0% !important; }

@@ -28,13 +28,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=20261230-11">
-  <link rel="stylesheet" href="css/base.css?v=20261230-11">
-  <link rel="stylesheet" href="css/components.css?v=20261230-11">
-  <link rel="stylesheet" href="css/layout.css?v=20261230-11">
-  <link rel="stylesheet" href="css/print.css?v=20261230-11" media="print">
-  <link rel="stylesheet" href="case-study.css?v=20261230-11">
+  <link rel="stylesheet" href="css/tokens.css?v=20261230-24">
+  <link rel="stylesheet" href="css/base.css?v=20261230-24">
+  <link rel="stylesheet" href="css/components.css?v=20261230-24">
+  <link rel="stylesheet" href="css/layout.css?v=20261230-24">
+  <link rel="stylesheet" href="css/print.css?v=20261230-24" media="print">
+  <link rel="stylesheet" href="case-study.css?v=20261230-24">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- In the head so it is ready before the first paint, for the move between pages -->
+  <script src="site.js?v=20261230-24" defer blocking="render"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -47,14 +49,14 @@
       <a href="/resume">R&eacute;sum&eacute;</a>
     </nav>
     <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
-      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05z"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4L3.5 4.9zm13.5 13.5l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM19.1 3.5l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1zM5.6 17l1.4 1.4-2.1 2.1-1.4-1.4L5.6 17zM1 11h3v2H1v-2zm19 0h3v2h-3v-2z"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.2A8.7 8.7 0 0 1 9.8 3.8a8.7 8.7 0 1 0 10.4 10.4z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></svg>
     </button>
   </header>
 
   <header class="banner banner--work">
     <div class="container">
-      <p class="banner-path"><a href="/portfolio">Portfolio</a> &rsaquo; Learning &amp; Development</p>
+      <p class="banner-path"><a class="link" href="/portfolio">Portfolio</a> <span class="icon icon--next icon--path"></span> Learning &amp; Development</p>
       <h1>Interactive E-Learning: Sales Fundamentals</h1>
       <p class="banner-lead">A self-paced micro-course on core sales techniques, designed, written, and coded from scratch inside a custom LMS-style player, complete with lessons, gamification, and a graded knowledge check.</p>
       <p class="banner-note">Self-built demonstration. This course was designed and coded as a portfolio sample to show interactive e-learning craft. The content is illustrative and not drawn from any client's proprietary material.</p>
@@ -86,18 +88,22 @@
         <div class="figures">
           <div>
             <p class="figure">5</p>
+            <span class="mark mark--tally" aria-hidden="true" style="--of: 5"></span>
             <p>Interactive lessons</p>
           </div>
           <div>
             <p class="figure">4</p>
+            <span class="mark mark--tally" aria-hidden="true" style="--of: 4"></span>
             <p>Knowledge-check questions</p>
           </div>
           <div>
             <p class="figure">Zero</p>
+            <span class="mark mark--scale" aria-hidden="true" style="--of: 1; --is: 0"></span>
             <p>Dependencies or frameworks</p>
           </div>
           <div>
             <p class="figure">Self-paced</p>
+            <span class="mark mark--scale" aria-hidden="true" style="--of: 1; --is: .4"></span>
             <p>With progress &amp; gamification</p>
           </div>
         </div>
@@ -136,6 +142,25 @@
 
         <h2 class="big">How it was built</h2>
         <p class="lead">A condensed version of the instructional-design process, from scoping the topic to building the assessment.</p>
+
+        <div class="mark scene scene--story" aria-hidden="true">
+          <svg style="--from: 0.00; --to: 0.46" viewBox="0 0 280 196" focusable="false">
+              <path class="paper" d="M1 1H279V179H1Z"/><rect class="soft" x="18" y="16" width="26" height="24" transform="rotate(-4 31 28)"/><rect class="soft" x="62" y="20" width="26" height="24" transform="rotate(3 75 32)"/><rect class="soft" x="106" y="12" width="26" height="24" transform="rotate(-2 119 24)"/><rect class="soft" x="150" y="18" width="26" height="24" transform="rotate(4 163 30)"/><rect class="soft" x="194" y="14" width="26" height="24" transform="rotate(-3 207 26)"/><rect class="soft" x="236" y="20" width="26" height="24" transform="rotate(5 249 32)"/><rect class="soft" x="14" y="62" width="26" height="24" transform="rotate(3 27 74)"/><rect class="soft" x="230" y="66" width="26" height="24" transform="rotate(-4 243 78)"/><rect class="soft" x="16" y="108" width="26" height="24" transform="rotate(-3 29 120)"/><rect class="soft" x="238" y="110" width="26" height="24" transform="rotate(3 251 122)"/><rect class="soft" x="22" y="146" width="26" height="24" transform="rotate(4 35 158)"/><rect class="soft" x="66" y="144" width="26" height="24" transform="rotate(-3 79 156)"/><rect class="soft" x="110" y="148" width="26" height="24" transform="rotate(2 123 160)"/><rect class="soft" x="154" y="144" width="26" height="24" transform="rotate(-4 167 156)"/><rect class="soft" x="198" y="148" width="26" height="24" transform="rotate(3 211 160)"/><rect class="soft" x="238" y="146" width="26" height="24" transform="rotate(-2 251 158)"/>
+              <g transform="rotate(-3 87 75)"><path d="M72 62h32v28h-32z"/><path d="M79 72h18M79 80h11"/></g><g transform="rotate(2 133 71)"><path d="M118 58h32v28h-32z"/><path d="M125 68h18M125 76h11"/></g><g transform="rotate(-2 179 77)"><path d="M164 64h32v28h-32z"/><path d="M171 74h18M171 82h11"/></g><g transform="rotate(3 109 111)"><path d="M94 98h32v28h-32z"/><path d="M101 108h18M101 116h11"/></g><g transform="rotate(-3 157 111)"><path d="M142 98h32v28h-32z"/><path d="M149 108h18M149 116h11"/></g>
+              <path class="lit" stroke-width="3" pathLength="1" d="M196 58C172 38 96 38 66 56C40 74 58 128 96 136C140 144 196 140 208 104C214 82 206 64 180 50"/>
+          </svg>
+          <svg style="--from: 0.18; --to: 0.64" viewBox="17.1 15.1 245.8 172.1" focusable="false">
+              <path class="paper" d="M18 16H132V82H18ZM148 16H262V82H148ZM18 98H132V164H18ZM148 98H262V164H148Z"/><path d="M34 32H80V54H52L44 62V54H34ZM92 40H116V58H110V65L103 58H92Z"/><circle cx="200" cy="44" r="15"/><path d="M211 55L226 70M193 44H207M200 37V51"/><path d="M40 112H110V142H66L56 152V142H40Z"/><path stroke-dasharray="6 5" d="M50 122H100M50 132H84"/><path class="soft" d="M164 150H214"/><path stroke-width="3" pathLength="1" d="M166 146C172 128 180 120 180 132C180 146 172 150 176 144C184 134 190 134 190 142C194 146 198 138 204 140C208 142 212 144 218 140"/>
+              <g class="pencil"><path class="amber" d="M218 140L224 122L262 84L274 96L236 134Z"/><path class="on" d="M224 122L236 134M256 90L268 102"/></g>
+          </svg>
+          <svg style="--from: 0.36; --to: 0.82" viewBox="0 0 280 196" focusable="false">
+              <path class="paper" d="M1 1H279V179H1Z"/><path d="M1 27H279M72 27V179"/><path d="M13 14H21M29 14H37M45 14H53"/><path class="soft" d="M14 46H58M14 66H50M14 86H56M14 106H46M14 126H54"/><path stroke-width="4" d="M138 66L110 94L138 122M200 66L228 94L200 122M180 58L158 130"/><path class="soft" d="M92 150H172"/><path class="amber caret" d="M180 141H190V159H180Z"/>
+          </svg>
+          <svg style="--from: 0.54; --to: 1.00" viewBox="0 0 280 196" focusable="false">
+              <path class="paper" d="M1 1H279V179H1Z"/><path d="M1 27H279M72 27V179"/><path d="M13 14H21M29 14H37M45 14H53"/><path class="lit" stroke-width="2.6" d="M12 45L17 50L25 39M12 65L17 70L25 59M12 85L17 90L25 79M12 105L17 110L25 99M12 125L17 130L25 119"/><path d="M34 45H60M34 65H54M34 85H60M34 105H50M34 125H58"/><path d="M90 46H188"/><path class="soft" d="M90 60H212V80H90ZM90 114H212V134H90ZM90 141H212V161H90Z"/><path class="amber" d="M89 86H213V109H89Z"/><path class="on" d="M98 98H172M190 98L195 103L204 92"/><path class="soft" d="M98 70H156M98 124H164M98 151H146"/><circle class="soft" stroke-width="5" cx="245" cy="55" r="15"/><path class="lit" stroke-width="5" pathLength="1" d="M245 40A15 15 0 1 1 230.7 50.4"/>
+              <g class="badge"><path class="paper" d="M234 150L226 194L245 183L264 194L256 150Z"/><circle class="paper" cx="245" cy="136" r="24"/><path class="amber" d="M245 121L249.4 130.900L260.2 132L252.1 139.300L254.4 149.900L245 144.400L235.6 149.900L237.9 139.300L229.8 132L240.6 130.900Z"/></g>
+          </svg>
+        </div>
 
         <div class="rows rows--spaced">
           <div class="row">
@@ -178,6 +203,11 @@
 
   <footer class="site-footer">
     <div class="container">
+      <div class="mark scene scene--cans" aria-hidden="true">
+        <svg class="can" viewBox="0 0 76 60" focusable="false"><path d="M15 4L62 8C68 16 68 44 62 52L15 56M33 5.6C41 16 41 44 33 54.4M41 6.2C49 17 49 43 41 53.8"/><ellipse cx="15" cy="30" rx="10" ry="26"/><path d="M19 11C12 18 12 42 19 49"/></svg>
+        <span class="string"><svg viewBox="0 0 100 48" preserveAspectRatio="none" focusable="false"><path vector-effect="non-scaling-stroke" d="M0 1Q50 89 100 1"/></svg><span class="voice"></span></span>
+        <svg class="can can--far" viewBox="0 0 76 60" focusable="false"><path d="M15 4L62 8C68 16 68 44 62 52L15 56M33 5.6C41 16 41 44 33 54.4M41 6.2C49 17 49 43 41 53.8"/><ellipse cx="15" cy="30" rx="10" ry="26"/><path d="M19 11C12 18 12 42 19 49"/></svg>
+      </div>
       <h2>Let&rsquo;s connect.</h2>
       <div class="footer-contact">
         <a class="link" href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
@@ -187,7 +217,6 @@
       <p class="footer-copyright">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
     </div>
   </footer>
-  <script src="site.js?v=20261230-11"></script>
-  <script src="case-study.js?v=20261230-11"></script>
+  <script src="case-study.js?v=20261230-24"></script>
 </body>
 </html>

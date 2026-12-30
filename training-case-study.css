@@ -1,16 +1,18 @@
 /* ==========================================================
    Jesse Becker - Personal Site  |  training-case-study.css
-   The career timeline. An amber line draws down beside the six
-   phases as the page scrolls; training-case-study.js sets --at.
-   Without it the line simply rests fully drawn.
+   The career timeline. Every phase adds a line, and none of the
+   earlier ones end. training-case-study.js draws the lines and
+   moves the amber dot down them as the page scrolls; without it
+   a single line rests fully drawn.
 
    Depends on: css/tokens.css, css/base.css, css/components.css,
                case-study.css
    ========================================================== */
 
 .timeline {
-  --at: 100%;
-  --line-x: 11rem;
+  --line-x: 11rem;   /* where the first line runs */
+  --apart: 12px;     /* and how far apart the rest are */
+  --text-x: 17.5rem;
   position: relative;
   margin-top: clamp(3rem, 5.8vw, 5.25rem);
 }
@@ -19,45 +21,75 @@
   position: absolute;
   inset: .75rem auto 0 var(--line-x);
   width: 2px;
-  background: var(--hairline);
-}
-
-.timeline-line::before {
-  content: "";
-  display: block;
-  width: 100%;
-  height: var(--at);
   background: var(--amber);
-  transition: height .3s var(--ease-out);
 }
 
-.timeline-dot {
+.timeline-dot { display: none; }
+
+/* -- Drawn by the script ------------------------------------- */
+
+.timeline.is-drawn .timeline-line { top: 0; width: 0; background: none; }
+
+.timeline-lines {
   position: absolute;
-  top: var(--at);
-  left: 50%;
+  inset: 0 auto auto 0;
+  width: 1px;          /* the lines spill out of it, the page doesn't */
+  height: 1px;
+  overflow: visible;
+  fill: none;
+  stroke-width: 2;
+}
+
+.timeline-track { stroke: var(--hairline); }
+.timeline-done  { stroke: var(--amber); }
+
+.timeline.is-drawn .timeline-dot {
+  display: block;
+  position: absolute;
+  top: -.625rem;
+  left: -.625rem;
   width: 1.25rem;
   height: 1.25rem;
-  margin: -.625rem;
   border-radius: 50%;
   background: var(--amber);
-  transition: top .3s var(--ease-out);
 }
+
+/* -- Phases -------------------------------------------------- */
 
 .phase {
   display: grid;
   grid-template-columns: calc(var(--line-x) - 1.5rem) minmax(0, 1fr);
-  gap: .75rem 5rem;
+  column-gap: calc(var(--text-x) - var(--line-x) + 1.5rem);
+  row-gap: .5rem;
 }
 
 .phase + .phase { margin-top: clamp(4rem, 7vw, 6.5rem); }
+
+/* The date stays beside its phase for as long as you are reading it */
+.phase-when {
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  line-height: 1.25;
+  transition: color var(--dur-mid) var(--ease-out);
+}
+
+.timeline.is-drawn .phase:not(.is-reached) .phase-when { color: var(--ink-soft); }
 
 .phase-what { max-width: 46rem; }
 .phase-what > * + * { margin-top: 1.25rem; }
 .phase-what .soft + .name { margin-top: .375rem; }
 .phase-tools { font-size: var(--fs-small); }
 
-
 @media (max-width: 760px) {
-  .timeline { --line-x: 0rem; }
-  .phase { grid-template-columns: minmax(0, 1fr); padding-left: 2.25rem; }
+  .timeline { --line-x: .375rem; --apart: 5px; }
+  .phase { grid-template-columns: minmax(0, 1fr); padding-left: 3.25rem; }
+  .phase-when { position: static; }
+}
+
+@media print {
+  .timeline-line { display: none; }
+  .phase { padding-left: 0; column-gap: .3in; }
 }

@@ -9,6 +9,7 @@
 
 html {
   scroll-behavior: smooth;
+  interpolate-size: allow-keywords;   /* lets a row ease open to its full height */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -45,14 +46,15 @@ h1, h2, h3, h4 { font-weight: 400; text-wrap: balance; }
 
 .name {
   font-size: var(--fs-name);
-  line-height: 1.1;
-  letter-spacing: -.025em;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.022em;
 }
 
 /* A sentence given room: results, tool lists */
 .large {
   max-width: 27em;
-  font-size: var(--fs-large);
+  font-size: var(--fs-name);
   line-height: 1.28;
   letter-spacing: -.02em;
 }
@@ -71,15 +73,31 @@ h1, h2, h3, h4 { font-weight: 400; text-wrap: balance; }
   font-size: var(--fs-small);
 }
 
+/* The thin line is always there; a thicker one draws over it */
 .link {
+  --pad: .55rem;
   display: inline-block;
-  padding-block: .55rem;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .24em;
+  padding-block: var(--pad);
+  background:
+    linear-gradient(currentColor 0 0) 0 calc(100% - var(--pad) + 1px) / 0 2px no-repeat,
+    linear-gradient(currentColor 0 0) 0 calc(100% - var(--pad)) / 100% 1px no-repeat;
+  text-align: left;
+  transition: background-size var(--dur-mid) var(--ease-out);
 }
 
-.link:hover { text-decoration-thickness: 2px; }
+.link:hover { background-size: 100% 2px, 100% 1px; }
+
+/* -- Night ---------------------------------------------------- */
+/* Anything inside reads as it does in the dark, in both themes */
+
+.night {
+  --ink:             var(--on-night);
+  --ink-soft:        var(--night-soft);
+  --hairline:        var(--night-hairline);
+  --hairline-strong: var(--night-hairline);
+  background: var(--night);
+  color: var(--on-night);
+}
 
 /* -- Layout primitives -------------------------------------- */
 
@@ -123,6 +141,30 @@ main,
 .print-only { display: none; }
 
 /* ==========================================================
+   Between pages
+   A project's picture carries over into its case study, and back
+   again. site.js names the picture that was picked; the opening of
+   a case study is always named. Browsers without this just load
+   the page.
+   ========================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+.site-header { view-transition-name: header; }
+.banner--work .stage { view-transition-name: work; }
+
+::view-transition-group(work) {
+  overflow: clip;
+  animation-duration: var(--dur-page);
+  animation-timing-function: var(--ease-slow);
+}
+
+::view-transition-old(work),
+::view-transition-new(work) { height: 100%; object-fit: cover; object-position: 0 0; }
+
+/* ==========================================================
    Accessibility
    ========================================================== */
 
@@ -143,6 +185,11 @@ main,
 :is(a, button, [tabindex]):focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 4px;
+}
+
+/* High-contrast modes drop drawn backgrounds */
+@media (forced-colors: active) {
+  .link { text-decoration: underline; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -29,13 +29,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/tokens.css?v=20261230-11">
-  <link rel="stylesheet" href="css/base.css?v=20261230-11">
-  <link rel="stylesheet" href="css/components.css?v=20261230-11">
-  <link rel="stylesheet" href="css/layout.css?v=20261230-11">
-  <link rel="stylesheet" href="css/home.css?v=20261230-11">
-  <link rel="stylesheet" href="css/print.css?v=20261230-11" media="print">
-  <link rel="stylesheet" href="css/print.css?v=20261230-11" media="print">
+  <link rel="stylesheet" href="css/tokens.css?v=20261230-24">
+  <link rel="stylesheet" href="css/base.css?v=20261230-24">
+  <link rel="stylesheet" href="css/components.css?v=20261230-24">
+  <link rel="stylesheet" href="css/layout.css?v=20261230-24">
+  <link rel="stylesheet" href="css/home.css?v=20261230-24">
+  <link rel="stylesheet" href="css/print.css?v=20261230-24" media="print">
+  <link rel="stylesheet" href="css/print.css?v=20261230-24" media="print">
   <link rel="preload" as="image" href="images/headshot.jpg" fetchpriority="high">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script type="application/ld+json">
@@ -82,6 +82,8 @@
     ]
   }
   </script>
+  <!-- In the head so it is ready before the first paint, for the move between pages -->
+  <script src="site.js?v=20261230-24" defer blocking="render"></script>
 </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -94,8 +96,8 @@
       <a href="/resume">R&eacute;sum&eacute;</a>
     </nav>
     <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
-      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05z"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4L3.5 4.9zm13.5 13.5l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM19.1 3.5l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1zM5.6 17l1.4 1.4-2.1 2.1-1.4-1.4L5.6 17zM1 11h3v2H1v-2zm19 0h3v2h-3v-2z"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.2A8.7 8.7 0 0 1 9.8 3.8a8.7 8.7 0 1 0 10.4 10.4z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></svg>
     </button>
   </header>
 
@@ -106,7 +108,7 @@
         <div class="split-layer split-layer--top"><img class="split-img" src="images/headshot.jpg" alt="" width="1200" height="1800"></div>
         <div class="portrait-shade"></div>
         <input class="split-range" type="range" min="10" max="90" step="2" value="50" aria-label="Slide between leading and building">
-        <div class="split-bar" aria-hidden="true"><span class="split-knob"><svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 1L1 7l6 6M17 1l6 6-6 6"/></svg></span></div>
+        <div class="split-bar" aria-hidden="true"><span class="split-knob"><svg viewBox="0 0 24 14" focusable="false"><path d="M7 1L1 7l6 6M17 1l6 6-6 6"/></svg></span></div>
         <div class="portrait-copy portrait-copy--lead">
           <h1 class="portrait-word"><span class="visually-hidden">Jesse Becker, Global L&amp;D Manager: </span>I lead.</h1>
           <p>A team of trainers, across the US, Ireland and the Philippines.</p>
@@ -118,57 +120,67 @@
       </div>
 
       <!-- home.js turns these links into the branching question -->
-      <div class="ask">
+      <div class="ask night">
         <p class="ask-path"></p>
         <div class="ask-body">
           <h2 class="ask-title">What brings you here?</h2>
           <div>
-            <a class="ask-row" href="/resume"><span>I have two minutes</span><svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M1.5 1.5L9 9l-7.5 7.5"/></svg></a>
-            <a class="ask-row" href="/case-study-training"><span>I run a training team</span><svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M1.5 1.5L9 9l-7.5 7.5"/></svg></a>
-            <a class="ask-row" href="/portfolio"><span>I want to try something you made</span><svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M1.5 1.5L9 9l-7.5 7.5"/></svg></a>
-            <a class="ask-row" href="/personal"><span>I&rsquo;m just curious</span><svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M1.5 1.5L9 9l-7.5 7.5"/></svg></a>
+            <a class="ask-row choice" href="/resume"><span>I have two minutes</span><span class="icon icon--next"></span></a>
+            <a class="ask-row choice" href="/case-study-training"><span>I run a training team</span><span class="icon icon--next"></span></a>
+            <a class="ask-row choice" href="/portfolio"><span>I want to try something you made</span><span class="icon icon--next"></span></a>
+            <a class="ask-row choice" href="/personal"><span>I&rsquo;m just curious</span><span class="icon icon--next"></span></a>
           </div>
         </div>
         <div class="ask-steps" hidden>
-          <button type="button" class="link" data-back>Back</button>
-          <button type="button" class="link" data-restart>Start over</button>
+          <button type="button" class="link" data-back><span class="icon icon--back"></span> Back</button>
+          <button type="button" class="link" data-restart><span class="icon icon--restart"></span> Start over</button>
         </div>
       </div>
     </section>
 
     <section class="home-lead container" aria-labelledby="lead">
       <h2 id="lead" class="big">I started on the phones. Now I run the training function.</h2>
-      <div class="rows rows--spaced rows--three">
-        <div class="row">
-          <p class="row-label">2020</p>
+      <div class="career">
+        <div class="career-line" aria-hidden="true"></div>
+        <div class="career-stop">
+          <p class="career-when">2020</p>
           <h3 class="name">Trainer</h3>
           <p>I spent my first month in the same class as every new agent, taking live calls to learn the job from their seat.</p>
         </div>
-        <div class="row">
-          <p class="row-label">2022</p>
+        <div class="career-stop">
+          <p class="career-when">2022</p>
           <h3 class="name">Philippines launch</h3>
           <p>Six weeks on site opening a call center with a new partner: training their trainer and helping a new company learn how we work.</p>
         </div>
-        <div class="row">
-          <p class="row-label">2025</p>
+        <div class="career-stop">
+          <p class="career-when">2025</p>
           <h3 class="name">Global L&amp;D Manager</h3>
           <p>I lead a team of trainers and own the strategy, the learning systems and the knowledge base behind them.</p>
         </div>
       </div>
-      <div class="figures">
+      <div class="figures figures--drawn">
         <div>
+          <span class="mark mark--art" aria-hidden="true"><svg viewBox="0 0 300 130" focusable="false"><g transform="translate(0 0)" style="--i: 0"><path class="art-amber" d="M1 1H87V43H27L15 55V43H1Z"/><path class="art-on" d="M13 16H70M13 28H52"/><path pathLength="1" d="M1 1H87V43H27L15 55V43H1Z"/></g><g transform="translate(106 0)" style="--i: 1"><path class="art-amber" d="M1 1H87V43H27L15 55V43H1Z"/><path class="art-on" d="M13 16H70M13 28H52"/><path pathLength="1" d="M1 1H87V43H27L15 55V43H1Z"/></g><g transform="translate(212 0)" style="--i: 2"><path class="art-amber" d="M1 1H87V43H27L15 55V43H1Z"/><path class="art-on" d="M13 16H70M13 28H52"/><path pathLength="1" d="M1 1H87V43H27L15 55V43H1Z"/></g><g transform="translate(53 72)" style="--i: 3"><path class="art-amber" d="M1 1H87V43H27L15 55V43H1Z"/><path class="art-on" d="M13 16H70M13 28H52"/><path pathLength="1" d="M1 1H87V43H27L15 55V43H1Z"/></g><g transform="translate(159 72)" style="--i: 4"><path class="art-amber" d="M1 1H44V43H27L15 55V43H1Z"/><path class="art-on" d="M13 16H40M13 28H40"/><path class="art-soft" d="M48 16H70"/><path pathLength="1" d="M1 1H87V43H27L15 55V43H1Z"/></g></svg></span>
           <p class="figure">4.5+/5</p>
           <p>Learner rating across the programs</p>
         </div>
         <div>
+          <span class="mark mark--art" aria-hidden="true"><svg viewBox="0 0 300 130" focusable="false"><g transform="translate(0 0)" style="--i: 0"><circle class="art-night" pathLength="1" cx="25" cy="12" r="10.5"/><path class="art-night" pathLength="1" d="M3 58V40L13 28H37L47 40V58Z"/><path class="art-tick" d="M16 43L23 50L35 36"/></g><g transform="translate(62 0)" style="--i: 1"><circle class="art-night" pathLength="1" cx="25" cy="12" r="10.5"/><path class="art-night" pathLength="1" d="M3 58V40L13 28H37L47 40V58Z"/><path class="art-tick" d="M16 43L23 50L35 36"/></g><g transform="translate(124 0)" style="--i: 2"><circle class="art-night" pathLength="1" cx="25" cy="12" r="10.5"/><path class="art-night" pathLength="1" d="M3 58V40L13 28H37L47 40V58Z"/><path class="art-tick" d="M16 43L23 50L35 36"/></g><g transform="translate(186 0)" style="--i: 3"><circle class="art-night" pathLength="1" cx="25" cy="12" r="10.5"/><path class="art-night" pathLength="1" d="M3 58V40L13 28H37L47 40V58Z"/><path class="art-tick" d="M16 43L23 50L35 36"/></g><g transform="translate(248 0)" style="--i: 4"><circle class="art-night" pathLength="1" cx="25" cy="12" r="10.5"/><path class="art-night" pathLength="1" d="M3 58V40L13 28H37L47 40V58Z"/><path class="art-tick" d="M16 43L23 50L35 36"/></g><g transform="translate(0 68)" style="--i: 5"><circle class="art-night" pathLength="1" cx="25" cy="12" r="10.5"/><path class="art-night" pathLength="1" d="M3 58V40L13 28H37L47 40V58Z"/><path class="art-tick" d="M16 43L23 50L35 36"/></g><g transform="translate(62 68)" style="--i: 6"><circle class="art-night" pathLength="1" cx="25" cy="12" r="10.5"/><path class="art-night" pathLength="1" d="M3 58V40L13 28H37L47 40V58Z"/><path class="art-tick" d="M16 43L23 50L35 36"/></g><g transform="translate(124 68)" style="--i: 7"><circle class="art-night" pathLength="1" cx="25" cy="12" r="10.5"/><path class="art-night" pathLength="1" d="M3 58V40L13 28H37L47 40V58Z"/><path class="art-tick" d="M16 43L23 50L35 36"/></g><g transform="translate(186 68)" style="--i: 8"><circle class="art-night" pathLength="1" cx="25" cy="12" r="10.5"/><path class="art-night" pathLength="1" d="M3 58V40L13 28H37L47 40V58Z"/><path class="art-tick" d="M16 43L23 50L35 36"/></g><g transform="translate(248 68)" style="--i: 9" class="art-later"><circle class="art-night" pathLength="1" cx="25" cy="12" r="10.5"/><path class="art-night" pathLength="1" d="M3 58V40L13 28H37L47 40V58Z"/></g></svg></span>
           <p class="figure">90%+</p>
           <p>New hires who certify first time</p>
         </div>
         <div>
+          <span class="mark mark--art" aria-hidden="true"><svg viewBox="0 0 300 130" focusable="false"><path pathLength="1" style="--i: 0" transform="translate(1 6) scale(1.12)" d="M2 8H38V32H2ZM2 8L20 23L38 8"/><path pathLength="1" style="--i: 1" transform="translate(63 6) scale(1.12)" d="M7 2H33V38H7ZM12 9H28M12 15H28M12 21H20V32H12ZM24 21H28M24 26.500H28M24 32H28"/><path pathLength="1" style="--i: 2" transform="translate(125 6) scale(1.12)" d="M20 9L14 5H2V32H14L20 36L26 32H38V5H26ZM20 9V36"/><path pathLength="1" style="--i: 3" transform="translate(187 6) scale(1.12)" d="M14 2H26V22H14ZM7 15V28H33V15M20 28V38M12 38H28"/><path pathLength="1" style="--i: 4" transform="translate(1 78) scale(1.12)" d="M2 6H38V34H2ZM16 13L27 20L16 27Z"/><path pathLength="1" style="--i: 5" transform="translate(63 78) scale(1.12)" d="M2 9H38V16L34 20L38 24V31H2V24L6 20L2 16ZM26 12V16M26 18V22M26 24V28"/><path pathLength="1" style="--i: 6" transform="translate(125 78) scale(1.12)" d="M2 7H38V33H2ZM2 14H38M8 26H18"/><path pathLength="1" style="--i: 7" transform="translate(187 78) scale(1.12)" d="M2 5H38V35H2ZM2 13H38M7 9H9M12 9H14M9 20H31M9 27H22"/><path class="art-plus" d="M268 64H296M282 50V78"/></svg></span>
           <p class="figure">8+</p>
           <p>Client programs supported</p>
         </div>
         <div>
+          <span class="mark mark--art" aria-hidden="true"><svg viewBox="0 0 300 130" focusable="false"><path class="art-line" pathLength="1" d="M125 42H113L98 27H48M175 42H187L202 27H252M112 104H48M188 104H252"/><g class="art-land"><path pathLength="1" d="M110 128V101L130 80H170L190 101V128Z"/><circle pathLength="1" cx="150" cy="44" r="20"/><path pathLength="1" d="M125 38C125 8 175 8 175 38M175 52C175 64 168 70 157 70"/></g><path class="art-amber" style="--i: 0" d="M120 36H130V53H120ZM170 36H180V53H170ZM150 66H159V74H150Z"/><g class="art-land"><path pathLength="1" transform="translate(0 3) scale(1.15)" d="M11 3L17 12L13 17C15 22 18 25 23 27L28 23L37 29L34 36C33 37.5 31 38 29 37.5C15 34 6 25 2.5 11C2 9 2.5 7 4 6Z"/><path pathLength="1" transform="translate(254 3) scale(1.15)" d="M2 4H38V29H20L11 38V29H2Z"/><path pathLength="1" transform="translate(0 81) scale(1.15)" d="M2 6H38V34H2ZM2 6L20 21L38 6"/><path pathLength="1" transform="translate(254 81) scale(1.15)" d="M2 2H38V38H2ZM8 32H24"/></g><path class="art-tick art-ring" style="--i: 1" transform="translate(0 3) scale(1.15)" d="M23 10C27 11 29 13 30 17M24 3C31 4 36 9 37 16"/><path class="art-amber" style="--i: 2" transform="translate(254 3) scale(1.15)" d="M9 14H14V19H9ZM17.5 14H22.500V19H17.5ZM26 14H31V19H26Z"/><circle class="art-amber" style="--i: 3" cx="43" cy="90" r="6"/><path class="art-amber" style="--i: 4" transform="translate(254 81) scale(1.15)" d="M20 26L11.5 17.5C8.5 14 11 9 15 9C17.500 9 19 10.500 20 12.5C21 10.500 22.500 9 25 9C29 9 31.500 14 28.500 17.5Z"/></svg></span>
+          <p class="figure">4</p>
+          <p>Contact types: voice, chat, email and social media</p>
+        </div>
+        <div>
+          <span class="mark mark--art" aria-hidden="true"><svg viewBox="0 0 300 130" focusable="false"><path class="art-line" pathLength="1" d="M76 62H212L247 27H258"/><g class="art-land"><path pathLength="1" d="M8.7 18.2L12.3 20.1L12.3 23.5L13.9 20.5L13.8 17.5L27.3 21.0L43.9 24.1L60.7 25.9L79.5 26.6L79.6 25.1L81.0 27.6L84.8 27.9L88.6 29.5L93.2 29.6L87.6 34.6L90.5 33.8L95.0 33.5L97.3 31.3L98.6 34.6L105.0 33.1L106.6 33.8L107.8 35.5L105.3 35.8L101.6 36.5L99.9 38.2L98.2 41.6L100.3 39.2L99.2 44.8L99.4 49.2L100.4 52.2L102.3 51.7L103.5 48.1L102.3 44.1L103.0 40.4L104.4 39.2L106.0 36.6L109.7 38.2L110.4 41.4L109.1 43.7L111.4 42.1L113.2 45.8L112.0 49.3L111.2 50.8L113.9 51.6L117.2 49.8L122.4 45.4L122.4 43.5L127.2 42.2L129.0 40.7L128.4 39.0L131.0 35.3L139.7 33.0L140.9 31.5L141.7 28.7L141.7 26.0L143.0 23.0L145.1 22.6L146.6 23.2L148.1 27.9L151.0 30.5L147.0 33.2L144.3 37.0L143.5 40.2L144.4 42.3L145.3 43.6L145.8 42.4L146.8 43.5L143.5 45.2L137.9 48.5L142.1 47.2L137.5 50.3L137.7 53.4L136.1 56.6L134.0 55.0L136.0 58.7L134.6 63.7L133.0 59.7L132.2 56.9L132.7 60.9L134.4 64.7L137.4 70.2L134.6 73.0L131.4 76.5L128.0 79.7L123.6 84.9L122.9 89.8L123.7 93.0L126.8 97.7L129.4 103.1L129.2 109.0L126.9 109.5L124.1 106.5L120.4 101.6L119.8 97.3L115.4 93.3L111.2 95.1L107.5 92.9L102.3 93.7L97.6 94.5L99.5 98.3L93.8 98.7L90.8 97.0L84.5 96.9L80.7 98.8L73.7 104.2L73.8 110.5L67.4 108.7L66.2 104.7L62.9 99.5L60.6 96.2L57.4 95.9L55.0 98.7L50.8 96.1L49.8 92.4L45.3 87.7L40.2 87.1L40.0 88.6L31.2 87.3L20.7 81.1L13.9 79.5L13.7 77.4L11.0 74.3L9.1 72.3L5.4 69.9L5.8 67.7L3.7 61.6L2.9 59.1L3.2 56.9L2.1 55.8L1.3 50.6L1.0 46.3L2.3 44.4L3.1 40.8L3.1 37.6L6.4 31.5L8.2 26.4L8.6 23.8Z"/><path pathLength="1" d="M201.4 27.0L206.1 30.3L201.6 34.0L200.0 38.5L196.7 39.8L193.4 43.9L196.1 48.6L202.2 50.1L205.5 45.0L209.4 51.4L213.2 50.8L215.4 52.3L212.7 55.0L215.4 64.2L216.5 71.5L214.3 79.8L212.6 85.8L206.3 86.7L198.9 89.3L192.3 92.6L187.9 96.3L179.0 98.6L174.4 99.0L176.8 95.3L170.8 96.3L175.2 91.7L168.6 91.3L172.4 87.1L167.5 86.7L174.1 83.8L176.3 78.8L173.5 78.5L178.5 71.9L183.5 67.9L182.9 66.0L176.8 66.0L170.8 62.9L175.2 56.9L170.8 52.8L171.9 47.2L180.1 46.8L182.4 48.6L188.4 47.2L191.7 43.1L192.3 40.9L185.9 40.2L189.0 36.7L189.0 34.0L191.2 31.2L196.7 30.3L198.9 29.0Z"/><path pathLength="1" d="M252.4 14.2L256.3 13.4L264.1 15.0L264.4 22.1L267.2 25.3L264.8 30.9L260.2 34.8L258.6 39.6L260.9 47.5L264.8 49.1L270.3 49.1L278.0 51.9L275.7 54.7L279.6 57.9L279.2 61.0L277.3 59.0L273.4 57.5L267.9 53.9L261.7 50.7L257.1 52.7L252.8 51.1L252.4 47.5L255.1 45.9L254.7 44.0L252.0 46.3L248.5 42.8L246.6 31.7L250.1 33.6L250.5 28.5L251.2 22.1Z"/><path pathLength="1" d="M250.1 54.7L255.5 53.9L259.4 57.1L257.5 64.2L254.0 60.2Z"/><path pathLength="1" d="M226.0 94.4L233.8 89.6L239.2 82.5L243.9 76.1L243.1 71.4L240.8 77.7L233.0 85.6L226.0 92.0Z"/><path pathLength="1" d="M262.5 66.6L267.9 69.4L272.2 69.4L268.7 75.7L262.9 78.1Z"/><path pathLength="1" d="M270.7 74.5L274.9 74.5L272.6 81.7L273.4 87.2L270.7 89.2L266.4 84.1L269.9 80.1Z"/><path pathLength="1" d="M279.2 71.7L278.4 78.5L274.1 86.0L274.1 82.1L276.9 76.9Z"/><path pathLength="1" d="M281.9 70.6L286.2 72.1L287.4 80.1L285.0 80.9L281.9 74.5Z"/><path pathLength="1" d="M281.1 61.8L288.1 61.4L290.5 67.4L292.0 73.3L287.4 72.1L285.8 68.2Z"/><path pathLength="1" d="M289.7 83.3L295.9 88.8L297.1 96.0L299.0 103.1L295.9 111.0L293.6 105.5L291.2 104.7L289.7 108.7L292.0 113.4L289.7 116.6L287.7 113.4L280.4 112.6L278.8 107.9L280.4 103.9L276.5 99.9L274.1 102.3L269.5 101.5L264.1 105.9L263.3 100.7L270.3 96.0L274.1 92.0L277.6 96.0L281.1 93.2L284.6 93.6L285.0 89.6L290.5 90.0Z"/></g><circle class="art-dot" style="--i: 0" cx="76" cy="62" r="5"/><circle class="art-dot" style="--i: 1" cx="193" cy="62" r="5"/><circle class="art-dot" style="--i: 2" cx="258" cy="27" r="5"/></svg></span>
           <p class="figure">3</p>
           <p>Countries: the US, Ireland and the Philippines</p>
         </div>
@@ -182,7 +194,7 @@
 
         <!-- Fictional sample content. "Before" is the same article as plain paragraphs.
              "After" is on the left so its title and first choices stay readable. -->
-        <div class="stage-band stage--kb kb-stage">
+        <div class="stage-band stage--kb kb-stage" data-work="/case-study-kb">
         <p class="kb-labels" aria-hidden="true"><span>After</span><span>Before</span></p>
         <div class="split kb-split">
           <div class="split-layer kb-before">
@@ -194,7 +206,7 @@
           </div>
           <div class="split-layer split-layer--top"><img class="split-img" src="images/home-kb.jpg" alt="After: the same article with a clear title, four choices to pick from and one highlighted warning" width="1420" height="846" loading="lazy"></div>
           <input class="split-range" type="range" min="4" max="96" step="2" value="60" aria-label="Compare the article after and before">
-          <div class="split-bar" aria-hidden="true"><span class="split-knob"><svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 1L1 7l6 6M17 1l6 6-6 6"/></svg></span></div>
+          <div class="split-bar" aria-hidden="true"><span class="split-knob"><svg viewBox="0 0 24 14" focusable="false"><path d="M7 1L1 7l6 6M17 1l6 6-6 6"/></svg></span></div>
         </div>
         </div>
         <div class="pair home-row home-row--caption">
@@ -221,12 +233,18 @@
             <a class="link" href="/case-study-elearning">Take the whole course</a>
           </div>
           <div class="quiz" role="group" aria-labelledby="quiz-question">
-            <p id="quiz-question" class="name">A prospect says, &ldquo;Your price is higher than I expected.&rdquo; What is the best first response?</p>
+            <div id="quiz-question">
+              <div class="speech">
+                <p class="speech-words">&ldquo;Your price is higher than I expected.&rdquo;</p>
+                <p class="speech-who">A prospect, on the phone</p>
+              </div>
+              <p class="name">What is the best first response?</p>
+            </div>
             <div class="quiz-options">
-              <button type="button" class="quiz-option" aria-pressed="false">Immediately offer a discount</button>
-              <button type="button" class="quiz-option" aria-pressed="false" data-right>Acknowledge it, then ask what they&rsquo;re comparing it to</button>
-              <button type="button" class="quiz-option" aria-pressed="false">Explain why your competitors are worse</button>
-              <button type="button" class="quiz-option" aria-pressed="false">Move on and hope they forget</button>
+              <button type="button" class="quiz-option choice" aria-pressed="false">Immediately offer a discount<span class="icon icon--check"></span></button>
+              <button type="button" class="quiz-option choice" aria-pressed="false" data-right>Acknowledge it, then ask what they&rsquo;re comparing it to<span class="icon icon--check"></span></button>
+              <button type="button" class="quiz-option choice" aria-pressed="false">Explain why your competitors are worse<span class="icon icon--check"></span></button>
+              <button type="button" class="quiz-option choice" aria-pressed="false">Move on and hope they forget<span class="icon icon--check"></span></button>
             </div>
             <p class="quiz-feedback" role="status"></p>
           </div>
@@ -255,6 +273,11 @@
 
   <footer class="site-footer">
     <div class="container">
+      <div class="mark scene scene--cans" aria-hidden="true">
+        <svg class="can" viewBox="0 0 76 60" focusable="false"><path d="M15 4L62 8C68 16 68 44 62 52L15 56M33 5.6C41 16 41 44 33 54.4M41 6.2C49 17 49 43 41 53.8"/><ellipse cx="15" cy="30" rx="10" ry="26"/><path d="M19 11C12 18 12 42 19 49"/></svg>
+        <span class="string"><svg viewBox="0 0 100 48" preserveAspectRatio="none" focusable="false"><path vector-effect="non-scaling-stroke" d="M0 1Q50 89 100 1"/></svg><span class="voice"></span></span>
+        <svg class="can can--far" viewBox="0 0 76 60" focusable="false"><path d="M15 4L62 8C68 16 68 44 62 52L15 56M33 5.6C41 16 41 44 33 54.4M41 6.2C49 17 49 43 41 53.8"/><ellipse cx="15" cy="30" rx="10" ry="26"/><path d="M19 11C12 18 12 42 19 49"/></svg>
+      </div>
       <h2>Let&rsquo;s connect.</h2>
       <div class="footer-contact">
         <a class="link" href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
@@ -265,8 +288,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=20261230-11"></script>
-  <script src="split.js?v=20261230-11"></script>
-  <script src="home.js?v=20261230-11"></script>
+  <script src="split.js?v=20261230-24"></script>
+  <script src="home.js?v=20261230-24"></script>
 </body>
 </html>

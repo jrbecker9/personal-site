@@ -65,6 +65,103 @@
     else if (typeof media.addListener === 'function') media.addListener(onSystemChange);
   }
 
+  /* -- Tabs ----------------------------------------------- */
+  /* One amber marker slides to whichever tab is picked. The page's
+     own script decides that; this only watches the ARIA state. */
+
+  function initTabs() {
+    document.querySelectorAll('.tabs').forEach(function (group) {
+      var marker = document.createElement('span');
+      marker.className = 'tab-marker';
+      marker.setAttribute('aria-hidden', 'true');
+
+      function mark() {
+        var on = group.querySelector('.tab[aria-pressed="true"], .tab[aria-selected="true"]');
+        if (!on || !on.offsetWidth) return;
+        if (!marker.parentNode) group.prepend(marker);
+        marker.style.width = on.offsetWidth + 'px';
+        marker.style.height = on.offsetHeight + 'px';
+        marker.style.transform = 'translate(' + on.offsetLeft + 'px,' + on.offsetTop + 'px)';
+      }
+
+      new MutationObserver(function () {
+        group.classList.add('is-moving');
+        mark();
+      }).observe(group, { subtree: true, attributeFilter: ['aria-pressed', 'aria-selected'] });
+
+      // Layout moved the tabs, so the marker goes with them at once
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(function () { group.classList.remove('is-moving'); mark(); }).observe(group);
+      }
+      if (document.fonts) document.fonts.ready.then(mark);
+      mark();
+    });
+  }
+
+  /* -- Marks ----------------------------------------------- */
+  /* The drawn figures fill in the first time they are seen */
+
+  function initMarks() {
+    var marks = document.querySelectorAll('.mark');
+    if (!marks.length || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove('is-waiting');
+        seen.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+
+    marks.forEach(function (mark) {
+      mark.classList.add('is-waiting');
+      seen.observe(mark);
+    });
+    window.addEventListener('beforeprint', function () {
+      marks.forEach(function (mark) { mark.classList.remove('is-waiting'); });
+    });
+  }
+
+  /* -- Between pages --------------------------------------- */
+  /* The picture of the project being opened, or the one being left,
+     takes the name its case study's opening carries, and the browser
+     moves one into the other. See "Between pages" in base.css. */
+
+  function initCarry() {
+    function carry(url) {
+      var path = url ? new URL(url).pathname.replace(/\.html$/, '') : '';
+      document.querySelectorAll('a.stage, [data-work]').forEach(function (el) {
+        var box = el.getBoundingClientRect();
+        var seen = box.bottom > 0 && box.top < window.innerHeight;
+        var to = el.dataset.work || el.pathname;
+        el.style.viewTransitionName = seen && to === path ? 'work' : '';
+      });
+      // Scrolled away, the header has nothing to hold still
+      var header = document.querySelector('.site-header');
+      header.style.viewTransitionName = header.getBoundingClientRect().bottom > 0 ? '' : 'none';
+    }
+
+    // The browser may drop a transition, say in a background tab. The
+    // page has still changed, so there is nothing to report.
+    function settle(transition) {
+      transition.ready.catch(function () {});
+      transition.finished.catch(function () {});
+    }
+
+    window.addEventListener('pageswap', function (e) {
+      if (!e.viewTransition) return;
+      settle(e.viewTransition);
+      if (e.activation) carry(e.activation.entry.url);
+    });
+    window.addEventListener('pagereveal', function (e) {
+      if (!e.viewTransition) return;
+      settle(e.viewTransition);
+      var from = window.navigation && navigation.activation && navigation.activation.from;
+      if (from) carry(from.url);
+    });
+  }
+
   /* -- Back to top ---------------------------------------- */
 
   function initToTop() {
@@ -73,8 +170,7 @@
     btn.type = 'button';
     btn.className = 'to-top';
     btn.setAttribute('aria-label', 'Back to top');
-    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-                    '<path d="M12 5.6l7.4 7.4-1.6 1.6-4.7-4.7V20h-2.2V9.9l-4.7 4.7L4.6 13z"/></svg>';
+    btn.innerHTML = '<span class="icon icon--up"></span>';
     document.body.appendChild(btn);
 
     // Shown only on the way back up, a screen or more down the page, so
@@ -103,5 +199,8 @@
 
   initYear();
   initTheme();
+  initTabs();
+  initMarks();
+  initCarry();
   initToTop();
 })();

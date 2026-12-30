@@ -6,11 +6,84 @@
    ========================================================== */
 
 /* ==========================================================
+   Openings with a scene
+   The words keep to the left; the drawing stands on the bottom of
+   the banner and its lines run out to both edges of the screen.
+   ========================================================== */
+
+.banner--scene { --wide: 82rem; position: relative; overflow: clip; }
+.banner--scene .container { position: relative; z-index: 1; }
+.banner--scene .scene { position: absolute; inset: 0 var(--bleed) 0 auto; height: auto; }
+.banner--scene .scene svg { position: absolute; right: 0; bottom: 0; width: var(--wide); }
+
+/* Personal: the household on a ridge, with the moon coming up */
+
+.scene--ridge .stars { stroke: var(--night-soft); stroke-width: 3; stroke-linecap: square; }
+.scene--ridge .far { stroke: color-mix(in srgb, var(--on-night) 30%, var(--night)); }
+.scene--ridge .mid { stroke: color-mix(in srgb, var(--on-night) 55%, var(--night)); }
+.scene--ridge .moon { transform: translateY(calc((1 - var(--go)) * 13rem)); }
+.scene--ridge :is(.pet, g) { stroke-linejoin: round; stroke-linecap: round; }
+.scene--ridge .tilt { transform: rotate(calc(-13deg * var(--go))); transform-origin: 0 -76px; }
+
+/* Portfolio: the work, hung on a rail and still settling */
+
+.banner--scene .scene--gallery svg { top: calc(6.5rem - var(--wide) * 104 / 1312); bottom: auto; }
+.scene--gallery .on { stroke: var(--night); }
+.scene--gallery .hung {
+  --y: 104px;
+  transform-origin: var(--x) var(--y);
+  animation: settle calc(2 * var(--dur-slow)) var(--ease-slow) both;
+}
+
+@keyframes settle {
+  from { transform: rotate(var(--lean)); }
+  30%  { transform: rotate(calc(var(--lean) * -.6)); }
+  55%  { transform: rotate(calc(var(--lean) * .3)); }
+  78%  { transform: rotate(calc(var(--lean) * -.1)); }
+  to   { transform: none; }
+}
+
+@media (min-width: 1000px) {
+  /* The drawing shrinks with the column, so it never reaches the words */
+  .banner--scene .scene { --wide: min(82rem, 100cqw - 2 * var(--gutter)); }
+  .banner--scene :is(h1, .banner-lead) { max-width: 48%; }
+  .banner--ridge { padding-bottom: 9rem; }
+}
+
+@media (max-width: 999px) {
+  .banner--ridge { padding-bottom: 21rem; }
+  .banner--gallery { padding-bottom: 26rem; }
+  .banner--scene .scene--gallery svg { top: auto; bottom: -3.5rem; }
+}
+
+@media (max-width: 640px) {
+  .banner--gallery { padding-bottom: 21.5rem; }
+  .banner--scene .scene--ridge svg { right: -8.25rem; width: 64rem; }
+  .banner--scene .scene--gallery svg { bottom: -3rem; width: 65.5rem; }
+}
+
+/* Personal: the books stand on the first rule of the list below them */
+
+.shelf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 40rem); gap: 2rem var(--column-gap); align-items: end; }
+.shelf > div:first-child { padding-bottom: clamp(3rem, 5.8vw, 5.25rem); }
+.shelf + .rows { margin-top: 0; }
+
+.scene--shelf .on { stroke: var(--night); }
+.scene--shelf :is(.cat, .rocket) { stroke-linejoin: round; stroke-linecap: round; }
+.scene--shelf .book { transform: translateY(calc((1 - var(--t)) * 17rem)); }
+.scene--shelf .leaning { --from: .75; }
+.scene--shelf .leaning path { transform: rotate(calc(-9deg * var(--t))); transform-origin: 394px 258px; }
+.scene--shelf svg { overflow: clip; }
+
+@media (max-width: 999px) {
+  .shelf { grid-template-columns: minmax(0, 1fr); }
+  .shelf > div:first-child { padding-bottom: 0; }
+}
+
+/* ==========================================================
    Portfolio
    ========================================================== */
 
-/* The amber marker is added by the page script and slides to the
-   pressed filter. Until then the filter carries its own fill. */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -20,34 +93,6 @@
   margin-bottom: clamp(2rem, 3.6vw, 3.25rem);
 }
 
-.filters {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: .25rem;
-  margin-left: -.7rem;
-}
-
-.filter {
-  position: relative;
-  min-height: 2.75rem;
-  padding: .3rem .7rem;
-  color: var(--ink-soft);
-  transition: color var(--dur-mid) var(--ease-out);
-}
-
-.filter:hover { color: var(--ink); }
-.filter[aria-pressed="true"] { background: var(--amber); color: var(--night); }
-.filter-marker ~ .filter[aria-pressed="true"] { background: none; }
-
-.filter-marker {
-  position: absolute;
-  top: 0;
-  left: 0;
-  background: var(--amber);
-  transition: transform .45s cubic-bezier(.3, 1.35, .5, 1),
-              width .35s var(--ease-out);
-}
 
 .filter-count { font-size: var(--fs-small); }
 
@@ -70,10 +115,7 @@
 /* The rest: rows that open */
 .project-more { margin-top: var(--section); }
 .project-brief { scroll-margin-top: 1rem; }
-.project-brief summary { margin-top: .25rem; cursor: pointer; list-style: none; }
-.project-brief summary::-webkit-details-marker { display: none; }
-.project-brief summary::after { content: " +"; content: " +" / ""; }
-.project-brief [open] summary::after { content: " \2212"; content: " \2212" / ""; }
+.project-brief summary { margin-top: .25rem; }
 .project-brief .facts { margin-top: .75rem; }
 
 .facts { margin-top: 1.5rem; }
@@ -99,8 +141,7 @@
 }
 
 @media (max-width: 640px) {
-  .filters { gap: 0; margin-left: -.5rem; font-size: 1.0625rem; }
-  .filter { padding-inline: .5rem; }
+
   .facts > div { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -132,16 +173,19 @@
 .photo { cursor: zoom-in; }
 .photo + .photo { margin-top: 2.5rem; }
 .photo img { width: 100%; }
-.photo:hover figcaption { text-decoration: underline; text-underline-offset: .24em; }
+
+/* Trimmed as it grows, so it comes closer without spilling over */
+.photo img { clip-path: inset(0); }
+.photo:hover img { clip-path: inset(1.456%); }
 
 /* Heliofall */
-.heliofall { background: var(--night); color: var(--on-night); }
-.heliofall .soft { color: var(--night-soft); }
-.heliofall :is(.rows, .row) { border-color: var(--night-hairline); }
 
-/* The opened ship, with the sun going down behind it. The stage
-   holds a camera: --x and --y (0 to 1) are the point of the picture
-   to center, --zoom how close. */
+/* The ship in orbit, its hull fading away to show the rooms. The
+   stage holds a camera: --x and --y (0 to 1) are the point of the
+   picture to center, --zoom how close. --open is how much of the hull
+   has gone, from the bow back. */
+@property --open { syntax: "<number>"; inherits: true; initial-value: 1; }
+
 .ship { margin-bottom: clamp(2.75rem, 5vw, 4.5rem); }
 
 .ship-stage {
@@ -149,6 +193,7 @@
   --y: .5;
   --zoom: 1;
   --closer: 1;
+  --open: 1;
   position: relative;
   display: grid;
   align-items: center;
@@ -156,53 +201,73 @@
   aspect-ratio: 18 / 7;
   max-height: 80vh;
   background: var(--night);
+  transition: --open calc(2 * var(--dur-slow)) var(--ease-slow);
 }
 
 .ship-stage.is-live { cursor: zoom-in; }
 .ship-stage.is-close { --closer: var(--closer-in, 1); cursor: zoom-out; }
 
-.sun {
+.ship-stage.is-whole { --open: 0; }
+
+/* The sky fades in from the page above. The picture turns about the
+   middle of its planet, which is below the bottom edge. */
+.world {
   position: absolute;
-  top: 9%;
-  left: 62%;
-  width: 21%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--amber);
-  transition: transform 3.2s cubic-bezier(.25, .6, .3, 1), opacity .5s;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(transparent, #000 22%);
+  mask: linear-gradient(transparent, #000 22%);
 }
 
-.is-day .sun { transform: translateY(-45%); }
-.is-close .sun { opacity: 0; transform: translateY(60%); transition-duration: 1.2s, .4s; }
+.world img {
+  position: absolute;
+  top: -5%;
+  left: -5%;
+  width: 110%;
+  max-width: none;
+  height: auto;
+  transform-origin: 68% 118.9%;
+  transition: transform calc(2 * var(--dur-slow)) var(--ease-slow);
+}
+
+.is-arriving .world img { transform: rotate(-3deg) scale(1.06); }
+.is-close .world img { transform: rotate(1deg) scale(1.12); transition-duration: var(--dur-slow); }
 
 .ship-camera {
   --z: calc(var(--zoom) * var(--closer));
   position: relative;
   transform-origin: 0 0;
   transform: translate(calc((.5 - var(--x) * var(--z)) * 100%), calc((.5 - var(--y) * var(--z)) * 100%)) scale(var(--z));
-  transition: transform 1.6s cubic-bezier(.45, 0, .15, 1);
-  /* The ship's outline, so the sun shows round it and not through it */
+  transition: transform var(--dur-slow) var(--ease-slow);
+}
+
+/* Each picture is cut to its ship's outline, so the world shows round
+   it and not through it. The rooms are there before the hull goes. */
+.ship-cut {
+  opacity: calc(var(--open) * 12);
   -webkit-mask: url("../images/heliofall-cruiser-mask.png") 0 0 / 100% 100% no-repeat;
   mask: url("../images/heliofall-cruiser-mask.png") 0 0 / 100% 100% no-repeat;
 }
 
-.ship-camera img { width: 100%; }
-.ship-detail { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
-.ship-detail.is-ready { opacity: 1; }
-
-.ship-rooms {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .25rem .5rem;
-  margin: 1.25rem 0 0 -.6rem;
-  font-size: var(--fs-lead);
+.ship-hull {
+  --edge: calc(var(--open) * 150%);
+  position: absolute;
+  inset: 0;
+  -webkit-mask: linear-gradient(90deg, transparent calc(var(--edge) - 50%), #000 var(--edge));
+  mask: linear-gradient(90deg, transparent calc(var(--edge) - 50%), #000 var(--edge));
 }
 
-.ship-rooms[hidden] { display: none; }
-.ship-room { padding: .3rem .6rem; color: var(--night-soft); transition: color var(--dur-fast); }
-.ship-room:hover { color: var(--on-night); }
-.ship-room[aria-pressed="true"] { background: var(--amber); color: var(--night); }
-.ship-note { margin-top: .75rem; color: var(--on-night); }
+.ship-hull img {
+  -webkit-mask: url("../images/heliofall-hull-mask.png") 0 0 / 100% 100% no-repeat;
+  mask: url("../images/heliofall-hull-mask.png") 0 0 / 100% 100% no-repeat;
+}
+
+.ship-camera img { width: 100%; }
+.ship-detail { position: absolute; inset: 0; opacity: 0; transition: opacity var(--dur-page); }
+.ship-detail.is-ready { opacity: 1; }
+
+.ship-rooms { margin-top: 1.25rem; }
+.ship-note { margin-top: .75rem; }
 
 .ship-street { margin-top: clamp(2.75rem, 5vw, 4.5rem); }
 .street-split { aspect-ratio: 2 / 1; }
@@ -215,7 +280,7 @@
 }
 
 .ship-life .photo + .photo { margin-top: 0; }
-.heliofall figcaption { color: var(--night-soft); }
+.heliofall figcaption:not(.container) { color: var(--ink-soft); }
 
 @media (max-width: 999px) {
   .intro { grid-template-columns: minmax(0, 1fr); }
@@ -225,7 +290,7 @@
   :is(.photos, .ship-life) { grid-template-columns: minmax(0, 1fr); }
   .bridge-split, .street-split { aspect-ratio: 4 / 5; }
   .ship-stage { --closer-in: 1.5; aspect-ratio: 4 / 3; }
-  .sun { top: 23%; width: 27%; }
+  .world img { top: 2%; left: -52%; width: 165%; }
 }
 
 /* -- Photo viewer -------------------------------------------- */
@@ -240,7 +305,7 @@
   background: color-mix(in srgb, var(--night) 94%, transparent);
   color: var(--on-night);
   opacity: 0;
-  transition: opacity .25s var(--ease-out);
+  transition: opacity var(--dur-fast) var(--ease-out);
 }
 
 .lightbox.open { opacity: 1; }
@@ -261,8 +326,6 @@
   right: var(--sp-5);
   width: 2.75rem;
   height: 2.75rem;
-  font-size: 2rem;
-  line-height: 1;
 }
 
 .lightbox-close:hover { color: var(--amber); }
@@ -283,6 +346,7 @@
 .job-tools { font-size: var(--fs-small); }
 
 .credits { margin-top: 2rem; }
+.credits h3 { font-size: var(--fs-lead); font-weight: 500; line-height: 1.3; }
 .credits p + h3 { margin-top: 1.25rem; }
 
 @media (max-width: 999px) {

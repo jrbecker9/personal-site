@@ -38,3 +38,19 @@
         document.getElementById('comp-' + item.dataset.comp).classList.add('active');
       });
     });
+
+    // The lighthouse beam follows the pointer over the water, and goes
+    // back to where it rests afterwards
+    const light = document.querySelector('.scene--lighthouse');
+    if (light && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+      const lamp = light.querySelector('.lamp');
+      light.addEventListener('pointermove', e => {
+        const box = lamp.getBoundingClientRect();
+        const across = box.left + box.width / 2 - e.clientX;
+        const down = e.clientY - box.top - box.height / 2;
+        const angle = Math.max(-62, Math.min(4, -Math.atan2(down, Math.max(across, 1)) * 180 / Math.PI));
+        light.classList.add('is-following');
+        light.style.setProperty('--rest', angle + 'deg');
+      });
+      light.addEventListener('pointerleave', () => light.style.removeProperty('--rest'));
+    }

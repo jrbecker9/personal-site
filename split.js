@@ -2,7 +2,8 @@
    Jesse Becker - Personal Site  |  split.js
    The draggable divider, used by the homepage and the Personal
    page. A damped spring moves the split. QUICK answers a hand
-   or a choice; `slow` is a one-off sweep as it scrolls in.
+   or a choice; SLOW is the one-off sweep as it scrolls in. They
+   are the spring versions of --ease-out and --ease-slow.
    Without this file every split rests where its CSS puts it.
    ========================================================== */
 
@@ -11,13 +12,14 @@
 
   var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var QUICK = { pull: 110, drag: 15 };
+  var SLOW = { pull: 18, drag: 8.5 };
 
   function Split(el, opts) {
     this.el = el;
     this.range = el.querySelector('.split-range');
     this.at = this.to = opts.rest;
     this.speed = 0;
-    this.spring = opts.slow || QUICK;
+    this.spring = QUICK;
     this.onPaint = opts.onPaint;
     this.touched = false;
     this.frame = 0;
@@ -75,6 +77,7 @@
     if (motion.matches || !('IntersectionObserver' in window)) return;
     var self = this;
     this.at = from;
+    this.spring = SLOW;
     this.paint();
     new IntersectionObserver(function (entries, observer) {
       if (!entries[0].isIntersecting) return;

@@ -47,12 +47,17 @@
   --font: 'Familjen Grotesk', 'Segoe UI', Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  --fs-small: 1.0625rem;
-  --fs-body:  1.25rem;
-  --fs-lead:  clamp(1.25rem, 1.8vw, 1.5rem);
-  --fs-name:  clamp(1.75rem, 2.7vw, 2.375rem);
-  --fs-large: clamp(1.5rem, 2.5vw, 2.25rem);
-  --fs-big:   clamp(2.25rem, 5vw, 4.5rem);
+  /* Eight sizes, and nothing between them. The page title is always
+     the largest thing on its page. Only code and the work samples
+     set sizes of their own. */
+  --fs-small:    1.0625rem;                          /* labels, captions, facts */
+  --fs-body:     1.25rem;
+  --fs-lead:     clamp(1.25rem, 1.8vw, 1.5rem);      /* opening lines, answers to pick */
+  --fs-name:     clamp(1.5rem, 2.2vw, 2rem);         /* row headings, medium weight */
+  --fs-question: clamp(1.875rem, 3.3vw, 3rem);       /* questions, the footer */
+  --fs-big:      clamp(2.125rem, 4.2vw, 3.75rem);    /* section titles, figures */
+  --fs-work:     clamp(2.5rem, 4.7vw, 4.75rem);      /* case study titles, beside the work */
+  --fs-page:     clamp(2.75rem, 6.4vw, 6rem);        /* page titles */
 
   /* -- Spacing --------------------------------------------- */
   --sp-1:  .25rem;
@@ -73,10 +78,15 @@
   --bleed:       calc(var(--gutter) + max(0px, (100cqw - var(--container-w)) / 2));
 
   /* -- Motion ---------------------------------------------- */
-  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  /* Two movements. Controls answer at once and settle (--ease-out);
+     scenery gathers and glides (--ease-slow). The dividers are the
+     same pair as springs, in split.js. */
+  --ease-out:  cubic-bezier(.2, .7, .2, 1);
+  --ease-slow: cubic-bezier(.45, 0, .15, 1);
   --dur-fast: .2s;
-  --dur-mid:  .3s;
-  --dur-slow: .9s;
+  --dur-mid:  .35s;
+  --dur-page: .6s;
+  --dur-slow: 1.6s;
 }
 
 [data-theme="dark"] {

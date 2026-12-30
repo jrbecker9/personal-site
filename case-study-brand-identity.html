@@ -28,13 +28,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=20261230-11">
-  <link rel="stylesheet" href="css/base.css?v=20261230-11">
-  <link rel="stylesheet" href="css/components.css?v=20261230-11">
-  <link rel="stylesheet" href="css/layout.css?v=20261230-11">
-  <link rel="stylesheet" href="css/print.css?v=20261230-11" media="print">
-  <link rel="stylesheet" href="case-study.css?v=20261230-11">
+  <link rel="stylesheet" href="css/tokens.css?v=20261230-24">
+  <link rel="stylesheet" href="css/base.css?v=20261230-24">
+  <link rel="stylesheet" href="css/components.css?v=20261230-24">
+  <link rel="stylesheet" href="css/layout.css?v=20261230-24">
+  <link rel="stylesheet" href="css/print.css?v=20261230-24" media="print">
+  <link rel="stylesheet" href="case-study.css?v=20261230-24">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- In the head so it is ready before the first paint, for the move between pages -->
+  <script src="site.js?v=20261230-24" defer blocking="render"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -47,14 +49,14 @@
       <a href="/resume">R&eacute;sum&eacute;</a>
     </nav>
     <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
-      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05z"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4L3.5 4.9zm13.5 13.5l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM19.1 3.5l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1zM5.6 17l1.4 1.4-2.1 2.1-1.4-1.4L5.6 17zM1 11h3v2H1v-2zm19 0h3v2h-3v-2z"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.2A8.7 8.7 0 0 1 9.8 3.8a8.7 8.7 0 1 0 10.4 10.4z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></svg>
     </button>
   </header>
 
   <header class="banner banner--work">
     <div class="container">
-      <p class="banner-path"><a href="/portfolio">Portfolio</a> &rsaquo; Brand &amp; Visual Identity</p>
+      <p class="banner-path"><a class="link" href="/portfolio">Portfolio</a> <span class="icon icon--next icon--path"></span> Brand &amp; Visual Identity</p>
       <h1>Departmental Brand Identity System</h1>
       <p class="banner-lead">Designed and delivered the complete visual identity for an internal operations department: one master mark extended into a full lockup and color-treatment system, localized for two regions. Mocked up in Photoshop, finished as scalable vector artwork in Adobe Illustrator, then exported at every size teams need, down to a sub-200px compact lockup made for email signatures.</p>
       <p class="banner-note">Anonymized portfolio sample. The delivered marks are proprietary, so the specimen below uses neutral placeholder shapes to show the structure of the system rather than the artwork itself.</p>
@@ -86,18 +88,22 @@
         <div class="figures">
           <div>
             <p class="figure">4</p>
+            <span class="mark mark--tally" aria-hidden="true" style="--of: 4"></span>
             <p>Lockup formats</p>
           </div>
           <div>
             <p class="figure">5</p>
+            <span class="mark mark--tally" aria-hidden="true" style="--of: 5"></span>
             <p>Color treatments</p>
           </div>
           <div>
             <p class="figure">2</p>
+            <span class="mark mark--tally" aria-hidden="true" style="--of: 2"></span>
             <p>Regional editions (US &amp; IE)</p>
           </div>
           <div>
             <p class="figure">Vector</p>
+            <span class="mark mark--curve" aria-hidden="true"><svg viewBox="0 0 114 20" focusable="false"><path pathLength="1" d="M2 17C80 17 34 3 112 3"/><line x1="2" y1="17" x2="76" y2="17"/><line x1="38" y1="3" x2="112" y2="3"/><rect x="72" y="13" width="8" height="8"/><rect x="34" y="-1" width="8" height="8"/></svg></span>
             <p>Print &amp; digital ready</p>
           </div>
         </div>
@@ -196,6 +202,21 @@
 
         <h2 class="big">How it was built</h2>
 
+        <div class="mark scene scene--sizes" aria-hidden="true">
+          <svg viewBox="0 0 1312 360" focusable="false">
+            <path class="soft size--rays" d="M156 62L1282 175M156 298L1282 185"/>
+            <!-- drawn on its grid -->
+            <g class="size--grid"><path class="grid" d="M1 25V335M1 25H311M32 25V335M1 56H311M63 25V335M1 87H311M94 25V335M1 118H311M125 25V335M1 149H311M156 25V335M1 180H311M187 25V335M1 211H311M218 25V335M1 242H311M249 25V335M1 273H311M280 25V335M1 304H311M311 25V335M1 335H311"/><path class="soft" d="M1 25L311 335M311 25L1 335"/><circle class="soft" cx="156" cy="180" r="118"/><circle class="soft" cx="156" cy="180" r="74"/><circle stroke-width="16" pathLength="1" cx="156" cy="180" r="96"/><circle class="amber" cx="156" cy="180" r="32"/><path class="handles" d="M150 78h12v12h-12zM150 270h12v12h-12zM54 174h12v12h-12zM246 174h12v12h-12z"/></g>
+            <!-- a sign, a slide, a badge, a phone, a browser tab, a favicon -->
+            <g class="step size--sign" style="--from: .3; --to: .5"><path d="M412 350V62H424V350M404 350H432M424 76H640M424 104L452 76"/><path d="M478 76V122M610 76V122"/><path class="paper" d="M452 122H636V238H452Z"/><circle stroke-width="7" cx="502" cy="180" r="29"/><circle class="amber" cx="502" cy="180" r="9"/><path stroke-width="8" d="M550 168H618"/><path stroke-width="5" d="M550 190H596"/></g>
+            <g class="step size--slide" style="--from: .42; --to: .6"><path class="paper" d="M700 126H862V234H700Z"/><path d="M692 126H870M781 234V262M781 262L752 306M781 262L810 306"/><circle stroke-width="5" cx="740" cy="180" r="18"/><circle class="amber" cx="740" cy="180" r="6"/><path stroke-width="6" d="M774 172H838"/><path stroke-width="4" d="M774 188H818"/></g>
+            <g class="step size--badge" style="--from: .54; --to: .7"><path d="M944 134L926 70M958 134L976 70"/><path class="paper" d="M922 134H980V226H922Z"/><path d="M942 142H960"/><circle stroke-width="3.6" cx="951" cy="180" r="12"/><circle class="amber" cx="951" cy="180" r="4"/><path d="M936 206H966M942 214H960"/></g>
+            <g class="step size--phone" style="--from: .66; --to: .8"><path class="paper" d="M1036 134H1088V226H1036Z"/><path d="M1056 142H1068"/><path class="soft" d="M1044 154H1080M1044 161H1072M1044 206H1080M1044 213H1066"/><circle stroke-width="2.6" cx="1052" cy="180" r="6.5"/><circle class="amber" cx="1052" cy="180" r="2.2"/><path stroke-width="3" d="M1064 177H1080"/><path d="M1064 184H1075"/></g>
+            <g class="step size--tab" style="--from: .78; --to: .9"><path class="paper" d="M1140 191H1152V169H1200V191H1232V240H1140Z"/><circle stroke-width="2" cx="1164" cy="180" r="4.5"/><circle class="amber" cx="1164" cy="180" r="1.6"/><path d="M1174 180H1191"/><path class="soft" d="M1141 191H1231M1150 203H1222M1150 213H1200M1150 222H1212"/></g>
+            <circle class="amber step size--dot" style="--from: .88; --to: 1" cx="1290" cy="180" r="5"/>
+          </svg>
+        </div>
+
         <div class="rows rows--spaced">
           <div class="row">
             <h3 class="name">Concept and mockups</h3>
@@ -237,6 +258,11 @@
 
   <footer class="site-footer">
     <div class="container">
+      <div class="mark scene scene--cans" aria-hidden="true">
+        <svg class="can" viewBox="0 0 76 60" focusable="false"><path d="M15 4L62 8C68 16 68 44 62 52L15 56M33 5.6C41 16 41 44 33 54.4M41 6.2C49 17 49 43 41 53.8"/><ellipse cx="15" cy="30" rx="10" ry="26"/><path d="M19 11C12 18 12 42 19 49"/></svg>
+        <span class="string"><svg viewBox="0 0 100 48" preserveAspectRatio="none" focusable="false"><path vector-effect="non-scaling-stroke" d="M0 1Q50 89 100 1"/></svg><span class="voice"></span></span>
+        <svg class="can can--far" viewBox="0 0 76 60" focusable="false"><path d="M15 4L62 8C68 16 68 44 62 52L15 56M33 5.6C41 16 41 44 33 54.4M41 6.2C49 17 49 43 41 53.8"/><ellipse cx="15" cy="30" rx="10" ry="26"/><path d="M19 11C12 18 12 42 19 49"/></svg>
+      </div>
       <h2>Let&rsquo;s connect.</h2>
       <div class="footer-contact">
         <a class="link" href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
@@ -246,7 +272,6 @@
       <p class="footer-copyright">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
     </div>
   </footer>
-  <script src="site.js?v=20261230-11"></script>
-  <script src="case-study.js?v=20261230-11"></script>
+  <script src="case-study.js?v=20261230-24"></script>
 </body>
 </html>

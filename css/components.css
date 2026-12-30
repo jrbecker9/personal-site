@@ -1,9 +1,38 @@
 /* ==========================================================
    Jesse Becker - Personal Site  |  components.css
-   The reusable vocabulary: ruled rows, comma lists, stages,
-   figures, buttons, the draggable divider, and back to top.
+   The reusable vocabulary: icons, ruled rows, comma lists,
+   stages, figures, marks, tabs, choices, speech, rows that open,
+   the button, the draggable divider, and back to top.
    Depends on: tokens.css, base.css
    ========================================================== */
+
+/* ==========================================================
+   Icons
+   One hand: a 16-unit square, a 1.6 line, cut ends and sharp
+   corners. They take the colour and size of the text around them.
+   ========================================================== */
+
+.icon {
+  --shape: none;
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  vertical-align: -.125em;
+  background: currentColor;
+  -webkit-mask: var(--shape) center / contain no-repeat;
+  mask: var(--shape) center / contain no-repeat;
+}
+
+.icon--next    { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M5.5 2l6 6-6 6'/%3E%3C/svg%3E"); }
+.icon--back    { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M14.5 8H2.5M8 2L2 8l6 6'/%3E%3C/svg%3E"); }
+.icon--up      { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M8 14.5V2.5M2 8l6-6 6 6'/%3E%3C/svg%3E"); }
+.icon--restart { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M13.5 9A5.6 5.6 0 1 1 11.6 3.9l1.9 1.7M13.6 1.5v4.3H9.3'/%3E%3C/svg%3E"); }
+.icon--close   { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M2.5 2.5l11 11M13.5 2.5l-11 11'/%3E%3C/svg%3E"); }
+.icon--check   { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M2 8.5l4 4 8-9'/%3E%3C/svg%3E"); }
+
+/* The step between two places in a path */
+.icon--path { width: .6em; height: .6em; margin-inline: .35em; vertical-align: .02em; }
 
 /* ==========================================================
    Ruled rows
@@ -17,7 +46,7 @@
 .row {
   display: grid;
   grid-template-columns: 5fr 7fr;
-  gap: .375rem 1.75rem;
+  gap: .375rem var(--column-gap);
   align-items: baseline;
   padding-block: 1.875rem;
   border-top: 1px solid var(--hairline);
@@ -69,24 +98,25 @@
   background: var(--stage, var(--night));
 }
 
-/* Taller than its space, so it can lift on hover without a gap */
 .stage > :is(img, svg) {
   position: absolute;
   top: var(--stage-top);
   left: var(--stage-left);
   width: calc(100% - var(--stage-left));
   max-width: none;
-  height: calc(100% - var(--stage-top) + 1rem);
+  height: calc(100% - var(--stage-top));
   object-fit: cover;
   object-position: 0 0;
-  transition: transform var(--dur-slow) var(--ease-out);
+  transform-origin: 0 0;
 }
 
-a.stage:hover > :is(img, svg) { transform: translateY(-1rem); }
+.stage--photo > img { inset: 0; width: 100%; height: 100%; object-position: 50% 70%; transform-origin: 50% 50%; }
 a.stage:focus-visible { outline: 3px solid var(--amber); outline-offset: -3px; }
 
-.stage--photo > img { inset: 0; width: 100%; height: 100%; object-position: 50% 70%; }
-a.stage--photo:hover > img { transform: scale(1.03); }
+/* Every picture that opens something comes a little closer */
+:is(a.stage > :is(img, svg), .photo img) { transition: transform var(--dur-page) var(--ease-out), clip-path var(--dur-page) var(--ease-out); }
+a.stage:hover > :is(img, svg),
+.photo:hover img { transform: scale(1.03); }
 
 .stage-band {
   margin-inline: calc(-1 * var(--bleed));
@@ -107,8 +137,7 @@ a.stage--photo:hover > img { transform: scale(1.03); }
 }
 
 .figure {
-  margin-bottom: .5rem;
-  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  font-size: var(--fs-big);
   line-height: 1;
   letter-spacing: -.045em;
 }
@@ -116,6 +145,310 @@ a.stage--photo:hover > img { transform: scale(1.03); }
 @media (max-width: 999px) {
   .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ==========================================================
+   Marks
+   Each figure is drawn as well as written. The line and the amber
+   dot are the timeline's and the divider's: the line is how much
+   there is, the dot is where it stands.
+
+     --scale  a measure    --of: divisions   --is: 0 to 1
+     --tally  a count      --of: strokes     (--more: "and counting")
+     --live   in use now
+     --curve  vector artwork
+
+   The words beside them carry the meaning, so marks are hidden
+   from screen readers. site.js sets .is-waiting until they are
+   seen; without it they rest as drawn.
+   ========================================================== */
+
+@property --go { syntax: "<number>"; inherits: true; initial-value: 1; }
+
+.mark {
+  --go: 1;
+  --dot: 1rem;
+  --line: 3px;
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 15rem;
+  height: 1.25rem;
+  margin-block: .875rem .75rem;
+  transition: --go var(--dur-slow) var(--ease-slow);
+}
+
+.mark.is-waiting { --go: 0; transition: none; }
+
+.mark--scale::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - var(--line) / 2) 0 auto;
+  height: var(--line);
+  background: linear-gradient(90deg, currentColor calc(var(--is) * var(--go) * 100%), var(--hairline-strong) 0);
+  -webkit-mask: linear-gradient(90deg, #000 calc(100% - 4px), transparent 0) 0 0 / calc((100% + 4px) / var(--of)) 100%;
+  mask: linear-gradient(90deg, #000 calc(100% - 4px), transparent 0) 0 0 / calc((100% + 4px) / var(--of)) 100%;
+}
+
+.mark--scale::after,
+.mark--live::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - var(--dot) / 2);
+  left: clamp(0px, calc(var(--is, 0) * var(--go) * 100% - var(--dot) / 2), calc(100% - var(--dot)));
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.figures > div { container-type: inline-size; }
+
+/* Strokes close up when there are more than the column has room for */
+.mark--tally {
+  --step: min(var(--apart, 11px), (100cqw - .875rem) / var(--of));
+  width: calc((var(--of) - 1) * var(--step) + var(--line));
+  max-width: none;
+  background: linear-gradient(90deg, currentColor var(--line), transparent 0) 0 0 / var(--step) 100%;
+  clip-path: inset(0 calc((1 - var(--go)) * 100%) 0 0);
+}
+
+/* The last stroke is the amber one, or the plus that follows it */
+.mark--tally::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--line);
+  background: var(--amber);
+}
+
+.mark--more { width: calc(var(--of) * var(--step) + .875rem); background: none; }
+.mark--more::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc((var(--of) - 1) * var(--step) + var(--line));
+  background: linear-gradient(90deg, currentColor var(--line), transparent 0) 0 0 / var(--step) 100%;
+}
+.mark--more::after {
+  inset: calc(50% - .4375rem) 0 auto auto;
+  width: .875rem;
+  height: .875rem;
+  background:
+    linear-gradient(var(--amber) 0 0) center / 100% var(--line) no-repeat,
+    linear-gradient(var(--amber) 0 0) center / var(--line) 100% no-repeat;
+}
+
+/* A few rings when it is first seen, then it rests */
+.mark--live::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - var(--dot) / 2);
+  left: 0;
+  width: var(--dot);
+  height: var(--dot);
+  border: 2px solid var(--amber);
+  border-radius: 50%;
+  animation: live var(--dur-slow) var(--ease-out) 4 both;
+}
+.mark--live.is-waiting::before { animation: none; }
+@keyframes live { from { opacity: 1; } to { opacity: 0; transform: scale(3); } }
+
+.mark--curve svg { display: block; height: 100%; overflow: visible; fill: none; stroke: currentColor; }
+.mark--curve path { stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--go)); }
+.mark--curve line { stroke-width: 1.2; opacity: .6; }
+.mark--curve rect { fill: var(--amber); stroke: none; }
+
+/* ==========================================================
+   Scenes
+   Larger drawings, in the same ink line and amber. Each one says
+   something about the words beside it, so it is hidden from screen
+   readers. A .scene is a .mark that takes its time: --go still runs
+   from 0 to 1 when it is first seen, and --from and --to say which
+   part of that a piece uses. Its layout sits with its page.
+
+     .paper  filled with the background, so what is behind it hides
+     .amber  the accent, filled      .lit    the accent, as a line
+     .soft   further away            .solid  filled with ink
+     .shows  fades in instead of being drawn
+   ========================================================== */
+
+.scene {
+  --from: 0;
+  --to: 1;
+  --paper: var(--bg);
+  max-width: none;
+  height: auto;
+  margin: 0;
+  transition-duration: calc(2 * var(--dur-slow));
+}
+
+.section--tint .scene { --paper: var(--tint); }
+:is(.night, .banner, .site-footer) .scene { --paper: var(--night); --hairline-strong: var(--night-hairline); }
+
+.scene * { --t: clamp(0, (var(--go) - var(--from)) / (var(--to) - var(--from)), 1); }
+
+.scene svg { display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; }
+.scene [pathLength] { stroke-dasharray: 1 1.1; stroke-dashoffset: calc(1 - var(--t)); }
+.scene .paper { fill: var(--paper); }
+.scene .solid { fill: currentColor; }
+.scene .soft  { stroke: var(--hairline-strong); }
+.scene .amber { fill: var(--amber); stroke: none; }
+.scene .lit   { stroke: var(--amber); }
+.scene .shows { opacity: var(--t); }
+
+/* Stars that would land among the words on a narrower screen */
+@media (max-width: 999px) {
+  .stars--wide { display: none; }
+}
+
+/* Shown smaller, the line is kept as heavy as it was */
+@media (max-width: 640px) {
+  :is(.scene--cord, .scene--shelf, .scene--story, .scene--sizes) svg { stroke-width: 2.7; }
+}
+
+/* ==========================================================
+   Tabs
+   One row of choices, one picked: the portfolio filters, the
+   ship's rooms, the case study views. site.js adds the amber
+   marker that slides to the picked one; until then the picked tab
+   carries its own fill.
+   ========================================================== */
+
+.tabs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  margin-left: -.7rem;   /* the first word lines up with the text */
+}
+
+.tabs[hidden] { display: none; }
+
+.tab {
+  position: relative;
+  min-height: 2.75rem;
+  padding: .3rem .7rem;
+  color: var(--ink-soft);
+  transition: color var(--dur-mid) var(--ease-out);
+}
+
+.tab:hover { color: var(--ink); }
+.tab:is([aria-pressed="true"], [aria-selected="true"]) { background: var(--amber); color: var(--night); }
+.tab-marker ~ .tab { background: none !important; }
+
+.tab-marker { position: absolute; top: 0; left: 0; background: var(--amber); }
+
+.tabs.is-moving .tab-marker {
+  transition: transform var(--dur-mid) var(--ease-out), width var(--dur-mid) var(--ease-out);
+}
+
+@media (max-width: 640px) {
+  .tabs { gap: 0; margin-left: -.5rem; font-size: var(--fs-small); }
+  .tab { padding-inline: .5rem; }
+}
+
+/* What a tab brings in */
+@keyframes arrive { from { opacity: 0; transform: translateY(.75rem); } }
+
+/* ==========================================================
+   Choices
+   Ruled answers to pick from: the homepage question, the call
+   flow, the course question, the component list. Each one steps
+   in when pointed at; on night it also turns amber.
+   ========================================================== */
+
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+  min-height: 4rem;
+  padding: .75rem 0;
+  border-top: 1px solid var(--hairline-strong);
+  line-height: 1.25;
+  text-align: left;
+  transition: color var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out),
+              padding var(--dur-mid) var(--ease-out);
+}
+
+.choice:last-child { border-bottom: 1px solid var(--hairline-strong); }
+.choice:hover { padding-left: .875rem; }
+.night .choice:hover { color: var(--amber); }
+.choice .icon { font-size: 1.125rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .choice:hover { padding-left: 0; }
+}
+
+/* ==========================================================
+   Speech
+   Words to say out loud. The outline is one line with a corner
+   pulled down towards whoever is talking.
+   ========================================================== */
+
+.speech { max-width: 38rem; }
+
+.speech-words {
+  position: relative;
+  margin-bottom: 1.75rem;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid currentColor;
+  border-bottom-color: transparent;
+  font-size: var(--fs-lead);
+  line-height: 1.35;
+}
+
+.speech-words::before,
+.speech-words::after { content: ""; position: absolute; bottom: -2px; }
+
+/* The bottom edge, open where the tail starts */
+.speech-words::before { left: calc(1.5rem + 1.25rem); right: -2px; height: 2px; background: currentColor; }
+
+.speech-words::after {
+  left: -2px;
+  bottom: -1.25rem;
+  width: calc(1.5rem + 1.25rem + 2px);
+  height: 1.25rem;
+  background:
+    linear-gradient(currentColor 0 0) 0 0 / 1.5rem 2px no-repeat,
+    linear-gradient(currentColor 0 0) 1.5rem 0 / 2px 100% no-repeat,
+    linear-gradient(to bottom right, transparent calc(50% - 1.5px), currentColor calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1.5px)) calc(1.5rem + 1px) 0 / 1.25rem 100% no-repeat;
+}
+
+.speech-who { color: var(--ink-soft); font-size: var(--fs-small); }
+
+/* ==========================================================
+   Rows that open
+   ========================================================== */
+
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+
+/* A plus whose upright closes up as the row opens */
+summary::after {
+  content: "";
+  display: inline-block;
+  width: .7em;
+  height: .7em;
+  margin-left: .5em;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 1.6px no-repeat,
+    linear-gradient(currentColor 0 0) center / 1.6px 100% no-repeat;
+  transition: background-size var(--dur-mid) var(--ease-out);
+}
+
+[open] > summary::after { background-size: 100% 1.6px, 1.6px 0; }
+
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size var(--dur-mid) var(--ease-out),
+              content-visibility var(--dur-mid) allow-discrete;
+}
+
+details[open]::details-content { block-size: auto; }
 
 /* ==========================================================
    Buttons
@@ -184,7 +517,7 @@ a.stage--photo:hover > img { transform: scale(1.03); }
   color: var(--night);
 }
 
-.split-knob svg { width: 1.5rem; }
+.split-knob svg { width: 1.375rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
 
 .split-range:focus-visible + .split-bar .split-knob {
   outline: 3px solid var(--on-night);
@@ -218,12 +551,12 @@ a.stage--photo:hover > img { transform: scale(1.03); }
   transition: opacity var(--dur-mid) var(--ease-out),
               transform var(--dur-mid) var(--ease-out),
               visibility var(--dur-mid),
+              border-color var(--dur-fast) var(--ease-out),
               color var(--dur-fast) var(--ease-out);
 }
 
 .to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
-.to-top:hover { color: var(--amber); }
-.to-top svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
+.to-top:hover { border-color: var(--amber); color: var(--amber); }
 
 @media (max-width: 480px) {
   .to-top { right: var(--sp-4); bottom: var(--sp-4); }

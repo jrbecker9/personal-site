@@ -34,7 +34,7 @@
   padding: .75rem 1.125rem;
   background: var(--night);
   color: var(--on-night);
-  font-size: 1rem;
+  font-size: var(--fs-small);
 }
 
 .cs-specimen__url {
@@ -53,20 +53,10 @@
    Showcase tabs
    ========================================================== */
 
-.cs-tab-bar { display: flex; flex-wrap: wrap; gap: .25rem .5rem; margin: 2.5rem 0 0 -.6rem; }
-
-.cs-tab {
-  padding: .3rem .6rem;
-  color: var(--ink-soft);
-  font-size: var(--fs-large);
-  letter-spacing: -.02em;
-}
-
-.cs-tab:hover { color: var(--ink); }
-.cs-tab.active { background: var(--amber); color: var(--night); }
+.cs-tab-bar { margin-top: 2.5rem; }
 
 .cs-panel { display: none; }
-.cs-panel.active { display: block; }
+.cs-panel.active { display: block; animation: arrive var(--dur-mid) var(--ease-out); }
 .cs-panel .stage-band { margin-top: 1.25rem; }
 
 /* ==========================================================
@@ -81,21 +71,11 @@
   margin-top: 1.25rem;
 }
 
-.comp-nav { border-bottom: 1px solid var(--hairline-strong); }
-
-.comp-nav-item {
-  width: 100%;
-  padding: .8rem .875rem;
-  border-top: 1px solid var(--hairline-strong);
-  text-align: left;
-  transition: background var(--dur-fast) var(--ease-out);
-}
-
-.comp-nav-item:hover { background: color-mix(in srgb, var(--raised) 50%, transparent); }
-.comp-nav-item.active { background: var(--amber); color: var(--night); }
+.comp-nav-item { min-height: 3.25rem; }
+.comp-nav-item.active { padding-inline: .875rem; background: var(--amber); color: var(--night); }
 
 .comp-panel { display: none; }
-.comp-panel.active { display: block; }
+.comp-panel.active { display: block; animation: arrive var(--dur-mid) var(--ease-out); }
 
 .comp-split {
   display: grid;
@@ -108,7 +88,7 @@
 
 /* What the code beside it draws: a light sample in both themes */
 .preview-pane { padding: .75rem 1.125rem 1.125rem; background: var(--stage-kb); color: var(--on-night); }
-.preview-pane__label { margin-bottom: .75rem; font-size: 1rem; }
+.preview-pane__label { margin-bottom: .75rem; font-size: var(--fs-small); }
 .preview-pane > .kb-live { padding: 1.125rem; background: var(--specimen-bg); color: var(--specimen-ink); }
 
 .reasons > * + * { margin-top: 1rem; }
@@ -127,7 +107,7 @@
   padding: .75rem 1.125rem;
   border-bottom: 1px solid var(--night-hairline);
   color: var(--night-soft);
-  font-size: 1rem;
+  font-size: var(--fs-small);
 }
 
 .code-viewer__body {
@@ -152,6 +132,107 @@
 .hl-num  { color: #FB923C; }
 .hl-str  { color: #6EE7B7; }
 .hl-kw   { color: #93C5FD; }
+
+/* ==========================================================
+   Lighthouse, on the knowledge base page
+   The sea is written like lines of text, and the beam comes round
+   to the one place you need. --rest is where it stops.
+   ========================================================== */
+
+.scene-band { position: relative; overflow: clip; }
+.scene-band .container { position: relative; z-index: 1; padding-top: var(--section); }
+
+.scene--lighthouse { --rest: -25deg; height: 30rem; }
+.scene--lighthouse svg { position: absolute; right: var(--bleed); bottom: 0; width: 82rem; }
+
+.scene--lighthouse .stars { stroke: var(--night-soft); stroke-width: 3; stroke-linecap: square; }
+.scene--lighthouse .sea { stroke: color-mix(in srgb, var(--on-night) 26%, var(--night)); }
+.scene--lighthouse .sea--lit { stroke: var(--amber); }
+
+.scene--lighthouse .beam {
+  transform: rotate(calc(16deg + (var(--rest) - 16deg) * var(--go)));
+  transform-origin: 1080px 100px;
+}
+
+.scene--lighthouse.is-following .beam { transition: transform var(--dur-page) var(--ease-out); }
+
+/* ==========================================================
+   A heading with a drawing beside it
+   ========================================================== */
+
+.pair--scene { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+.pair--scene + .comp-split { margin-top: clamp(3rem, 5.8vw, 5.25rem); }
+
+@media (max-width: 999px) {
+  .pair--scene { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Call flows: the cord off a headset gets into a knot, and comes out
+   as one straight line. The dot rides the line as it is drawn. */
+
+.scene--cord .cord { stroke-linejoin: round; }
+.scene--cord .cord-dot { transform: translate(628px, 150px); }
+
+@supports (offset-path: url("#cord")) {
+  .scene--cord .cord-dot { transform: none; offset-path: url("#cord"); offset-distance: calc(var(--t) * 100%); }
+}
+
+/* E-learning: one screen, from a wall of notes to the finished lesson */
+
+.scene--story {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem var(--column-gap);
+  margin-top: clamp(3rem, 5.8vw, 5.25rem);
+}
+
+.scene--story .on { stroke: var(--night); }
+.scene--story svg { opacity: calc(.2 + var(--t) * .8); }
+.scene--story .pencil { transform: translate(calc((var(--t) - 1) * 52px), calc((1 - var(--t)) * 6px)); }
+.scene--story .badge { transform: scale(calc(.4 + var(--t) * .6)) rotate(calc((1 - var(--t)) * -40deg)); transform-origin: 245px 136px; }
+
+/* Brand: the same mark all the way down, from a sign to a favicon */
+
+.scene--sizes { margin-top: clamp(3rem, 5.8vw, 5.25rem); }
+.scene--sizes .grid { stroke: var(--hairline); stroke-width: 1; }
+.scene--sizes .handles { fill: var(--paper); }
+.scene--sizes .step { opacity: var(--t); transform: translateX(calc((var(--t) - 1) * 2.5rem)); }
+
+@media (max-width: 999px) {
+  .scene--story { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* The band meets the section above, so only the foot needs room */
+.built { padding-bottom: var(--section); }
+
+/* On narrower screens the boat comes in and the beam comes round to it */
+@media (max-width: 999px) {
+  .scene--lighthouse { --rest: -40deg; }
+  .scene--lighthouse .boat { transform: translate(290px, 0); }
+}
+
+@media (max-width: 640px) {
+  .scene--lighthouse { --rest: -47deg; height: 25rem; }
+  .scene--lighthouse svg { right: -6rem; width: 70rem; }
+  .scene--lighthouse .boat { transform: translate(364px, 0); }
+
+  /* The sizes stand in two rows. These are drawing units, 346 across. */
+  .scene--sizes { aspect-ratio: 346 / 356; overflow: clip; }
+  .scene--sizes svg { width: 379.2%; }
+  .size--rays  { display: none; }
+  .size--grid  { scale: .62; translate: 0 -10px; }
+  .size--sign  { scale: .56; translate: -13px -19px; }
+  .size--slide { scale: .62; translate: -429px 162px; }
+  .size--badge { scale: .8;  translate: -604px 171px; }
+  .size--phone { scale: .8;  translate: -627px 171px; }
+  .size--tab   { scale: .72; translate: -558px 179px; }
+  .size--dot   { translate: -950px 166px; }
+}
+
+@media print {
+  .built { padding-bottom: .3in; }
+  .scene-band .container { padding: .3in .3in 0; }
+}
 
 /* ==========================================================
    Smaller screens

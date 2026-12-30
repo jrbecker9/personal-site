@@ -29,13 +29,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/tokens.css?v=20261230-11">
-  <link rel="stylesheet" href="css/base.css?v=20261230-11">
-  <link rel="stylesheet" href="css/components.css?v=20261230-11">
-  <link rel="stylesheet" href="css/layout.css?v=20261230-11">
-  <link rel="stylesheet" href="css/pages.css?v=20261230-11">
-  <link rel="stylesheet" href="css/print.css?v=20261230-11" media="print">
+  <link rel="stylesheet" href="css/tokens.css?v=20261230-24">
+  <link rel="stylesheet" href="css/base.css?v=20261230-24">
+  <link rel="stylesheet" href="css/components.css?v=20261230-24">
+  <link rel="stylesheet" href="css/layout.css?v=20261230-24">
+  <link rel="stylesheet" href="css/pages.css?v=20261230-24">
+  <link rel="stylesheet" href="css/print.css?v=20261230-24" media="print">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- In the head so it is ready before the first paint, for the move between pages -->
+  <script src="site.js?v=20261230-24" defer blocking="render"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -48,15 +50,58 @@
       <a href="/resume">R&eacute;sum&eacute;</a>
     </nav>
     <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
-      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05z"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4L3.5 4.9zm13.5 13.5l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM19.1 3.5l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1zM5.6 17l1.4 1.4-2.1 2.1-1.4-1.4L5.6 17zM1 11h3v2H1v-2zm19 0h3v2h-3v-2z"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.2A8.7 8.7 0 0 1 9.8 3.8a8.7 8.7 0 1 0 10.4 10.4z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></svg>
     </button>
   </header>
 
-  <header class="banner">
+  <header class="banner banner--scene banner--ridge">
     <div class="container">
       <h1>Beyond the desk</h1>
       <p class="banner-lead">Mostly photography and a science fiction project I have been building for years.</p>
+    </div>
+    <div class="mark scene scene--ridge" aria-hidden="true">
+      <svg viewBox="0 0 1312 440" focusable="false">
+        <path class="stars" d="M-1200 150h.01M-980 60h.01M-760 210h.01M-560 90h.01M-330 40h.01M-140 150h.01M60 -40h.01M250 -75h.01M640 150h.01M752 118h.01M1122 128h.01M1260 170h.01M1390 60h.01M1480 150h.01M1600 40h.01M1740 130h.01M1900 70h.01M2050 170h.01"/>
+        <path class="stars stars--wide" d="M560 -55h.01M700 62h.01M800 30h.01M1200 70h.01"/>
+        <circle class="amber moon" cx="975" cy="222" r="104"/>
+        <path class="paper far" d="M-1500 372C-1458.3 368.7 -1336.7 353 -1250 352C-1163.3 351 -1071.7 367.3 -980 366C-888.3 364.7 -793.3 344.3 -700 344C-606.7 343.7 -510 364.7 -420 364C-330 363.3 -243.3 342 -160 340C-76.7 338 3.3 355 80 352C156.7 349 235 330.7 300 322C365 313.3 416.7 301 470 300C523.3 299 571.7 320.7 620 316C668.3 311.3 713.3 283 760 272C806.7 261 853.3 249.7 900 250C946.7 250.3 993.3 276.3 1040 274C1086.7 271.7 1131.7 246 1180 236C1228.3 226 1276.7 212.3 1330 214C1383.3 215.7 1438.3 245 1500 246C1561.7 247 1625 217.3 1700 220C1775 222.7 1866.7 258.7 1950 262C2033.3 265.3 2075 238.7 2200 240C2325 241.3 2616.7 265 2700 270V460H-1500Z"/>
+        <path class="paper mid" d="M-1500 392C-1441.7 390 -1266.7 380 -1150 380C-1033.3 380 -916.7 392.3 -800 392C-683.3 391.7 -563.3 378.3 -450 378C-336.7 377.7 -221.7 390.7 -120 390C-18.3 389.3 76.7 380.3 160 374C243.3 367.7 313.3 354.7 380 352C446.7 349.3 503.3 361.7 560 358C616.7 354.3 670 333.3 720 330C770 326.7 811.7 340 860 338C908.3 336 960 320 1010 318C1060 316 1106.7 330.7 1160 326C1213.3 321.3 1270 293.7 1330 290C1390 286.3 1448.3 305.3 1520 304C1591.7 302.7 1680 281 1760 282C1840 283 1910 307.7 2000 310C2090 312.3 2183.3 296 2300 296C2416.7 296 2633.3 307.7 2700 310V460H-1500Z"/>
+        <!-- a camera on its tripod, for the light -->
+        <g>
+          <path d="M712 352L735 272L760 352M735 272V352"/>
+          <path class="paper" d="M708 240H722L727 232H743L748 240H762V270H708ZM762 246H782V264H762Z"/>
+          <path d="M716 247H724"/>
+        </g>
+        <path class="paper near" d="M-1500 410C-1400 409.7 -1083.3 407.7 -900 408C-716.7 408.3 -550 412.7 -400 412C-250 411.3 -110 407.3 0 404C110 400.7 181.7 397 260 392C338.3 387 403.3 380 470 374C536.7 368 601.7 360 660 356C718.3 352 770 351 820 350C870 349 911.7 350 960 350C1008.3 350 1065 349 1110 350C1155 351 1193.3 352.3 1230 356C1266.7 359.7 1285 367.7 1330 372C1375 376.3 1421.7 383 1500 382C1578.3 381 1683.3 365.7 1800 366C1916.7 366.3 2050 382.3 2200 384C2350 385.7 2616.7 377.3 2700 376V460H-1500Z"/>
+        <!-- two dogs and two cats -->
+        <g class="pet" transform="translate(912 352)">
+          <path class="tail" d="M-24 -4C-52 -2 -66 -20 -56 -36C-48 -48 -34 -42 -38 -32"/>
+          <path class="paper" d="M-27 0C-43 -3 -42 -31 -30 -49C-23 -60 -21 -67 -20 -76C-26 -84 -26 -96 -20 -104L-23 -129L-5 -114C-1 -115 4 -115 7 -113L17 -127L20 -106L43 -95C48 -92 47 -85 42 -83L25 -79C20 -76 20 -70 22 -64C24 -58 27 -54 30 -49C42 -31 43 -3 27 0Z"/>
+          <path class="solid" d="M38 -97C44 -97.5 48.5 -94 47 -89.5C43 -88.5 39 -92 38 -97Z"/>
+          <path d="M-12 0C-10 -16 -18 -27 -31 -29M12 0C10 -16 18 -27 31 -29"/>
+        </g>
+        <g class="pet" transform="translate(1012 351)">
+          <path class="tail" d="M22 -4C44 -4 56 -12 52 -30"/>
+          <path class="paper" d="M-25 0C-40 -3 -39 -29 -28 -46C-21 -57 -18 -63 -17 -72C-9 -76 9 -76 17 -72C18 -63 21 -57 28 -46C39 -29 40 -3 25 0Z"/>
+          <g class="tilt">
+            <path class="paper" d="M-19 -80C-25 -92 -20 -110 0 -112C20 -110 25 -92 19 -80C12 -69 -12 -69 -19 -80Z"/>
+            <path class="paper" d="M-15 -107C-30 -106 -36 -90 -30 -75C-22 -76 -18 -88 -15 -107ZM15 -107C30 -106 36 -90 30 -75C22 -76 18 -88 15 -107Z"/>
+          </g>
+          <path d="M-11 0C-9 -15 -17 -25 -29 -27M11 0C9 -15 17 -25 29 -27"/>
+        </g>
+        <g class="pet" transform="translate(1098 351)">
+          <path class="tail" d="M16 -3C38 -3 46 -14 40 -26C35 -37 44 -46 52 -40"/>
+          <path class="paper" d="M-19 0C-33 -4 -31 -27 -20 -40C-15 -45 -13 -48 -13 -51C-18 -56 -19 -64 -16 -70L-18 -86L-7 -78C-2 -79 2 -79 7 -78L18 -86L16 -70C19 -64 18 -56 13 -51C13 -48 15 -45 20 -40C31 -27 33 -4 19 0Z"/>
+        </g>
+        <!-- and there is always one who watches you instead -->
+        <g class="pet" transform="translate(824 351) scale(.94)">
+          <path class="tail" d="M-16 -3C-38 -3 -46 -14 -40 -26C-35 -37 -44 -46 -52 -40"/>
+          <path class="paper" d="M-19 0C-33 -4 -31 -27 -20 -40C-15 -45 -13 -48 -13 -51C-18 -56 -19 -64 -16 -70L-18 -86L-7 -78C-2 -79 2 -79 7 -78L18 -86L16 -70C19 -64 18 -56 13 -51C13 -48 15 -45 20 -40C31 -27 33 -4 19 0Z"/>
+          <path d="M-6 0V-22M6 0V-22M-3 -57H3L0 -54Z"/>
+          <path class="amber eyes" d="M-11 -64C-9 -68 -5 -68 -3 -63C-6 -61 -9 -61 -11 -64ZM11 -64C9 -68 5 -68 3 -63C6 -61 9 -61 11 -64Z"/>
+        </g>
+      </svg>
     </div>
   </header>
 
@@ -88,7 +133,7 @@
             <img class="split-layer split-img" src="images/gallery-8.jpg" width="1600" height="1143" loading="lazy" decoding="async" alt="Tower Bridge in London seen from across the Thames on a sunny day">
             <div class="split-layer split-layer--top"><img class="split-img" src="images/gallery-8.jpg" width="1600" height="1143" loading="lazy" decoding="async" alt=""></div>
             <input class="split-range" type="range" min="0" max="100" value="50" aria-label="Slide between black and white and color">
-            <div class="split-bar" aria-hidden="true"><span class="split-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+            <div class="split-bar" aria-hidden="true"><span class="split-knob"><svg viewBox="0 0 24 14" focusable="false"><path d="M7 1L1 7l6 6M17 1l6 6-6 6"/></svg></span></div>
           </div>
           <figcaption>Tower Bridge, London.</figcaption>
         </figure>
@@ -136,7 +181,7 @@
       </div>
     </section>
 
-    <section class="section heliofall">
+    <section class="section heliofall night">
       <div class="container">
         <h2 class="big">Heliofall</h2>
         <p class="lead">A long-form military science fiction project built around grounded constraints.</p>
@@ -144,21 +189,25 @@
 
       <figure class="ship">
         <div class="ship-stage">
-          <span class="sun" aria-hidden="true"></span>
+          <div class="world"><img src="images/heliofall-world.jpg" width="2880" height="1356" loading="lazy" decoding="async" alt=""></div>
           <div class="ship-camera">
-            <img src="images/heliofall-cruiser.jpg" width="2400" height="600" loading="lazy" decoding="async" alt="A long gray warship cut open along its side, showing dozens of lit rooms on fourteen decks: fuel tanks at the bow, a bridge, a theater full of people, a hangar with three landing craft, reactors and engines">
-            <img class="ship-detail" data-src="images/heliofall-cruiser-detail.jpg" width="6144" height="1536" alt="">
+            <div class="ship-cut">
+              <img src="images/heliofall-cruiser.jpg" width="2400" height="600" loading="lazy" decoding="async" alt="A long gray warship cut open along its side, showing dozens of lit rooms on fourteen decks: fuel tanks at the bow, a bridge, a theater full of people, a hangar with three landing craft, reactors and engines">
+              <img class="ship-detail" data-src="images/heliofall-cruiser-detail.jpg" width="6144" height="1536" alt="">
+            </div>
+            <div class="ship-hull"><img src="images/heliofall-hull.jpg" width="2400" height="600" loading="lazy" decoding="async" alt=""></div>
           </div>
         </div>
         <figcaption class="container">
-          <div class="ship-rooms" role="group" aria-label="Look inside the ship" hidden>
-            <button class="ship-room" type="button" aria-pressed="true" data-x=".5" data-y=".5" data-zoom="1" data-note="A heavy cruiser cut open from bow to engines: 280 meters long, 940 people. Pick a room to look inside.">Whole ship</button>
-            <button class="ship-room" type="button" aria-pressed="false" data-x=".405" data-y=".405" data-zoom="5.5" data-note="The bridge is three decks high. The commodore leads the squadron from the gallery.">Bridge</button>
-            <button class="ship-room" type="button" aria-pressed="false" data-x=".512" data-y=".345" data-zoom="5.5" data-note="The theater seats 160. It takes seven showings before everybody aboard has seen the film.">Theater</button>
-            <button class="ship-room" type="button" aria-pressed="false" data-x=".529" data-y=".507" data-zoom="5" data-note="Three landers in the hangar. Eight marines stand ready beside it, day and night.">Hangar</button>
-            <button class="ship-room" type="button" aria-pressed="false" data-x=".415" data-y=".65" data-zoom="5" data-note="The shells for the big guns are all kept in one place, nine meters under the bridge.">Magazine</button>
-            <button class="ship-room" type="button" aria-pressed="false" data-x=".806" data-y=".475" data-zoom="5" data-note="The faster-than-light drive, with a pair of reactors on either side.">FTL drive</button>
-            <button class="ship-room" type="button" aria-pressed="false" data-x=".918" data-y=".48" data-zoom="4.5" data-note="The main engines. One is cut open, with people at work inside it.">Engines</button>
+          <div class="ship-rooms tabs" role="group" aria-label="Look inside the ship" hidden>
+            <button class="ship-room tab" type="button" aria-pressed="true" data-x=".5" data-y=".5" data-zoom="1" data-note="A heavy cruiser cut open from bow to engines: 280 meters long, 940 people. Pick a room to look inside.">Whole ship</button>
+            <button class="ship-room tab" type="button" aria-pressed="false" data-hull data-x=".5" data-y=".5" data-zoom="1" data-note="The same cruiser from outside, with the armor on.">Outside</button>
+            <button class="ship-room tab" type="button" aria-pressed="false" data-x=".405" data-y=".405" data-zoom="5.5" data-note="The bridge is three decks high. The commodore leads the squadron from the gallery.">Bridge</button>
+            <button class="ship-room tab" type="button" aria-pressed="false" data-x=".512" data-y=".345" data-zoom="5.5" data-note="The theater seats 160. It takes seven showings before everybody aboard has seen the film.">Theater</button>
+            <button class="ship-room tab" type="button" aria-pressed="false" data-x=".529" data-y=".507" data-zoom="5" data-note="Three landers in the hangar. Eight marines stand ready beside it, day and night.">Hangar</button>
+            <button class="ship-room tab" type="button" aria-pressed="false" data-x=".415" data-y=".65" data-zoom="5" data-note="The shells for the big guns are all kept in one place, nine meters under the bridge.">Magazine</button>
+            <button class="ship-room tab" type="button" aria-pressed="false" data-x=".806" data-y=".475" data-zoom="5" data-note="The faster-than-light drive, with a pair of reactors on either side.">FTL drive</button>
+            <button class="ship-room tab" type="button" aria-pressed="false" data-x=".918" data-y=".48" data-zoom="4.5" data-note="The main engines. One is cut open, with people at work inside it.">Engines</button>
           </div>
           <p class="ship-note" aria-live="polite">A heavy cruiser cut open from bow to engines: 280 meters long, 940 people.</p>
         </figcaption>
@@ -183,7 +232,7 @@
             <img class="split-layer split-img" src="images/heliofall-street-drill.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="The same passage during a boarding drill: the crowd is gone, heavy doors are closing, and two marines in powered armor hold the passage while crew stand against the wall">
             <div class="split-layer split-layer--top"><img class="split-img" src="images/heliofall-street-day.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A ship's main passage on an ordinary day, busy with crew carrying gear, making repairs and passing through"></div>
             <input class="split-range" type="range" min="0" max="100" value="50" aria-label="Slide between an ordinary day and a boarding drill">
-            <div class="split-bar" aria-hidden="true"><span class="split-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+            <div class="split-bar" aria-hidden="true"><span class="split-knob"><svg viewBox="0 0 24 14" focusable="false"><path d="M7 1L1 7l6 6M17 1l6 6-6 6"/></svg></span></div>
           </div>
           <figcaption>The Street, the same ship's main passage: an ordinary day on the left, a boarding drill on the right.</figcaption>
         </figure>
@@ -218,8 +267,44 @@
 
     <section class="section">
       <div class="container">
-        <h2 class="big">Reading &amp; ideas</h2>
-        <p class="lead">Spaceships are cool. The deeper draw is fiction that takes its world seriously: how power works, how systems fail, and how people adapt when technology changes the rules.</p>
+        <div class="shelf">
+          <div>
+            <h2 class="big">Reading &amp; ideas</h2>
+            <p class="lead">Spaceships are cool. The deeper draw is fiction that takes its world seriously: how power works, how systems fail, and how people adapt when technology changes the rules.</p>
+          </div>
+          <div class="mark scene scene--shelf" aria-hidden="true">
+            <svg viewBox="0 0 640 259" focusable="false">
+              <!-- a rocket for a bookend -->
+              <g class="rocket" transform="translate(0 8)">
+                <path class="paper" d="M78 196L56 222V250L78 236ZM118 196L140 222V250L118 236Z"/>
+                <path class="paper" d="M98 74C116 98 122 126 122 158C122 192 118 216 112 236H84C78 216 74 192 74 158C74 126 80 98 98 74Z"/>
+                <path d="M82 112H114M76 204H120M98 196V250"/>
+                <circle class="paper" cx="98" cy="146" r="11"/><circle class="amber" cx="98" cy="146" r="5"/>
+                <path d="M86 236L82 248H114L110 236M98 74V60"/>
+              </g>
+              <g class="book" style="--from: 0.00; --to: 0.45"><path class="paper" d="M150 258V108h30V258Z"/><path d="M150 126h30M150 236h30"/><path stroke-width="4" d="M165 142V198"/></g>
+              <g class="book" style="--from: 0.04; --to: 0.49"><path class="paper" d="M180 258V130h22V258Z"/><path d="M180 146h22M180 154h22"/><path stroke-width="4" d="M191 168V218"/></g>
+              <g class="book" style="--from: 0.08; --to: 0.53"><path class="paper" d="M202 258V86h38V258Z"/><path d="M202 104h38M202 110h38M202 228h38M202 234h38"/><path d="M212 132h18v18h-18z"/><path stroke-width="4" d="M221 166V206"/></g>
+              <g class="book" style="--from: 0.12; --to: 0.57"><path class="paper" d="M240 258V118h18V258Z"/><path stroke-width="4" d="M249 136V218"/></g>
+              <g class="book" style="--from: 0.16; --to: 0.61"><path class="paper" d="M258 258V98h26V258Z"/><path d="M258 114h26M258 238h26"/><path stroke-width="4" d="M271 130V188"/></g>
+              <g class="book" style="--from: 0.20; --to: 0.65"><path class="amber" d="M284 258V72h30V258Z"/><path class="on" d="M284 90h30M284 98h30M284 236h30"/><path class="on" stroke-width="4" d="M299 116V188"/></g>
+              <g class="book" style="--from: 0.24; --to: 0.69"><path class="paper" d="M314 258V112h24V258Z"/><path d="M314 128h24M314 134h24M314 232h24"/><path stroke-width="4" d="M326 150V202"/></g>
+              <g class="book" style="--from: 0.28; --to: 0.73"><path class="paper" d="M338 258V124h34V258Z"/><path d="M338 140h34M338 238h34"/><circle cx="355" cy="170" r="8"/><path stroke-width="4" d="M355 194V222"/></g>
+              <!-- one that never stays up -->
+              <g class="leaning"><path class="paper" d="M394 258V118h26V258Z"/><path d="M394 134h26M394 236h26"/><path stroke-width="4" d="M407 152V206"/></g>
+              <!-- and somebody asleep on the big ones -->
+              <path class="paper" d="M452 258V230H628V258ZM462 230V206H616V230ZM456 206V178H604V206Z"/>
+              <path d="M470 230V258M480 230V258M606 230V258M476 206V230M596 206V230M470 178V206M590 178V206"/>
+              <path stroke-width="4" d="M510 244H566M506 218H546M504 192H552"/>
+              <g class="cat">
+                <path class="paper" d="M462 178C450 156 466 128 502 122C540 114 584 126 594 152C598 164 596 174 590 178Z"/>
+                <path class="paper" d="M556 178C538 176 534 158 542 148L540 130L554 139C560 137 566 137 572 139L586 130L584 148C592 158 588 176 570 178Z"/>
+                <path d="M549 158C551 161 555 161 557 158M569 158C571 161 575 161 577 158M561 165H565L563 167ZM468 172C486 184 520 176 534 176"/>
+                <path class="tail" d="M464 172C446 178 440 196 446 212C450 222 442 230 436 224"/>
+              </g>
+            </svg>
+          </div>
+        </div>
 
         <div class="rows rows--spaced">
           <article class="row">
@@ -275,6 +360,11 @@
 
   <footer class="site-footer">
     <div class="container">
+      <div class="mark scene scene--cans" aria-hidden="true">
+        <svg class="can" viewBox="0 0 76 60" focusable="false"><path d="M15 4L62 8C68 16 68 44 62 52L15 56M33 5.6C41 16 41 44 33 54.4M41 6.2C49 17 49 43 41 53.8"/><ellipse cx="15" cy="30" rx="10" ry="26"/><path d="M19 11C12 18 12 42 19 49"/></svg>
+        <span class="string"><svg viewBox="0 0 100 48" preserveAspectRatio="none" focusable="false"><path vector-effect="non-scaling-stroke" d="M0 1Q50 89 100 1"/></svg><span class="voice"></span></span>
+        <svg class="can can--far" viewBox="0 0 76 60" focusable="false"><path d="M15 4L62 8C68 16 68 44 62 52L15 56M33 5.6C41 16 41 44 33 54.4M41 6.2C49 17 49 43 41 53.8"/><ellipse cx="15" cy="30" rx="10" ry="26"/><path d="M19 11C12 18 12 42 19 49"/></svg>
+      </div>
       <h2>Let&rsquo;s connect.</h2>
       <div class="footer-contact">
         <a class="link" href="mailto:contact@jesserbecker.com">contact@jesserbecker.com</a>
@@ -286,28 +376,25 @@
   </footer>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
-    <button class="lightbox-close" type="button" aria-label="Close photo viewer">&times;</button>
+    <button class="lightbox-close" type="button" aria-label="Close photo viewer"><span class="icon icon--close"></span></button>
     <figure class="lightbox-figure">
       <img src="" alt="">
       <figcaption class="lightbox-caption"></figcaption>
     </figure>
   </div>
 
-  <script src="site.js?v=20261230-11"></script>
-  <script src="split.js?v=20261230-11"></script>
+  <script src="split.js?v=20261230-24"></script>
   <script>
     (function () {
       // Drag between black and white and color
       new Split(document.querySelector('.bridge-split'), {
         rest: 50,
-        slow: { pull: 40, drag: 12 },
         describe: function (at) { return at > 55 ? 'Mostly black and white' : at < 45 ? 'Mostly color' : 'Half black and white, half color'; }
       }).sweepFrom(94);
 
       // Drag between an ordinary day aboard ship and a drill
       new Split(document.querySelector('.street-split'), {
         rest: 50,
-        slow: { pull: 40, drag: 12 },
         describe: function (at) { return at > 55 ? 'Mostly the ordinary day' : at < 45 ? 'Mostly the boarding drill' : 'Half ordinary day, half boarding drill'; }
       }).sweepFrom(94);
 
@@ -318,6 +405,7 @@
         var note = document.querySelector('.ship-note');
         var rooms = Array.prototype.slice.call(document.querySelectorAll('.ship-room'));
         var whole = rooms[0];
+        var outside = rooms[1];
 
         function aim(x, y, zoom) {
           stage.style.setProperty('--x', x);
@@ -327,12 +415,14 @@
 
         function show(room) {
           // The full-size picture is only fetched once someone looks closer
-          if (room !== whole && !detail.src) {
+          if (room !== whole && room !== outside && !detail.src) {
             detail.addEventListener('load', function () { detail.classList.add('is-ready'); });
             detail.src = detail.dataset.src;
           }
           rooms.forEach(function (r) { r.setAttribute('aria-pressed', String(r === room)); });
-          stage.classList.toggle('is-close', room !== whole);
+          stage.classList.remove('is-arriving');
+          stage.classList.toggle('is-close', room !== whole && room !== outside);
+          stage.classList.toggle('is-whole', room === outside);
           aim(room.dataset.x, room.dataset.y, room.dataset.zoom);
           note.textContent = room.dataset.note;
         }
@@ -348,19 +438,23 @@
           var far = function (r) {
             return Math.hypot(r.dataset.x * box.width - (e.clientX - box.left), r.dataset.y * box.height - (e.clientY - box.top));
           };
-          show(rooms.slice(1).sort(function (a, b) { return far(a) - far(b); })[0]);
+          show(rooms.slice(2).sort(function (a, b) { return far(a) - far(b); })[0]);
         });
 
-        // Starts close in and pulls back as the ship scrolls into view,
-        // while the sun goes down behind it
+        // Starts close in on the hull and pulls back as the ship scrolls
+        // into view, the world turning below. Then the hull fades away.
         if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        aim(.47, .45, 2.6);
-        stage.classList.add('is-day');
+        aim(.4, .46, 2.6);
+        stage.classList.add('is-arriving', 'is-whole');
         new IntersectionObserver(function (entries, observer) {
           if (!entries[0].isIntersecting) return;
           observer.disconnect();
-          stage.classList.remove('is-day');
-          if (!stage.classList.contains('is-close')) aim(.5, .5, 1);
+          if (!stage.classList.contains('is-arriving')) return;   // somebody has already picked a room
+          stage.classList.remove('is-arriving');
+          aim(.5, .5, 1);
+          setTimeout(function () {
+            if (outside.getAttribute('aria-pressed') !== 'true') stage.classList.remove('is-whole');
+          }, 1900);   // once the camera has settled (--dur-slow)
         }, { threshold: .6 }).observe(stage);
       })();
     })();

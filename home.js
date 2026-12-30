@@ -1,7 +1,7 @@
 /* ==========================================================
    Jesse Becker - Personal Site  |  home.js
-   The homepage only: its three dividers, the opening
-   question, and the course question. The page works without
+   The homepage only: its three dividers, the opening question,
+   the career line, and the course question. The page works without
    this file: the four opening answers are ordinary links.
    ========================================================== */
 
@@ -32,13 +32,11 @@
     // The new article wipes in over the old one, far enough to read its title
     new Split(document.querySelector('.kb-split'), {
       rest: window.matchMedia('(max-width: 640px)').matches ? 76 : 60,
-      slow: { pull: 40, drag: 12 },
       describe: function (at) { return at > 65 ? 'Mostly after' : at < 35 ? 'Mostly before' : 'Part after, part before'; }
     }).sweepFrom(6);
 
     new Split(document.querySelector('.gull-split'), {
-      rest: 0,
-      slow: { pull: 9, drag: 6 }
+      rest: 0
     }).sweepFrom(100);
 
     return hero;
@@ -68,7 +66,7 @@
   function flow(title) {
     return {
       side: BUILD, title: title,
-      img: 'images/home-callflow.jpg', alt: 'Call-flow tool asking what the customer is contacting us about',
+      img: 'images/home-callflow.jpg', alt: 'Call-flow tool asking how old a purchase is, beside a map of every way the call can end',
       text: 'It walks an agent to the right action while the customer is still on the line.',
       cta: 'Try the full demo', href: '/case-study-callflows'
     };
@@ -126,7 +124,7 @@
     var body = document.querySelector('.ask-body');
     var steps = document.querySelector('.ask-steps');
     var title = body.querySelector('.ask-title');
-    var chevron = body.querySelector('.ask-row svg');
+    var chevron = body.querySelector('.ask-row .icon');
     var trail = [];
 
     title.tabIndex = -1;
@@ -139,14 +137,18 @@
         return option.label;
       });
 
-      pathEl.textContent = labels.join('  \u203a  ');
+      pathEl.textContent = '';
+      labels.forEach(function (label, i) {
+        if (i) pathEl.appendChild(make('span', 'icon icon--next icon--path'));
+        pathEl.appendChild(make('span', '', label));
+      });
       title.textContent = node.title;
       while (title.nextSibling) body.removeChild(title.nextSibling);
 
       if (node.options) {
         var list = make('div');
         node.options.forEach(function (option, i) {
-          var row = make('button', 'ask-row');
+          var row = make('button', 'ask-row choice');
           row.type = 'button';
           row.appendChild(make('span', '', option.label));
           row.appendChild(chevron.cloneNode(true));
@@ -182,7 +184,7 @@
       if (!motion.matches && body.animate) {
         body.animate(
           [{ transform: 'translateX(' + direction * 36 + 'px)' }, { transform: 'none' }],
-          { duration: 420, easing: 'cubic-bezier(.2,.9,.25,1)' }
+          { duration: 350, easing: 'cubic-bezier(.2,.7,.2,1)' }   // --dur-mid, --ease-out
         );
       }
     }
@@ -190,6 +192,132 @@
     steps.querySelector('[data-back]').addEventListener('click', function () { go(trail.slice(0, -1), -1); });
     steps.querySelector('[data-restart]').addEventListener('click', function () { go([], -1); });
     render();
+  }
+
+  /* -- The career line ------------------------------------- */
+  /* Worked out as distance along the line and distance across it,
+     then laid on its side or stood up to suit the screen. */
+
+  function initCareer() {
+    var career = document.querySelector('.career');
+    var box = career.querySelector('.career-line');
+    var stops = Array.prototype.slice.call(career.querySelectorAll('.career-stop'));
+    var upright = window.matchMedia('(max-width: 999px)');
+    var R = 10;
+
+    box.innerHTML =
+      '<svg focusable="false"><defs>' +
+      '<clipPath id="career-clip"><rect x="0" y="0"/></clipPath>' +
+      '<linearGradient id="career-fade" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
+      '<mask id="career-mask" maskUnits="userSpaceOnUse" x="0" y="0"><rect fill="url(#career-fade)"/></mask></defs>' +
+      '<path class="career-rest" mask="url(#career-mask)"/><path class="career-done" clip-path="url(#career-clip)"/>' +
+      '<circle class="career-dot" r="' + R + '"/></svg>';
+    career.classList.add('is-drawn');
+
+    var svg = box.firstChild;
+    var clip = svg.querySelector('clipPath rect');
+    var mask = svg.querySelector('mask');
+    var fade = svg.querySelector('linearGradient');
+    var rest = svg.querySelector('.career-rest');
+    var done = svg.querySelector('.career-done');
+    var dot = svg.querySelector('.career-dot');
+    var last = stops.length - 1;
+    var places = [], apart, base, at = 0, goal = 0, frame = 0;
+
+    function set(el, values) { Object.keys(values).forEach(function (k) { el.setAttribute(k, values[k]); }); }
+    function point(along, across) { return upright.matches ? [R + across, along] : [along, base - across]; }
+
+    function measure() {
+      var frameBox = career.getBoundingClientRect();
+      var tall = upright.matches;
+      apart = parseFloat(getComputedStyle(career).getPropertyValue('--apart')) *
+              parseFloat(getComputedStyle(document.documentElement).fontSize);
+      base = R + apart * last;
+      places = stops.map(function (stop) {
+        if (!tall) return stop.getBoundingClientRect().left - frameBox.left + R;
+        var when = stop.firstElementChild.getBoundingClientRect();
+        return when.top - frameBox.top + when.height / 2;
+      });
+
+      // On its side the line runs to the edge of the screen
+      var end = tall ? frameBox.height : document.documentElement.clientWidth - frameBox.left;
+      var size = tall ? { width: 2 * R + apart * last, height: end } : { width: end, height: base + R };
+      set(svg, size);
+      set(mask, size);
+      set(mask.firstChild, size);
+      set(clip, size);
+
+      var d = places.map(function (place, i) {
+        var from = i ? [point(place - 2 * apart, (i - 1) * apart), point(place - apart, i * apart)] : [point(place, 0)];
+        return 'M' + from.concat([point(end, i * apart)]).map(function (p) { return p.join(' '); }).join('L');
+      }).join('');
+      rest.setAttribute('d', d);
+      done.setAttribute('d', d);
+
+      var a = point(places[last] + (end - places[last]) * .35, 0), b = point(end, 0);
+      set(fade, { x1: tall ? 0 : a[0], x2: tall ? 0 : b[0], y1: tall ? a[1] : 0, y2: tall ? b[1] : 0 });
+    }
+
+    // `at` counts in stops: 1.5 is halfway from the second to the third
+    function paint() {
+      var i = Math.min(last - 1, Math.floor(at));
+      var along = places[i] + (places[i + 1] - places[i]) * (at - i);
+      var across = 0;
+      places.forEach(function (place, n) {
+        if (n) across += Math.max(0, Math.min(1, (along - place + 2 * apart) / apart)) * apart;
+      });
+      var p = point(along, across);
+      set(dot, { cx: p[0], cy: p[1] });
+      clip.setAttribute(upright.matches ? 'height' : 'width', along);
+      stops.forEach(function (stop, n) {
+        Array.prototype.forEach.call(stop.children, function (el) { el.style.opacity = at > n - .08 ? '' : '.55'; });
+      });
+    }
+
+    function travel(to, ms, ease) {
+      cancelAnimationFrame(frame);
+      goal = to;
+      var from = at, start = performance.now();
+      (function step(now) {
+        var t = Math.max(0, Math.min(1, (now - start) / ms));
+        at = from + (to - from) * ease(t);
+        paint();
+        if (t < 1) frame = requestAnimationFrame(step);
+      })(start);
+    }
+
+    // --ease-slow for the one trip along it, --ease-out when asked
+    function glide(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2; }
+    function answer(t) { return 1 - Math.pow(1 - t, 3); }
+
+    function rests() { cancelAnimationFrame(frame); at = goal = last; paint(); }
+
+    measure();
+    // The section for its height, the page for the edge the lines run to
+    var sizes = new ResizeObserver(function () { measure(); paint(); });
+    sizes.observe(career);
+    sizes.observe(document.documentElement);
+    window.addEventListener('beforeprint', rests);
+
+    if (motion.matches) { rests(); return; }
+    paint();
+
+    var played = false;
+    new IntersectionObserver(function (entries, observer) {
+      if (!entries[0].isIntersecting) return;
+      observer.disconnect();
+      played = true;
+      travel(last, 2400, glide);
+    }, { rootMargin: '0px 0px -30% 0px' }).observe(stops[0]);
+
+    stops.forEach(function (stop, i) {
+      stop.addEventListener('pointerenter', function (e) {
+        if (played && e.pointerType === 'mouse') travel(i, 600, answer);
+      });
+    });
+    career.addEventListener('pointerleave', function () {
+      if (played && goal !== last) travel(last, 600, answer);
+    });
   }
 
   /* -- The course question --------------------------------- */
@@ -214,5 +342,6 @@
   }
 
   initAsk(initSplits());
+  initCareer();
   initQuiz();
 })();
