@@ -4,20 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Knowledge Base Design System | Jesse Becker</title>
-  <meta name="description" content="Case study: custom CSS component system built for a KnowledgeOwl knowledge management system (KMS), improving information density, scannability, and frontline usability.">
+  <meta name="description" content="Case study: a design language for a KnowledgeOwl knowledge base, built so frontline agents can look away mid-call, come back, and find their place.">
   <meta name="keywords" content="Knowledge Management, KMS Administration, KnowledgeOwl, Performance Support, Information Design, Content Governance, Knowledge Base Design System, Enablement, HTML, CSS">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://jesserbecker.com/case-study-kb">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Jesse Becker">
   <meta property="og:title" content="Knowledge Base Design System | Case Study">
-  <meta property="og:description" content="A custom CSS component library built for a KnowledgeOwl knowledge base - turning plain articles into a scannable information system. 700+ lines of CSS, 15+ components, zero dependencies.">
+  <meta property="og:description" content="A design language for a KnowledgeOwl knowledge base, built so agents can look away mid-call, come back, and find their place. 25+ components, no framework.">
   <meta property="og:url" content="https://jesserbecker.com/case-study-kb">
   <meta property="og:image" content="https://jesserbecker.com/images/headshot.jpg">
   <meta property="og:image:alt" content="Knowledge base design system case study by Jesse Becker">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Knowledge Base Design System | Case Study">
-  <meta name="twitter:description" content="A custom CSS component library built for a KnowledgeOwl knowledge base - turning plain articles into a scannable information system.">
+  <meta name="twitter:description" content="A design language for a KnowledgeOwl knowledge base, built so agents can look away mid-call, come back, and find their place.">
   <meta name="twitter:image" content="https://jesserbecker.com/images/headshot.jpg">
   <meta name="twitter:image:alt" content="Knowledge base design system case study by Jesse Becker">
   <meta name="theme-color" content="#0D1820">
@@ -29,12 +29,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="css/tokens.css?v=20261230-3">
-  <link rel="stylesheet" href="css/base.css?v=20261230-3">
-  <link rel="stylesheet" href="css/components.css?v=20261230-3">
-  <link rel="stylesheet" href="css/layout.css?v=20261230-3">
-  <link rel="stylesheet" href="css/print.css?v=20261230-3" media="print">
-  <link rel="stylesheet" href="case-study.css?v=20261230-3">
+  <link rel="stylesheet" href="css/tokens.css?v=20261230-10">
+  <link rel="stylesheet" href="css/base.css?v=20261230-10">
+  <link rel="stylesheet" href="css/components.css?v=20261230-10">
+  <link rel="stylesheet" href="css/layout.css?v=20261230-10">
+  <link rel="stylesheet" href="css/print.css?v=20261230-10" media="print">
+  <link rel="stylesheet" href="case-study.css?v=20261230-10">
+  <link rel="stylesheet" href="kb-components.css?v=20261230-10">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -57,7 +58,7 @@
     <div class="container">
       <p class="banner-path"><a href="/portfolio">Portfolio</a> &rsaquo; Knowledge Management System</p>
       <h1>Knowledge Base Design System</h1>
-      <p class="banner-lead">A custom CSS component library built for a KnowledgeOwl knowledge base - turning plain article text into a scannable, visually structured information system used by frontline operations staff.</p>
+      <p class="banner-lead">Lighthouse is the design language I built for a KnowledgeOwl knowledge base. It shows frontline agents where they are and what to do next, at a glance, in the middle of a call.</p>
       <p class="banner-note">Anonymized portfolio sample. Names, URLs, pricing, and policy details are fictionalized.</p>
     </div>
   </header>
@@ -74,27 +75,27 @@
           </div>
           <div class="row">
             <p class="row-label">The Approach</p>
-            <h3 class="name">A modular component library</h3>
-            <p>Designed and built a complete CSS component system injected via KnowledgeOwl's custom CSS field. Components are written as reusable HTML snippets that any article author can insert - no coding knowledge required.</p>
+            <h3 class="name">A design language, not just a stylesheet</h3>
+            <p>The first version gave authors reusable components. Lighthouse, the second, adds the rules that hold them together: what each color means, when to use a number or an icon, and what belongs at the top of every page.</p>
           </div>
           <div class="row">
             <p class="row-label">The Outcome</p>
             <h3 class="name">Faster, more consistent lookups</h3>
-            <p>Articles became immediately scannable. Color-coded alerts, structured steps, and collapsible sections let agents locate the exact information they need in seconds - during active calls, without reading full articles.</p>
+            <p>Articles became immediately scannable. In the new layout the first choice sits at the top, each step has its own card, and the page ends with who to go to next. Agents can find the detail they need during the call, without reading the whole page.</p>
           </div>
         </div>
         <div class="figures">
           <div>
-            <p class="figure">700+</p>
-            <p>Lines of CSS written</p>
-          </div>
-          <div>
-            <p class="figure">15+</p>
+            <p class="figure">25+</p>
             <p>Reusable components</p>
           </div>
           <div>
+            <p class="figure">8</p>
+            <p>Accent colors, each readable on white and on its own tint</p>
+          </div>
+          <div>
             <p class="figure">Zero</p>
-            <p>Dependencies or frameworks</p>
+            <p>Frameworks or build steps</p>
           </div>
           <div>
             <p class="figure">Live</p>
@@ -122,16 +123,16 @@
           <div class="cs-specimen">
             <div class="cs-specimen__label">
               <span>Live sample</span>
-              <span class="cs-specimen__url">support.apexpro.io/knowledge-base/subscription-tiers-access</span>
+              <span class="cs-specimen__url">support.apexpro.example/plans-and-account-access</span>
             </div>
             <div class="cs-specimen__body">
               <iframe src="kb-sample.html"
-                      title="Sample KB Article - Apex Pro Subscription & Access Guide"
+                      title="Sample article: Apex Pro plans and account access"
                       loading="lazy"></iframe>
             </div>
           </div>
           <p class="note specimen-note">
-            Scrollable article preview with fictional content demonstrating the component system in context
+            A working article for a fictional company. Scroll it, tick off a step, or pick a branch.
           </p>
         </div>
 
@@ -140,126 +141,136 @@
           <div class="comp-explorer">
 
             <nav class="comp-nav" aria-label="Component list">
-              <button class="comp-nav-item active" data-comp="headers" type="button" aria-pressed="true" aria-controls="comp-headers">
-                Section Headers
+              <button class="comp-nav-item active" data-comp="picks" type="button" aria-pressed="true" aria-controls="comp-picks">
+                Choice Cards
               </button>
-              <button class="comp-nav-item" data-comp="cards" type="button" aria-pressed="false" aria-controls="comp-cards">
-                Info Cards
+              <button class="comp-nav-item" data-comp="callouts" type="button" aria-pressed="false" aria-controls="comp-callouts">
+                Callouts
               </button>
               <button class="comp-nav-item" data-comp="steps" type="button" aria-pressed="false" aria-controls="comp-steps">
                 Guided Steps
               </button>
+              <button class="comp-nav-item" data-comp="branches" type="button" aria-pressed="false" aria-controls="comp-branches">
+                If and Then
+              </button>
               <button class="comp-nav-item" data-comp="table" type="button" aria-pressed="false" aria-controls="comp-table">
                 Data Tables
               </button>
-              <button class="comp-nav-item" data-comp="tier" type="button" aria-pressed="false" aria-controls="comp-tier">
-                Tier Comparison
+              <button class="comp-nav-item" data-comp="handoff" type="button" aria-pressed="false" aria-controls="comp-handoff">
+                Hand-off
               </button>
             </nav>
 
             <div>
 
-              <div class="comp-panel active" id="comp-headers">
+              <div class="comp-panel active" id="comp-picks">
                 <div class="comp-split">
                   <div class="code-viewer">
                     <div class="code-viewer__header">
-                      <div class="code-viewer__filename">
-                        <span>kb-section-header.html</span>
-                      </div>
+                      <div class="code-viewer__filename">kb-choices.html</div>
                       <span class="code-viewer__badge">HTML</span>
                     </div>
                     <div class="code-viewer__body"><pre
-><span class="hl-cm">&lt;!-- Standard header --&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"kb-sec kb-swipe--peach"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"kb-sec__label"</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;i</span> <span class="hl-attr">class</span>=<span class="hl-val">"fa-regular fa-tag"</span><span class="hl-tag">&gt;&lt;/i&gt;</span>
-    Plans &amp; Pricing
-  <span class="hl-tag">&lt;/div&gt;</span>
-  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"kb-sec__title"</span><span class="hl-tag">&gt;</span>
-    What We Sell
-  <span class="hl-tag">&lt;/div&gt;</span>
-<span class="hl-tag">&lt;/div&gt;</span>
+><span class="hl-cm">&lt;!-- One accent, one icon and one key word per
+     choice, so nobody has to read all four --&gt;</span>
+<span class="hl-tag">&lt;a</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-pick lh-a-blue"</span> <span class="hl-attr">href</span>=<span class="hl-val">"#plans"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;i</span> <span class="hl-attr">class</span>=<span class="hl-val">"fa-solid fa-layer-group lh-icon"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/i</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-pick__name"</span><span class="hl-tag">&gt;</span>Compare the
+    <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-pick__key"</span><span class="hl-tag">&gt;</span>plans<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-pick__sub"</span><span class="hl-tag">&gt;</span>Prices and what each one includes<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
 
-<span class="hl-cm">&lt;!-- Available swipe colors --&gt;</span>
-<span class="hl-cm">&lt;!-- kb-swipe--peach    (warm amber) --&gt;</span>
-<span class="hl-cm">&lt;!-- kb-swipe--blue     (cobalt)     --&gt;</span>
-<span class="hl-cm">&lt;!-- kb-swipe--mint     (green)      --&gt;</span>
-<span class="hl-cm">&lt;!-- kb-swipe--lavender (purple)     --&gt;</span>
-<span class="hl-cm">&lt;!-- kb-swipe--gray     (neutral)    --&gt;</span>
+<span class="hl-tag">&lt;a</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-pick lh-a-mint"</span> <span class="hl-attr">href</span>=<span class="hl-val">"#login"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;i</span> <span class="hl-attr">class</span>=<span class="hl-val">"fa-solid fa-key lh-icon"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/i</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-pick__name"</span><span class="hl-tag">&gt;</span>Get back into their
+    <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-pick__key"</span><span class="hl-tag">&gt;</span>account<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-pick__sub"</span><span class="hl-tag">&gt;</span>Send a new login link<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+
+<span class="hl-tag">&lt;a</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-pick lh-a-gold"</span> <span class="hl-attr">href</span>=<span class="hl-val">"#refunds"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;i</span> <span class="hl-attr">class</span>=<span class="hl-val">"fa-solid fa-rotate-left lh-icon"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/i</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-pick__name"</span><span class="hl-tag">&gt;</span>Ask for a
+    <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-pick__key"</span><span class="hl-tag">&gt;</span>refund<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-pick__sub"</span><span class="hl-tag">&gt;</span>The window for each product<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
 </pre></div>
                   </div>
                   <div class="preview-pane">
                     <div class="preview-pane__label">Live render</div>
                     <div class="kb-live">
-                      <div class="kb-sec kb-swipe--peach" style="margin:0 0 16px">
-                        <div class="kb-sec__label">Plans &amp; Pricing</div>
-                        <div class="kb-sec__title">What We Sell</div>
-                      </div>
-                      <div class="kb-sec kb-swipe--blue" style="margin:0 0 16px">
-                        <div class="kb-sec__label">Website &amp; Access</div>
-                        <div class="kb-sec__title">Key URLs &amp; Login</div>
-                      </div>
-                      <div class="kb-sec kb-swipe--mint" style="margin:0 0 16px">
-                        <div class="kb-sec__label">Refund Policy</div>
-                        <div class="kb-sec__title">By Product</div>
-                      </div>
-                      <div class="kb-sec kb-swipe--lavender" style="margin:0">
-                        <div class="kb-sec__label">Escalation</div>
-                        <div class="kb-sec__title">Who to Contact</div>
-                      </div>
+                      <a class="lh-pick lh-a-blue" href="#plans">
+                        <i class="fa-solid fa-layer-group lh-icon" aria-hidden="true"></i>
+                        <span class="lh-pick__name">Compare the
+                          <span class="lh-pick__key">plans</span></span>
+                        <span class="lh-pick__sub">Prices and what each one includes</span>
+                      </a>
+                      <a class="lh-pick lh-a-mint" href="#login">
+                        <i class="fa-solid fa-key lh-icon" aria-hidden="true"></i>
+                        <span class="lh-pick__name">Get back into their
+                          <span class="lh-pick__key">account</span></span>
+                        <span class="lh-pick__sub">Send a new login link</span>
+                      </a>
+                      <a class="lh-pick lh-a-gold" href="#refunds">
+                        <i class="fa-solid fa-rotate-left lh-icon" aria-hidden="true"></i>
+                        <span class="lh-pick__name">Ask for a
+                          <span class="lh-pick__key">refund</span></span>
+                        <span class="lh-pick__sub">The window for each product</span>
+                      </a>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div class="comp-panel" id="comp-cards">
+              <div class="comp-panel" id="comp-callouts">
                 <div class="comp-split">
                   <div class="code-viewer">
                     <div class="code-viewer__header">
-                      <div class="code-viewer__filename">kb-info-cards.html</div>
+                      <div class="code-viewer__filename">kb-callouts.html</div>
                       <span class="code-viewer__badge">HTML</span>
                     </div>
                     <div class="code-viewer__body"><pre
-><span class="hl-cm">&lt;!-- Tip / best-practice --&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"tip-card"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"tip-label"</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;i</span> <span class="hl-attr">class</span>=<span class="hl-val">"fa-solid fa-lightbulb"</span><span class="hl-tag">&gt;&lt;/i&gt;</span>
-  <span class="hl-tag">&lt;/span&gt;</span>
-  <span class="hl-tag">&lt;strong&gt;</span>Pro tip<span class="hl-tag">&lt;/strong&gt;</span> - Content here.
-<span class="hl-tag">&lt;/div&gt;</span>
+><span class="hl-cm">&lt;!-- The color carries the meaning:
+     blue informs, gold cautions,
+     mint allows, red stops --&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-callout lh-a-blue"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;i</span> <span class="hl-attr">class</span>=<span class="hl-val">"fa-solid fa-circle-info lh-icon"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/i</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-callout__title"</span><span class="hl-tag">&gt;</span>There are no passwords<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+  Customers log in with an emailed link.
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 
-<span class="hl-cm">&lt;!-- Alert / warning --&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"alert-card"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"alert-label"</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;i</span> <span class="hl-attr">class</span>=<span class="hl-val">"fa-solid fa-triangle-exclamation"</span><span class="hl-tag">&gt;&lt;/i&gt;</span>
-  <span class="hl-tag">&lt;/span&gt;</span>
-  <span class="hl-tag">&lt;strong&gt;</span>Warning<span class="hl-tag">&lt;/strong&gt;</span> - Content here.
-<span class="hl-tag">&lt;/div&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-callout lh-a-gold"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;i</span> <span class="hl-attr">class</span>=<span class="hl-val">"fa-solid fa-triangle-exclamation lh-icon"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/i</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-callout__title"</span><span class="hl-tag">&gt;</span>Check the order first<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+  Prices differ from one customer to the next.
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 
-<span class="hl-cm">&lt;!-- Info / informational --&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"info-card"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"info-label"</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;i</span> <span class="hl-attr">class</span>=<span class="hl-val">"fa-solid fa-circle-info"</span><span class="hl-tag">&gt;&lt;/i&gt;</span>
-  <span class="hl-tag">&lt;/span&gt;</span>
-  <span class="hl-tag">&lt;strong&gt;</span>Note<span class="hl-tag">&lt;/strong&gt;</span> - Content here.
-<span class="hl-tag">&lt;/div&gt;</span>
-
-<span class="hl-cm">&lt;!-- Did you know --&gt;</span>
-<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"dyk-card"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"dyk-label"</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;i</span> <span class="hl-attr">class</span>=<span class="hl-val">"fa-solid fa-circle-question"</span><span class="hl-tag">&gt;&lt;/i&gt;</span>
-  <span class="hl-tag">&lt;/span&gt;</span>
-  <span class="hl-tag">&lt;strong&gt;</span>Did you know?<span class="hl-tag">&lt;/strong&gt;</span> - Content here.
-<span class="hl-tag">&lt;/div&gt;</span>
+<span class="hl-cm">&lt;!-- --strong is for the few things
+     nobody may miss: one per view --&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-callout lh-callout--strong lh-a-red"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;i</span> <span class="hl-attr">class</span>=<span class="hl-val">"fa-solid fa-hand lh-icon"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/i</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-callout__title"</span><span class="hl-tag">&gt;</span>Change nothing and hand off<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+  The client is moving these accounts by hand.
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 </pre></div>
                   </div>
                   <div class="preview-pane">
                     <div class="preview-pane__label">Live render</div>
                     <div class="kb-live">
-                      <div class="tip-card"><span class="tip-label"><i class="fa-solid fa-lightbulb"></i></span><strong>Pro tip</strong> - Verify pricing against the customer's order confirmation before quoting.</div>
-                      <div class="alert-card"><span class="alert-label"><i class="fa-solid fa-triangle-exclamation"></i></span><strong>Escalate immediately</strong> - Do not process this refund independently.</div>
-                      <div class="info-card"><span class="info-label"><i class="fa-solid fa-circle-info"></i></span><strong>Note</strong> - Recordings are provided case-by-case; do not guarantee access.</div>
-                      <div class="dyk-card"><span class="dyk-label"><i class="fa-solid fa-circle-question"></i></span><strong>Common confusion</strong> - Two separate $99 charges can appear on the same order.</div>
+                      <div class="lh-callout lh-a-blue">
+                        <i class="fa-solid fa-circle-info lh-icon" aria-hidden="true"></i>
+                        <span class="lh-callout__title">There are no passwords</span>
+                        Customers log in with an emailed link.
+                      </div>
+                      <div class="lh-callout lh-a-gold">
+                        <i class="fa-solid fa-triangle-exclamation lh-icon" aria-hidden="true"></i>
+                        <span class="lh-callout__title">Check the order first</span>
+                        Prices differ from one customer to the next.
+                      </div>
+                      <div class="lh-callout lh-callout--strong lh-a-red">
+                        <i class="fa-solid fa-hand lh-icon" aria-hidden="true"></i>
+                        <span class="lh-callout__title">Change nothing and hand off</span>
+                        The client is moving these accounts by hand.
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -273,42 +284,117 @@
                       <span class="code-viewer__badge">HTML</span>
                     </div>
                     <div class="code-viewer__body"><pre
-><span class="hl-cm">&lt;!-- Auto-numbered step list.
-     CSS handles all counter logic -
-     authors just write &lt;li&gt; items. --&gt;</span>
-
-<span class="hl-tag">&lt;ol</span> <span class="hl-attr">class</span>=<span class="hl-val">"kb-steps"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;li&gt;</span>
-    Navigate to <span class="hl-tag">&lt;code&gt;</span>app.apexpro.io/admin<span class="hl-tag">&lt;/code&gt;</span>
-    and enter the admin key.
-  <span class="hl-tag">&lt;/li&gt;</span>
-  <span class="hl-tag">&lt;li&gt;</span>
-    Enter the customer's email address
-    as it appears on their order.
-  <span class="hl-tag">&lt;/li&gt;</span>
-  <span class="hl-tag">&lt;li&gt;</span>
-    Select the correct tier and
-    any applicable add-ons.
-  <span class="hl-tag">&lt;/li&gt;</span>
-  <span class="hl-tag">&lt;li&gt;</span>
-    Generate and send the link.
-    Valid for <span class="hl-tag">&lt;strong&gt;</span>6 hours<span class="hl-tag">&lt;/strong&gt;</span>.
-  <span class="hl-tag">&lt;/li&gt;</span>
-<span class="hl-tag">&lt;/ol&gt;</span>
-
-<span class="hl-cm">&lt;!-- CSS does all the styling.
-     No classes needed on &lt;li&gt;. --&gt;</span>
+><span class="hl-cm">&lt;!-- One step, one card. Click a number to tick
+     it off, and the next step gets the ring. --&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-step lh-step--lite"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-step__num"</span><span class="hl-tag">&gt;</span>1<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-step__body"</span><span class="hl-tag">&gt;</span>Enter the email address
+    on the order.<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-step lh-step--lite"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-step__num"</span><span class="hl-tag">&gt;</span>2<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-step__body"</span><span class="hl-tag">&gt;</span>Choose their plan, then any
+    add-ons they bought.<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-step lh-step--lite"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-step__num"</span><span class="hl-tag">&gt;</span>3<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-step__body"</span><span class="hl-tag">&gt;</span>Select
+    <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-ui"</span><span class="hl-tag">&gt;</span>Generate link<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>. It works
+    for <span class="hl-tag">&lt;strong</span><span class="hl-tag">&gt;</span>6 hours<span class="hl-tag">&lt;/strong</span><span class="hl-tag">&gt;</span>.<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 </pre></div>
                   </div>
                   <div class="preview-pane">
                     <div class="preview-pane__label">Live render</div>
                     <div class="kb-live">
-                      <ol class="kb-steps">
-                        <li>Navigate to <code>app.apexpro.io/admin</code> and enter the admin key.</li>
-                        <li>Enter the customer's email address as it appears on their order.</li>
-                        <li>Select the correct tier and any applicable add-ons.</li>
-                        <li>Generate and send the link. Valid for <strong>6 hours</strong>.</li>
-                      </ol>
+                      <div class="lh-step lh-step--lite">
+                        <span class="lh-step__num">1</span>
+                        <div class="lh-step__body">Enter the email address
+                          on the order.</div>
+                      </div>
+                      <div class="lh-step lh-step--lite">
+                        <span class="lh-step__num">2</span>
+                        <div class="lh-step__body">Choose their plan, then any
+                          add-ons they bought.</div>
+                      </div>
+                      <div class="lh-step lh-step--lite">
+                        <span class="lh-step__num">3</span>
+                        <div class="lh-step__body">Select
+                          <span class="lh-ui">Generate link</span>. It works
+                          for <strong>6 hours</strong>.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="comp-panel" id="comp-branches">
+                <div class="comp-split">
+                  <div class="code-viewer">
+                    <div class="code-viewer__header">
+                      <div class="code-viewer__filename">kb-if-then.html</div>
+                      <span class="code-viewer__badge">HTML</span>
+                    </div>
+                    <div class="code-viewer__body"><pre
+><span class="hl-cm">&lt;!-- Every branch of a decision in one block.
+     Click a row to keep your place in it. --&gt;</span>
+<span class="hl-tag">&lt;table</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-if"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;tbody</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;tr</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;td</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-if__when"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-if__label"</span><span class="hl-tag">&gt;</span>If<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+      The link has expired<span class="hl-tag">&lt;/td</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;td</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-if__then"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-if__label"</span><span class="hl-tag">&gt;</span>Then<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+      Send another one.<span class="hl-tag">&lt;/td</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;/tr</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;tr</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;td</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-if__when"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-if__label"</span><span class="hl-tag">&gt;</span>If<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+      The page keeps reloading<span class="hl-tag">&lt;/td</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;td</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-if__then"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-if__label"</span><span class="hl-tag">&gt;</span>Then<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+      Ask them to clear their cookies.<span class="hl-tag">&lt;/td</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;/tr</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;tr</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;td</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-if__when"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-if__label"</span><span class="hl-tag">&gt;</span>If<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+      Their plan is missing<span class="hl-tag">&lt;/td</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;td</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-if__then"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-if__label"</span><span class="hl-tag">&gt;</span>Then<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+      Look for a second email address.<span class="hl-tag">&lt;/td</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;/tr</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;/tbody</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/table</span><span class="hl-tag">&gt;</span>
+</pre></div>
+                  </div>
+                  <div class="preview-pane">
+                    <div class="preview-pane__label">Live render</div>
+                    <div class="kb-live">
+                      <table class="lh-if"><tbody>
+                        <tr>
+                          <td class="lh-if__when">
+                            <span class="lh-if__label">If</span>
+                            The link has expired</td>
+                          <td class="lh-if__then">
+                            <span class="lh-if__label">Then</span>
+                            Send another one.</td>
+                        </tr>
+                        <tr>
+                          <td class="lh-if__when">
+                            <span class="lh-if__label">If</span>
+                            The page keeps reloading</td>
+                          <td class="lh-if__then">
+                            <span class="lh-if__label">Then</span>
+                            Ask them to clear their cookies.</td>
+                        </tr>
+                        <tr>
+                          <td class="lh-if__when">
+                            <span class="lh-if__label">If</span>
+                            Their plan is missing</td>
+                          <td class="lh-if__then">
+                            <span class="lh-if__label">Then</span>
+                            Look for a second email address.</td>
+                        </tr>
+                      </tbody></table>
                     </div>
                   </div>
                 </div>
@@ -322,46 +408,52 @@
                       <span class="code-viewer__badge">HTML</span>
                     </div>
                     <div class="code-viewer__body"><pre
-><span class="hl-cm">&lt;!-- Add kb-table--striped for
-     zebra-stripe rows. --&gt;</span>
-
-<span class="hl-tag">&lt;table</span> <span class="hl-attr">class</span>=<span class="hl-val">"kb-table kb-table--striped"</span><span class="hl-tag">&gt;</span>
-  <span class="hl-tag">&lt;thead&gt;</span>
-    <span class="hl-tag">&lt;tr&gt;</span>
-      <span class="hl-tag">&lt;th&gt;</span>Product<span class="hl-tag">&lt;/th&gt;</span>
-      <span class="hl-tag">&lt;th&gt;</span>Policy<span class="hl-tag">&lt;/th&gt;</span>
-      <span class="hl-tag">&lt;th&gt;</span>Notes<span class="hl-tag">&lt;/th&gt;</span>
-    <span class="hl-tag">&lt;/tr&gt;</span>
-  <span class="hl-tag">&lt;/thead&gt;</span>
-  <span class="hl-tag">&lt;tbody&gt;</span>
-    <span class="hl-tag">&lt;tr&gt;</span>
-      <span class="hl-tag">&lt;td&gt;&lt;strong&gt;</span>Standard<span class="hl-tag">&lt;/strong&gt;&lt;/td&gt;</span>
-      <span class="hl-tag">&lt;td&gt;</span>30-day full refund<span class="hl-tag">&lt;/td&gt;</span>
-      <span class="hl-tag">&lt;td&gt;</span>Original payment method.<span class="hl-tag">&lt;/td&gt;</span>
-    <span class="hl-tag">&lt;/tr&gt;</span>
-    <span class="hl-tag">&lt;tr&gt;</span>
-      <span class="hl-tag">&lt;td&gt;&lt;strong&gt;</span>Professional<span class="hl-tag">&lt;/strong&gt;&lt;/td&gt;</span>
-      <span class="hl-tag">&lt;td&gt;</span>30-day full refund<span class="hl-tag">&lt;/td&gt;</span>
-      <span class="hl-tag">&lt;td&gt;</span>Original payment method.<span class="hl-tag">&lt;/td&gt;</span>
-    <span class="hl-tag">&lt;/tr&gt;</span>
-    <span class="hl-tag">&lt;tr&gt;</span>
-      <span class="hl-tag">&lt;td&gt;&lt;strong&gt;</span>Members<span class="hl-tag">&lt;/strong&gt;&lt;/td&gt;</span>
-      <span class="hl-tag">&lt;td&gt;</span>TBD - escalate<span class="hl-tag">&lt;/td&gt;</span>
-      <span class="hl-tag">&lt;td&gt;</span>Try retention first.<span class="hl-tag">&lt;/td&gt;</span>
-    <span class="hl-tag">&lt;/tr&gt;</span>
-  <span class="hl-tag">&lt;/tbody&gt;</span>
-<span class="hl-tag">&lt;/table&gt;</span>
+><span class="hl-cm">&lt;!-- data-label repeats the heading, so in a
+     narrow window each row stacks and still
+     makes sense --&gt;</span>
+<span class="hl-tag">&lt;table</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-table"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;thead</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;tr</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;th</span><span class="hl-tag">&gt;</span>Feature<span class="hl-tag">&lt;/th</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;th</span><span class="hl-tag">&gt;</span>Standard<span class="hl-tag">&lt;/th</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;th</span><span class="hl-tag">&gt;</span>Pro<span class="hl-tag">&lt;/th</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/tr</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;/thead</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;tbody</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;tr</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;td</span> <span class="hl-attr">data-label</span>=<span class="hl-val">"Feature"</span><span class="hl-tag">&gt;</span>Templates<span class="hl-tag">&lt;/td</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;td</span> <span class="hl-attr">data-label</span>=<span class="hl-val">"Standard"</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-pill lh-a-mint"</span><span class="hl-tag">&gt;</span>Included<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/td</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;td</span> <span class="hl-attr">data-label</span>=<span class="hl-val">"Pro"</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-pill lh-a-mint"</span><span class="hl-tag">&gt;</span>Included<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/td</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/tr</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;tr</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;td</span> <span class="hl-attr">data-label</span>=<span class="hl-val">"Feature"</span><span class="hl-tag">&gt;</span>API access<span class="hl-tag">&lt;/td</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;td</span> <span class="hl-attr">data-label</span>=<span class="hl-val">"Standard"</span><span class="hl-tag">&gt;</span>No<span class="hl-tag">&lt;/td</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;td</span> <span class="hl-attr">data-label</span>=<span class="hl-val">"Pro"</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-pill lh-a-mint"</span><span class="hl-tag">&gt;</span>Included<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/td</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;/tr</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;/tbody</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;/table</span><span class="hl-tag">&gt;</span>
 </pre></div>
                   </div>
                   <div class="preview-pane">
                     <div class="preview-pane__label">Live render</div>
                     <div class="kb-live">
-                      <table class="kb-table kb-table--striped">
-                        <thead><tr><th>Product</th><th>Policy</th><th>Notes</th></tr></thead>
+                      <table class="lh-table">
+                        <thead>
+                          <tr><th>Feature</th><th>Standard</th><th>Pro</th></tr>
+                        </thead>
                         <tbody>
-                          <tr><td><strong>Standard</strong></td><td>30-day full refund</td><td>Original payment method.</td></tr>
-                          <tr><td><strong>Professional</strong></td><td>30-day full refund</td><td>Original payment method.</td></tr>
-                          <tr><td><strong>Members</strong></td><td>TBD - escalate</td><td>Try retention first.</td></tr>
+                          <tr>
+                            <td data-label="Feature">Templates</td>
+                            <td data-label="Standard">
+                              <span class="lh-pill lh-a-mint">Included</span></td>
+                            <td data-label="Pro">
+                              <span class="lh-pill lh-a-mint">Included</span></td>
+                          </tr>
+                          <tr>
+                            <td data-label="Feature">API access</td>
+                            <td data-label="Standard">No</td>
+                            <td data-label="Pro">
+                              <span class="lh-pill lh-a-mint">Included</span></td>
+                          </tr>
                         </tbody>
                       </table>
                     </div>
@@ -369,76 +461,44 @@
                 </div>
               </div>
 
-              <div class="comp-panel" id="comp-tier">
+              <div class="comp-panel" id="comp-handoff">
                 <div class="comp-split">
                   <div class="code-viewer">
                     <div class="code-viewer__header">
-                      <div class="code-viewer__filename">kb-tier-compare.html</div>
+                      <div class="code-viewer__filename">kb-hand-off.html</div>
                       <span class="code-viewer__badge">HTML</span>
                     </div>
                     <div class="code-viewer__body"><pre
-><span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"kb-tier-compare"</span><span class="hl-tag">&gt;</span>
-
-  <span class="hl-cm">&lt;!-- Column headers --&gt;</span>
-  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"kb-tier-compare__head"</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"kb-tier-compare__head-blank"</span><span class="hl-tag">&gt;&lt;/div&gt;</span>
-    <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"kb-tier-compare__head-tier
-          kb-tier-compare__head-tier--silver"</span><span class="hl-tag">&gt;</span>
-      <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"kb-tier-compare__tier-name
-            kb-tier-compare__tier-name--silver"</span><span class="hl-tag">&gt;</span>
-        Standard
-      <span class="hl-tag">&lt;/div&gt;</span>
-    <span class="hl-tag">&lt;/div&gt;</span>
-    <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"kb-tier-compare__head-tier
-          kb-tier-compare__head-tier--gold"</span><span class="hl-tag">&gt;</span>
-      <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"kb-tier-compare__tier-name
-            kb-tier-compare__tier-name--gold"</span><span class="hl-tag">&gt;</span>
-        Professional
-      <span class="hl-tag">&lt;/div&gt;</span>
-    <span class="hl-tag">&lt;/div&gt;</span>
-  <span class="hl-tag">&lt;/div&gt;</span>
-
-  <span class="hl-cm">&lt;!-- Section label --&gt;</span>
-  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"kb-tier-compare__section"</span><span class="hl-tag">&gt;</span>
-    Core features
-  <span class="hl-tag">&lt;/span&gt;</span>
-
-  <span class="hl-cm">&lt;!-- Data row --&gt;</span>
-  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"kb-tier-compare__row"</span><span class="hl-tag">&gt;</span>
-    <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"kb-tier-compare__feature"</span><span class="hl-tag">&gt;</span>
-      API access
-    <span class="hl-tag">&lt;/div&gt;</span>
-    <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"kb-tier-compare__cell
-          kb-tier-compare__cell--no"</span><span class="hl-tag">&gt;</span>&amp;mdash;<span class="hl-tag">&lt;/div&gt;</span>
-    <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"kb-tier-compare__cell
-          kb-tier-compare__cell--yes"</span><span class="hl-tag">&gt;</span>
-      <span class="hl-tag">&lt;i</span> <span class="hl-attr">class</span>=<span class="hl-val">"fa-solid fa-check"</span><span class="hl-tag">&gt;&lt;/i&gt;</span>
-    <span class="hl-tag">&lt;/div&gt;</span>
-  <span class="hl-tag">&lt;/div&gt;</span>
-
-<span class="hl-tag">&lt;/div&gt;</span>
+><span class="hl-cm">&lt;!-- Who takes it from here, and what they need --&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-esc"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;i</span> <span class="hl-attr">class</span>=<span class="hl-val">"fa-solid fa-user-tie lh-icon"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/i</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-esc__label"</span><span class="hl-tag">&gt;</span>Send it to<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-esc__name"</span><span class="hl-tag">&gt;</span>Client Operations<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-esc__meta"</span><span class="hl-tag">&gt;</span>The order number<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-esc__meta"</span><span class="hl-tag">&gt;</span>What they were charged<span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-esc__links"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-cm">&lt;!-- Click to copy --&gt;</span>
+    <span class="hl-tag">&lt;a</span> <span class="hl-attr">class</span>=<span class="hl-val">"lh-copy"</span> <span class="hl-attr">role</span>=<span class="hl-val">"button"</span> <span class="hl-attr">href</span>=<span class="hl-val">"#comp-handoff"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;code</span><span class="hl-tag">&gt;</span>#apex-pro-support<span class="hl-tag">&lt;/code</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;i</span> <span class="hl-attr">class</span>=<span class="hl-val">"fa-solid fa-copy"</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/i</span><span class="hl-tag">&gt;</span><span class="hl-tag">&lt;/a</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;/span</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>
 </pre></div>
                   </div>
                   <div class="preview-pane">
                     <div class="preview-pane__label">Live render</div>
                     <div class="kb-live">
-                      <div class="kb-tier-compare">
-                        <div class="kb-tier-compare__head">
-                          <div class="kb-tier-compare__head-blank" style="padding:10px 12px;font-size:11px;color:#6B6F72;">Feature</div>
-                          <div class="kb-tier-compare__head-tier kb-tier-compare__head-tier--silver">
-                            <div class="kb-tier-compare__tier-name kb-tier-compare__tier-name--silver">Standard</div>
-                            <div class="kb-tier-compare__tier-price">$39-$99</div>
-                          </div>
-                          <div class="kb-tier-compare__head-tier kb-tier-compare__head-tier--gold">
-                            <div class="kb-tier-compare__tier-name kb-tier-compare__tier-name--gold">Professional</div>
-                            <div class="kb-tier-compare__tier-price">$99-$249</div>
-                          </div>
-                        </div>
-                        <span class="kb-tier-compare__section">Core features</span>
-                        <div class="kb-tier-compare__row"><div class="kb-tier-compare__feature">Template library</div><div class="kb-tier-compare__cell kb-tier-compare__cell--yes"><i class="fa-solid fa-check" aria-hidden="true"></i><span class="visually-hidden">Included</span></div><div class="kb-tier-compare__cell kb-tier-compare__cell--yes"><i class="fa-solid fa-check" aria-hidden="true"></i><span class="visually-hidden">Included</span></div></div>
-                        <div class="kb-tier-compare__row"><div class="kb-tier-compare__feature">API access &amp; webhooks</div><div class="kb-tier-compare__cell kb-tier-compare__cell--no"><span aria-hidden="true">&mdash;</span><span class="visually-hidden">Not included</span></div><div class="kb-tier-compare__cell kb-tier-compare__cell--yes"><i class="fa-solid fa-check" aria-hidden="true"></i><span class="visually-hidden">Included</span></div></div>
-                        <div class="kb-tier-compare__row kb-tier-compare__row--gold-only"><div class="kb-tier-compare__feature">White-label reports</div><div class="kb-tier-compare__cell kb-tier-compare__cell--no"><span aria-hidden="true">&mdash;</span><span class="visually-hidden">Not included</span></div><div class="kb-tier-compare__cell kb-tier-compare__cell--yes"><i class="fa-solid fa-check" aria-hidden="true"></i><span class="visually-hidden">Included</span></div></div>
-                        <div class="kb-tier-compare__row kb-tier-compare__row--gold-only"><div class="kb-tier-compare__feature">SLA guarantee (99.9%)</div><div class="kb-tier-compare__cell kb-tier-compare__cell--no"><span aria-hidden="true">&mdash;</span><span class="visually-hidden">Not included</span></div><div class="kb-tier-compare__cell kb-tier-compare__cell--yes"><i class="fa-solid fa-check" aria-hidden="true"></i><span class="visually-hidden">Included</span></div></div>
+                      <div class="lh-esc">
+                        <i class="fa-solid fa-user-tie lh-icon" aria-hidden="true"></i>
+                        <span class="lh-esc__label">Send it to</span>
+                        <span class="lh-esc__name">Client Operations</span>
+                        <span class="lh-esc__meta">The order number</span>
+                        <span class="lh-esc__meta">What they were charged</span>
+                        <span class="lh-esc__links">
+                              <a class="lh-copy" role="button" href="#comp-handoff">
+                            <code>#apex-pro-support</code>
+                            <i class="fa-solid fa-copy" aria-hidden="true"></i></a>
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -463,21 +523,25 @@
             <p>Reviewed existing articles with operations team members during live call simulations. Identified friction points: buried alerts, no visual hierarchy, no way to distinguish warnings from tips, inconsistent formatting across authors.</p>
           </div>
           <div class="row">
-            <h3 class="name">Component Design</h3>
-            <p>Sketched a component vocabulary based on agent information needs: procedural steps, caution flags, quick-reference tables, and tier comparisons. Designed for fast visual scanning, not linear reading.</p>
+            <h3 class="name">One Test to Pass</h3>
+            <p>An agent should be able to look away from an article, do something in another system, and come back to exactly where they left off. That test decided the numbered steps, the separate cards, the steady spacing, and the landmarks that look the same on every page.</p>
           </div>
           <div class="row">
-            <h3 class="name">CSS Implementation</h3>
-            <p>Built entirely in native CSS - no preprocessors, no frameworks. Injected via KnowledgeOwl's custom CSS field. Used CSS custom properties for consistent theming and easy color overrides by article authors.</p>
+            <h3 class="name">Color with a Job</h3>
+            <p>Blue informs, gold cautions, mint allows, and red stops. Every color is paired with an icon or a word, so the meaning never rests on color alone. A color that is only there to decorate comes out.</p>
+          </div>
+          <div class="row">
+            <h3 class="name">Built Around the Editor</h3>
+            <p>KnowledgeOwl's editor flattens grid layouts and often strips spacing, so side-by-side content is built on tables that stack in a narrow window. One shared stylesheet runs every article, which means a fix in one place reaches all of them.</p>
           </div>
           <div class="row">
             <h3 class="name">Author Documentation</h3>
-            <p>Wrote an internal style guide and HTML snippet library that lets non-technical content authors insert any component by copying a short code block - no CSS knowledge required to use the system.</p>
+            <p>Wrote the standard and a snippet for every component, so authors can copy a short block without knowing CSS. The components are starting points: if the content has to be cut or padded to fit one, it is the wrong one.</p>
           </div>
         </div>
         <div class="pair tools">
           <h2 class="name">Tech Stack</h2>
-          <p class="commas large"><span>CSS3 Custom Properties</span> <span>Semantic HTML5</span> <span>KnowledgeOwl</span> <span>Font Awesome 6</span> <span>Google Fonts (Poppins)</span> <span>CSS Grid &amp; Flexbox</span> <span>CSS Animations</span> <span>No build step - pure CSS</span></p>
+          <p class="commas large"><span>CSS3 Custom Properties</span> <span>Semantic HTML5</span> <span>KnowledgeOwl</span> <span>Font Awesome 6</span> <span>Google Fonts (Poppins)</span> <span>CSS Animations</span> <span>Vanilla JavaScript</span> <span>No build step</span></p>
         </div>
 
       </div>
@@ -507,7 +571,8 @@
       <p class="footer-copyright">&copy; <span class="year"></span> Jesse Becker. All rights reserved.</p>
     </div>
   </footer>
-  <script src="site.js?v=20261230-3"></script>
-  <script src="case-study.js?v=20261230-3"></script>
+  <script src="site.js?v=20261230-10"></script>
+  <script src="case-study.js?v=20261230-10"></script>
+  <script src="kb-components.js?v=20261230-10"></script>
 </body>
 </html>

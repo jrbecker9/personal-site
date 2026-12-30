@@ -52,8 +52,8 @@
 
   var KB = {
     side: BUILD, title: 'Make the answer easy to find',
-    img: 'images/home-kb.jpg', alt: 'Sample knowledge base article with a pricing table',
-    text: '15+ reusable components, so an agent can find one detail in the middle of a call.',
+    img: 'images/home-kb.jpg', alt: 'Sample knowledge base article with four choices and a highlighted warning',
+    text: '25+ reusable components, so an agent can find one detail in the middle of a call.',
     cta: 'See how it was built', href: '/case-study-kb'
   };
 

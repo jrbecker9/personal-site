@@ -5,9 +5,10 @@
    the code viewer. Everything else on those pages is .rows,
    .pair and .big from the css/ modules.
 
-   The .kb-* and .bi-* blocks near the bottom are different in
-   kind: they are the work samples themselves. They keep their
-   own typeface and palette in both themes on purpose.
+   The .bi-* block at the bottom is different in kind: it is a
+   work sample itself, so it keeps its own palette in both themes
+   on purpose. The knowledge-base sample has its own sheet,
+   kb-components.css.
 
    Depends on: css/tokens.css, css/base.css, css/components.css,
                css/layout.css
@@ -185,98 +186,12 @@
 }
 
 /* ==========================================================
-   Knowledge-base component library (work sample)
-
-   Everything below renders inside .kb-live in the component
-   explorer. It is a reproduction of the production KnowledgeOwl
-   component system, so it deliberately keeps Poppins and its
-   own colour values instead of inheriting site tokens.
-
-   The token block was previously a bare :root, which leaked
-   these values into every page that loaded this stylesheet.
-   It is scoped to .kb-live now.
-   ========================================================== */
-
-.kb-live {
-  --kb-font: "Poppins", Arial, sans-serif;
-  --kb-title: #15181A; --kb-label: #6B6F72; --kb-desc: #4A4D50;
-  --kb-card-text: #1F2123; --kb-card-border: #00000014;
-  --kb-bg-gray: #00000008; --kb-bg-red: #DC35451A; --kb-bg-blue: #8AA6FF1F;
-  --kb-bg-purple: #BE96FF1F; --kb-bg-mint: #78D6AA1F;
-  --kb-swipe: #F8B88B59; --kb-swipe-peach: #F8B88B59; --kb-swipe-blue: #8AA6FF4D;
-  --kb-swipe-mint: #78D6AA47; --kb-swipe-lavender: #BE96FF47; --kb-swipe-gray: #0000001A;
-
-  padding: var(--sp-2);
-  background: #fff;
-  font-family: var(--kb-font);
-  font-size: 14px;
-  color: #15181A;
-  line-height: 1.6;
-}
-
-/* Section headers */
-.kb-sec { margin: 0 0 12px; }
-.kb-sec__label { font-family:var(--kb-font); font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--kb-label); display:flex; align-items:center; gap:6px; margin-bottom:4px; }
-.kb-sec__title { font-family:var(--kb-font); padding:0 .22em; font-size:22px; font-weight:650; color:var(--kb-title); display:inline-block; background:linear-gradient(to bottom,transparent 55%,var(--kb-swipe-color,#F8B88B59) 55%,var(--kb-swipe-color,#F8B88B59) 90%,transparent 90%); }
-.kb-swipe--peach .kb-sec__title { --kb-swipe-color:#F8B88B59; }
-.kb-swipe--blue .kb-sec__title { --kb-swipe-color:#8AA6FF4D; }
-.kb-swipe--mint .kb-sec__title { --kb-swipe-color:#78D6AA47; }
-.kb-swipe--lavender .kb-sec__title { --kb-swipe-color:#BE96FF47; }
-.kb-swipe--gray .kb-sec__title { --kb-swipe-color:#0000001A; }
-
-/* Cards */
-.tip-card,.alert-card,.info-card,.dyk-card { position:relative; margin:8px 0; padding:12px 14px 12px 52px; border-radius:12px; border:1px solid var(--kb-card-border); box-shadow:0 2px 6px #0000000A, inset 4px 0 0 var(--kb-accent); font-family:var(--kb-font); color:var(--kb-card-text); line-height:1.55; background:#fff; overflow:hidden; --kb-badge-bg:#0000000A; --kb-badge-border:#00000012; --kb-badge-icon:#15181A; --kb-accent:#21573233; }
-.tip-label,.alert-label,.info-label,.dyk-label { position:absolute; left:10px; top:50%; transform:translateY(-50%); width:32px; height:32px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; background:var(--kb-badge-bg); border:1px solid var(--kb-badge-border); }
-.tip-label i,.alert-label i,.info-label i,.dyk-label i { font-size:13px; color:var(--kb-badge-icon); }
-.tip-card   { background:var(--kb-bg-gray);   --kb-badge-bg:#21573214; --kb-badge-border:#21573226; --kb-badge-icon:#215732; --kb-accent:#2157323D; }
-.alert-card { background:var(--kb-bg-red);    border-color:#DC354533; --kb-badge-bg:#DC354514; --kb-badge-border:#DC354526; --kb-badge-icon:#DC3545; --kb-accent:#DC35454D; }
-.info-card  { background:var(--kb-bg-blue);   border-color:#8AA6FF33; --kb-badge-bg:#8AA6FF14; --kb-badge-border:#8AA6FF26; --kb-badge-icon:#2F6FED; --kb-accent:#8AA6FF4D; }
-.dyk-card   { background:var(--kb-bg-mint);   border-color:#78D6AA33; --kb-badge-bg:#78D6AA14; --kb-badge-border:#78D6AA26; --kb-badge-icon:#1F7A58; --kb-accent:#78D6AA4D; }
-@keyframes pulse-soft { 0%,100%{transform:scale(1)}50%{transform:scale(1.08)} }
-.alert-label i { animation: pulse-soft 2.4s ease-in-out infinite; }
-
-/* Tables */
-.kb-table { width:100%; border-collapse:collapse; font-family:var(--kb-font); font-size:13px; border:1px solid #00000014; border-radius:8px; overflow:hidden; }
-.kb-table th { background:#00000008; text-align:left; padding:9px 12px; font-size:10px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; color:var(--kb-label); border-bottom:1px solid #00000014; }
-.kb-table td { padding:9px 12px; border-bottom:1px solid #00000010; color:var(--kb-desc); vertical-align:top; line-height:1.5; }
-.kb-table tr:last-child td { border-bottom:none; }
-.kb-table--striped tbody tr:nth-child(even) { background:#00000004; }
-.kb-live code { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.85em; background:#F1F3F5; padding:1px 5px; border-radius:3px; color:var(--kb-title); white-space:nowrap; }
-
-/* Steps */
-.kb-steps { counter-reset:kb-step; margin:8px 0; padding:0!important; list-style:none!important; font-family:var(--kb-font); }
-.kb-steps>li { counter-increment:kb-step; position:relative; display:block; list-style:none!important; margin:8px 0; padding:12px 14px 12px 50px!important; background:#fff; border:1px solid #00000014; border-radius:12px; box-shadow:0 2px 6px #0000000A; line-height:1.5; font-size:13px; }
-.kb-steps>li::marker { content:""; }
-.kb-steps>li::before { content:counter(kb-step); position:absolute; left:12px; top:12px; width:26px; height:26px; border-radius:8px; background:#F8B88B33; color:#15181A; display:inline-flex; align-items:center; justify-content:center; font-weight:750; font-size:12px; }
-
-/* Tier compare (preview-scale) */
-.kb-tier-compare { border-radius:10px; overflow:hidden; border:1px solid #00000014; font-family:var(--kb-font); font-size:12px; }
-.kb-tier-compare__head { display:grid; grid-template-columns:1fr 80px 90px; }
-.kb-tier-compare__head-blank { background:#00000005; padding:10px 12px; }
-.kb-tier-compare__head-tier { padding:10px 8px; text-align:center; border-left:1px solid #00000010; }
-.kb-tier-compare__head-tier--silver { background:#8AA6FF22; }
-.kb-tier-compare__head-tier--gold   { background:#F8B88B2A; }
-.kb-tier-compare__tier-name { font-weight:700; font-size:12px; }
-/* Deep enough to clear 4.5:1 on their tinted header fills */
-.kb-tier-compare__tier-name--silver { color:#4462B8; }
-.kb-tier-compare__tier-name--gold   { color:#A05A20; }
-.kb-tier-compare__tier-price { font-size:10px; color:var(--kb-label); margin-top:2px; }
-.kb-tier-compare__section { display:block; padding:4px 12px; background:#00000009; font-size:9px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--kb-label); border-top:1px solid #00000014; }
-.kb-tier-compare__row { display:grid; grid-template-columns:1fr 80px 90px; border-top:1px solid #00000009; align-items:center; }
-.kb-tier-compare__row--gold-only { background:#F8B88B07; }
-.kb-tier-compare__feature { padding:8px 12px; font-size:12px; color:var(--kb-desc); }
-.kb-tier-compare__cell { text-align:center; padding:8px 6px; border-left:1px solid #00000009; }
-.kb-tier-compare__cell--yes { color:#215732; }
-.kb-tier-compare__cell--no  { color:#6E7274; }
-.kb-tier-compare__cell--limited { color:#A05A20; }
-
-/* ==========================================================
    Brand-identity specimen sheet (work sample)
 
    A neutral, abstract stand-in for a delivered logo system:
    the matrix of lockups x colour treatments, with the real
    mark and wordmark replaced by placeholder shapes (a ring +
-   dot for the mark, bars for the wordmark). Like .kb-live it
+   dot for the mark, bars for the wordmark). Like the KB sample it
    is the artifact on display, so it keeps its own fixed light
    palette rather than flipping with the site theme - the
    framing label marks that as intentional, and it lets the

@@ -108,7 +108,7 @@
   margin-top: clamp(2.5rem, 4.5vw, 4rem);
 }
 
-:is(.intro, .bridge, .photo) figcaption { margin-top: .75rem; font-size: var(--fs-small); }
+:is(.intro, .bridge, .photo, .ship-street) figcaption { margin-top: .75rem; font-size: var(--fs-small); }
 
 .bridge { margin-top: clamp(2.75rem, 5vw, 4.5rem); }
 .bridge-split { aspect-ratio: 1600 / 1000; }
@@ -153,13 +153,75 @@
 
 .sunset.is-up .sun { transform: translateY(-14%); }
 
+/* Heliofall concept renders */
+/* The opened ship. The stage holds a camera: --x and --y (0 to 1)
+   are the point of the picture to center, --zoom how close. */
+.ship { margin-bottom: clamp(2.75rem, 5vw, 4.5rem); }
+
+.ship-stage {
+  --x: .5;
+  --y: .5;
+  --zoom: 1;
+  --closer: 1;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  aspect-ratio: 18 / 7;
+  max-height: 80vh;
+  background: var(--night);
+}
+
+.ship-stage.is-live { cursor: zoom-in; }
+.ship-stage.is-close { --closer: var(--closer-in, 1); cursor: zoom-out; }
+
+.ship-camera {
+  --z: calc(var(--zoom) * var(--closer));
+  position: relative;
+  transform-origin: 0 0;
+  transform: translate(calc((.5 - var(--x) * var(--z)) * 100%), calc((.5 - var(--y) * var(--z)) * 100%)) scale(var(--z));
+  transition: transform 1.6s cubic-bezier(.45, 0, .15, 1);
+  mix-blend-mode: lighten;   /* the picture's black becomes the section's night */
+}
+
+.ship-camera img { width: 100%; }
+.ship-detail { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
+.ship-detail.is-ready { opacity: 1; }
+
+.ship-rooms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+  margin: 1.25rem 0 0 -.6rem;
+  font-size: var(--fs-lead);
+}
+
+.ship-rooms[hidden] { display: none; }
+.ship-room { padding: .3rem .6rem; color: var(--night-soft); transition: color var(--dur-fast); }
+.ship-room:hover { color: var(--on-night); }
+.ship-room[aria-pressed="true"] { background: var(--amber); color: var(--night); }
+.ship-note { margin-top: .75rem; color: var(--on-night); }
+
+.ship-street { margin-top: clamp(2.75rem, 5vw, 4.5rem); }
+.street-split { aspect-ratio: 2 / 1; }
+
+.ship-life {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem var(--column-gap);
+  margin-top: 2.5rem;
+}
+
+.ship-life .photo + .photo { margin-top: 0; }
+.heliofall figcaption { color: var(--night-soft); }
+
 @media (max-width: 999px) {
   .intro { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 640px) {
-  .photos { grid-template-columns: minmax(0, 1fr); }
-  .bridge-split { aspect-ratio: 4 / 5; }
+  :is(.photos, .ship-life) { grid-template-columns: minmax(0, 1fr); }
+  .bridge-split, .street-split { aspect-ratio: 4 / 5; }
+  .ship-stage { --closer-in: 1.5; aspect-ratio: 4 / 3; }
 }
 
 /* -- Photo viewer -------------------------------------------- */

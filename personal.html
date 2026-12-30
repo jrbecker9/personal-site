@@ -29,12 +29,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/tokens.css?v=20261230-3">
-  <link rel="stylesheet" href="css/base.css?v=20261230-3">
-  <link rel="stylesheet" href="css/components.css?v=20261230-3">
-  <link rel="stylesheet" href="css/layout.css?v=20261230-3">
-  <link rel="stylesheet" href="css/pages.css?v=20261230-3">
-  <link rel="stylesheet" href="css/print.css?v=20261230-3" media="print">
+  <link rel="stylesheet" href="css/tokens.css?v=20261230-10">
+  <link rel="stylesheet" href="css/base.css?v=20261230-10">
+  <link rel="stylesheet" href="css/components.css?v=20261230-10">
+  <link rel="stylesheet" href="css/layout.css?v=20261230-10">
+  <link rel="stylesheet" href="css/pages.css?v=20261230-10">
+  <link rel="stylesheet" href="css/print.css?v=20261230-10" media="print">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -141,6 +141,30 @@
         <h2 class="big">Heliofall</h2>
         <p class="lead">A long-form military science fiction project built around grounded constraints.</p>
         <div class="sunset" aria-hidden="true"><span class="sun"></span></div>
+      </div>
+
+      <figure class="ship">
+        <div class="ship-stage">
+          <div class="ship-camera">
+            <img src="images/heliofall-cruiser.jpg" width="2400" height="600" loading="lazy" decoding="async" alt="A long gray warship cut open along its side, showing dozens of lit rooms on fourteen decks: fuel tanks at the bow, a bridge, a theater full of people, a hangar with three landing craft, reactors and engines">
+            <img class="ship-detail" data-src="images/heliofall-cruiser-detail.jpg" width="6144" height="1536" alt="">
+          </div>
+        </div>
+        <figcaption class="container">
+          <div class="ship-rooms" role="group" aria-label="Look inside the ship" hidden>
+            <button class="ship-room" type="button" aria-pressed="true" data-x=".5" data-y=".5" data-zoom="1" data-note="A heavy cruiser cut open from bow to engines: 280 meters long, 940 people. Pick a room to look inside.">Whole ship</button>
+            <button class="ship-room" type="button" aria-pressed="false" data-x=".405" data-y=".405" data-zoom="5.5" data-note="The bridge is three decks high. The commodore leads the squadron from the gallery.">Bridge</button>
+            <button class="ship-room" type="button" aria-pressed="false" data-x=".512" data-y=".345" data-zoom="5.5" data-note="The theater seats 160. It takes seven showings before everybody aboard has seen the film.">Theater</button>
+            <button class="ship-room" type="button" aria-pressed="false" data-x=".529" data-y=".507" data-zoom="5" data-note="Three landers in the hangar. Eight marines stand ready beside it, day and night.">Hangar</button>
+            <button class="ship-room" type="button" aria-pressed="false" data-x=".415" data-y=".65" data-zoom="5" data-note="The shells for the big guns are all kept in one place, nine meters under the bridge.">Magazine</button>
+            <button class="ship-room" type="button" aria-pressed="false" data-x=".806" data-y=".475" data-zoom="5" data-note="The faster-than-light drive, with a pair of reactors on either side.">FTL drive</button>
+            <button class="ship-room" type="button" aria-pressed="false" data-x=".918" data-y=".48" data-zoom="4.5" data-note="The main engines. One is cut open, with people at work inside it.">Engines</button>
+          </div>
+          <p class="ship-note" aria-live="polite">A heavy cruiser cut open from bow to engines: 280 meters long, 940 people.</p>
+        </figcaption>
+      </figure>
+
+      <div class="container">
 
         <div class="pair">
           <div>
@@ -152,6 +176,27 @@
             <p>Command structures, logistics, communications, intelligence failures, political incentives, and technological limits all matter. I am interested in worlds where decisions have costs, institutions have weight, and characters must navigate systems larger than themselves.</p>
             <p class="commas soft"><span>Military Science Fiction</span> <span>Institutional Pressure</span> <span>Grounded Technology</span> <span>Character-Driven Conflict</span></p>
           </div>
+        </div>
+
+        <figure class="ship-street">
+          <div class="split street-split">
+            <img class="split-layer split-img" src="images/heliofall-street-drill.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="The same passage during a boarding drill: the crowd is gone, heavy doors are closing, and two marines in powered armor hold the passage while crew stand against the wall">
+            <div class="split-layer split-layer--top"><img class="split-img" src="images/heliofall-street-day.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A ship's main passage on an ordinary day, busy with crew carrying gear, making repairs and passing through"></div>
+            <input class="split-range" type="range" min="0" max="100" value="50" aria-label="Slide between an ordinary day and a boarding drill">
+            <div class="split-bar" aria-hidden="true"><span class="split-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+          </div>
+          <figcaption>The Street, the same ship's main passage: an ordinary day on the left, a boarding drill on the right.</figcaption>
+        </figure>
+
+        <div class="ship-life">
+          <figure class="photo">
+            <img src="images/heliofall-bridge.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="The bridge seen from its gallery: officers at a railing, rows of consoles below, and a ringed planet filling the main screen">
+            <figcaption>The bridge, from the gallery.</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="images/heliofall-theater.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Off-duty crew filling the ship's theater, watching a film of two people walking on a beach at sunset">
+            <figcaption>The theater, on a film evening.</figcaption>
+          </figure>
         </div>
 
         <div class="rows rows--spaced">
@@ -265,8 +310,8 @@
     </figure>
   </div>
 
-  <script src="site.js?v=20261230-3"></script>
-  <script src="split.js?v=20261230-3"></script>
+  <script src="site.js?v=20261230-10"></script>
+  <script src="split.js?v=20261230-10"></script>
   <script>
     (function () {
       // Drag between black and white and color
@@ -275,6 +320,63 @@
         slow: { pull: 40, drag: 12 },
         describe: function (at) { return at > 55 ? 'Mostly black and white' : at < 45 ? 'Mostly color' : 'Half black and white, half color'; }
       }).sweepFrom(94);
+
+      // Drag between an ordinary day aboard ship and a drill
+      new Split(document.querySelector('.street-split'), {
+        rest: 50,
+        slow: { pull: 40, drag: 12 },
+        describe: function (at) { return at > 55 ? 'Mostly the ordinary day' : at < 45 ? 'Mostly the boarding drill' : 'Half ordinary day, half boarding drill'; }
+      }).sweepFrom(94);
+
+      // The opened ship: pick a room, or the ship itself, to move in
+      (function () {
+        var stage = document.querySelector('.ship-stage');
+        var detail = stage.querySelector('.ship-detail');
+        var note = document.querySelector('.ship-note');
+        var rooms = Array.prototype.slice.call(document.querySelectorAll('.ship-room'));
+        var whole = rooms[0];
+
+        function aim(x, y, zoom) {
+          stage.style.setProperty('--x', x);
+          stage.style.setProperty('--y', y);
+          stage.style.setProperty('--zoom', zoom);
+        }
+
+        function show(room) {
+          // The full-size picture is only fetched once someone looks closer
+          if (room !== whole && !detail.src) {
+            detail.addEventListener('load', function () { detail.classList.add('is-ready'); });
+            detail.src = detail.dataset.src;
+          }
+          rooms.forEach(function (r) { r.setAttribute('aria-pressed', String(r === room)); });
+          stage.classList.toggle('is-close', room !== whole);
+          aim(room.dataset.x, room.dataset.y, room.dataset.zoom);
+          note.textContent = room.dataset.note;
+        }
+
+        rooms.forEach(function (r) { r.addEventListener('click', function () { show(r); }); });
+        note.textContent = whole.dataset.note;
+        whole.parentNode.hidden = false;
+        stage.classList.add('is-live');
+
+        stage.addEventListener('click', function (e) {
+          if (stage.classList.contains('is-close')) { show(whole); return; }
+          var box = stage.querySelector('.ship-camera').getBoundingClientRect();
+          var far = function (r) {
+            return Math.hypot(r.dataset.x * box.width - (e.clientX - box.left), r.dataset.y * box.height - (e.clientY - box.top));
+          };
+          show(rooms.slice(1).sort(function (a, b) { return far(a) - far(b); })[0]);
+        });
+
+        // Starts close in and pulls back as the ship scrolls into view
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        aim(.47, .45, 2.6);
+        new IntersectionObserver(function (entries, observer) {
+          if (!entries[0].isIntersecting) return;
+          observer.disconnect();
+          if (!stage.classList.contains('is-close')) aim(.5, .5, 1);
+        }, { threshold: .6 }).observe(stage);
+      })();
 
       // The Heliofall sun sets when it comes into view
       var sunset = document.querySelector('.sunset');

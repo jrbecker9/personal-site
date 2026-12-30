@@ -42,10 +42,11 @@ The deeper portfolio stories are modularized so each one can have its own layout
 
 | File | Purpose |
 | --- | --- |
-| `case-study.css` | Chrome shared by all case studies, plus the KnowledgeOwl component library shown as a work sample (scoped to `.kb-live`) |
+| `case-study.css` | Chrome shared by all case studies, plus the brand-identity specimen sheet |
 | `case-study.js` | Showcase tabs and component-explorer behavior |
 | `case-study-kb.html` | Knowledge Base Design System case study |
-| `kb-sample.html` | Anonymized rendered knowledge-base sample — **do not restyle** |
+| `kb-sample.html` | Sample knowledge-base article for a fictional company, in the Lighthouse design language |
+| `kb-components.css` / `.js` | The Lighthouse components, trimmed and anonymized. Shared by the sample article and the explorer on `case-study-kb.html` |
 | `case-study-training.html` | Career progression and global training journey case study |
 | `training-case-study.css` / `.js` | Timeline, and the line that follows the reader down it |
 | `case-study-callflows.html` | Interactive decision-tree case study |
@@ -154,13 +155,17 @@ A few rules worth keeping:
 - **The header and footer stay night in both themes.** So do the call-flow demo,
   the code viewer and the Heliofall section.
 - **Motion has a job.** The divider compares two things, the filter marker shows
-  what is picked, the timeline line shows how far you have read.
+  what is picked, the timeline line shows how far you have read, and the opened ship
+  on Personal moves in to the room you choose. Its room positions are the `data-x`,
+  `data-y` and `data-zoom` values on the buttons in `personal.html`.
 - **Links are underlined.** One amber button is kept for downloading the resume.
 - **Letter-spacing is reset when the resume prints.** Tight spacing makes PDF text
   extraction drop the spaces between words.
-- **The embedded artifacts are off-limits.** `kb-sample.html` and
-  `course-sample.html` are self-contained work samples with their own fictional
-  branding. They are framed as labelled "Live sample" specimens rather than
+- **The embedded samples keep their own look.** `kb-sample.html` and
+  `course-sample.html` are work samples with their own fictional branding, so the
+  site's styles stay out of them. The KB sample follows the Lighthouse design
+  language: change it in `kb-components.css`, and keep company names, real policies
+  and internal system names out of it. They are framed as labelled "Live sample" specimens rather than
   restyled, so the frame reads as intentional in dark mode.
 - The training timeline progressively enhances: content remains visible without JavaScript.
 - SEO-oriented terms such as `LMS`, `KMS`, `training enablement`, `learning operations`,
@@ -173,7 +178,7 @@ Before publishing:
 1. Open every page in both themes and confirm the toggle persists across navigation.
 2. Test each portfolio filter, and confirm the result count announces.
 3. Exercise the interactive widgets: case-study tabs (including arrow keys), the
-   component explorer, the call-flow decision tree, both dividers, and the photo lightbox
+   component explorer, the call-flow decision tree, all three dividers, the opened ship, and the photo lightbox
    (Escape, backdrop click, focus return).
 4. Check responsive layouts at 375px and desktop; confirm no horizontal scroll.
 5. Print-preview `resume.html` **in dark mode** — it must come out light, and the

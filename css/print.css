@@ -50,6 +50,9 @@
   .cs-specimen,
   .specimen-note { display: none !important; }
 
+  /* Nothing is left of the live-sample section once the sample is hidden */
+  .section:has(.cs-tab-bar) { display: none; }
+
   *, *::before, *::after { animation: none !important; transition: none !important; }
 
   /* Browsers drop backgrounds when printing, and these carry the
@@ -72,6 +75,12 @@
   .banner { margin-bottom: .1in; padding: .8in .3in .3in; }
   .site-header { padding: .2in .3in 0; }
   .heliofall { padding-inline: .3in; }
+
+  /* Paper gets the resting view, wherever the reader left things */
+  .split { --at: 50% !important; }
+  .ship-stage { --x: .5 !important; --y: .5 !important; --zoom: 1 !important; aspect-ratio: 7 / 2; }
+  .ship-camera { transition: none; }
+  .ship-rooms { display: none; }
 
   .row,
   .project,
